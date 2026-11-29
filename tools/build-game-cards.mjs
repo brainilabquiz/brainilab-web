@@ -1,14 +1,16 @@
 // Original vector share cards for each game page; no third-party photographs or fonts.
 // Writes assets/images/games/<slug>.png (1200×630) and points the page's og:image,
 // twitter:image and the game/quiz schema image at it. Safe to run again.
-// Run: SHARP_MODULE=/path/to/sharp node tools/build-game-cards.mjs
+// Run: SHARP_MODULE=/path/to/sharp [CARDS=slug,slug] node tools/build-game-cards.mjs
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
 const sharp=require(process.env.SHARP_MODULE||'sharp');
 const BASE='https://brainilabgames.com',W=1200,H=630,dir='assets/images/games';
 const navy='#2d296e',yellow='#fdd81c',green='#3fab34',red='#e51e20',paper='#faf8f3',grey='#8e8a9a',soft='#e3dfd5';
-const cards=JSON.parse(await readFile('content/game-cards.json','utf8'));
+// CARDS=cryptic,odd-one-out rebuilds only those cards (other images and pages stay byte for byte).
+const only=(process.env.CARDS||'').split(',').filter(Boolean);
+const cards=JSON.parse(await readFile('content/game-cards.json','utf8')).filter(card=>!only.length||only.includes(card.slug));
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const text=(x,y,t,size=30,color=navy,anchor='middle',weight=700)=>`<text x="${x}" y="${y}" fill="${color}" font-family="Arial,sans-serif" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}">${esc(t)}</text>`;
 const box=(x,y,w,h,fill='#fffdf9',stroke=navy,rx=14,sw=3)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
@@ -36,6 +38,8 @@ const art={
  'europe-flags-quiz':()=>`<g transform="translate(120 30)"><rect width="100" height="200" fill="#009246"/><rect x="100" width="100" height="200" fill="#ffffff"/><rect x="200" width="100" height="200" fill="#ce2b37"/><rect width="300" height="200" fill="none" stroke="${navy}" stroke-width="3"/></g>`+text(270,280,'Which country?',26)+choices(['Italy','Ireland','Hungary','Bulgaria'],300),
  'world-flags-quiz':()=>`<g transform="translate(120 30)"><rect width="300" height="200" fill="#ffffff" stroke="${navy}" stroke-width="3"/><circle cx="150" cy="100" r="60" fill="#bc002d"/></g>`+text(270,280,'Which country?',26)+choices(['Japan','China','South Korea','Vietnam'],300),
  'world-capitals-quiz':()=>'<g transform="translate(0 70)">'+box(40,30,460,130,'#eeeafa')+text(270,95,'Australia',50)+text(270,138,'What is the capital?',24,navy,'middle',400)+choices(['Canberra','Sydney','Melbourne','Perth'],200)+'</g>',
+ // An original clue (an anagram of SILENT); the answer is never drawn.
+ 'cryptic':()=>box(40,30,460,170,'#eeeafa')+text(270,72,'Daily clue',22,grey,'middle',400)+text(270,122,'Silent mix-up, then pay',30)+text(270,162,'attention (6)',30)+Array.from({length:6},(_,i)=>box(57+i*72,235,60,70,'#fffdf9',navy,10,2)).join('')+['Indicator','Fodder','Definition'].map((t,i)=>box(40+i*157,350,146,52,['#fff4c0','#edf5e8','#fdecec'][i],navy,26,2)+text(113+i*157,383,t,21)).join('')+text(270,450,'Hints are optional',22,grey,'middle',400),
  // Topic quizzes reuse their page's opening question; no answer is marked.
  'science-quiz':()=>question('Science · Question 1 of 20','What is the closest','star to Earth?',['The Sun','Proxima Centauri','Sirius','Polaris'],'#edf5e8'),
  'history-quiz':()=>question('History · Question 1 of 20','Who built the','pyramids of Giza?',['Egyptians','Romans','Greeks','Maya'],'#fff4c0'),
