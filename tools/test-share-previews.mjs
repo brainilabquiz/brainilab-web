@@ -12,7 +12,8 @@ for(const f of pages){
   if(f==='404.html'||/http-equiv="refresh"/i.test(html))continue;
   checked++;
   const meta=(attr,name)=>{
-    const tag=html.match(new RegExp(`<meta[^>]*${attr}="${name.replace(/[:.]/g,'\\$&')}"[^>]*>`,'i'))?.[0];
+    const literal=String(name).replace(/[\\^$.*+?()[\]{}|/-]/g,'\\$&');
+    const tag=html.match(new RegExp(`<meta[^>]*${attr}="${literal}"[^>]*>`,'i'))?.[0];
     return tag?.match(/content="([^"]*)"/)?.[1];
   };
   for(const name of ['og:title','og:description','og:url','og:image'])assert.ok(meta('property',name),`${f} has ${name}`);
