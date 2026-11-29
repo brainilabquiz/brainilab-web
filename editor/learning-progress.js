@@ -1,5 +1,62 @@
 import {paintCompletion,completionXP} from './academy-completion.js';
 import {gradeQuiz,pathProgress} from '../lib/learning-model.js';
+
+function initArticleShare() {
+ const control = document.querySelector('[data-article-share]');
+ if (!control) return;
+ const title = document.querySelector('.article-header h1')?.textContent.trim();
+ const canonical = document.querySelector('link[rel="canonical"]')?.href;
+ if (!title || !canonical) return;
+ let articleUrl;
+ try {
+  articleUrl = new URL(canonical);
+ } catch {
+  return;
+ }
+ const {origin, pathname} = articleUrl;
+ if (origin !== 'https://brainilabgames.com' || !/^\/learn\/[a-z0-9-]+\/$/.test(pathname)) return;
+
+ const url = origin + pathname;
+ const button = control.querySelector('button');
+ const status = control.querySelector('[role="status"]');
+ const manual = control.querySelector('label');
+ const input = manual.querySelector('input');
+ const nativeShare = typeof navigator.share === 'function';
+ if (!nativeShare) button.textContent = 'Copy article link';
+
+ let pending = false;
+ button.addEventListener('click', async () => {
+  if (pending) return;
+  pending = true;
+  status.textContent = '';
+  manual.hidden = true;
+  try {
+   if (nativeShare) {
+    try {
+     await navigator.share({title, url});
+     return;
+    } catch (error) {
+     if (error?.name === 'AbortError') return;
+    }
+   }
+   try {
+    await navigator.clipboard.writeText(url);
+    status.textContent = 'Link copied.';
+   } catch {
+    input.value = url;
+    manual.hidden = false;
+    input.focus();
+    input.select();
+    status.textContent = 'Copy the selected link.';
+   }
+  } finally {
+   pending = false;
+  }
+ });
+ control.hidden = false;
+}
+
+initArticleShare();
 const resetters=new Map();
 // Each account gets its own local cache. Anonymous reading never signs a user in.
 let records={},account='guest',sb=null,epoch=0,pending=null,identified=false;
