@@ -216,4 +216,34 @@
 .article-body .article-reference{margin:24px 0;padding:8px;border:1px solid #ded9d0;border-radius:14px;background:#fff}
 .article-reference img{display:block;width:100%;height:auto;border-radius:8px}
 .article-reference figcaption{margin:8px 4px 2px;font:14px/1.5 Arial,sans-serif;color:#59544f}
+.article-share:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-block-start: 16px;
+}
+.article-share button {
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card, #fff);
+  color: var(--navy);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.article-share button:hover {border-color: currentColor}
+.article-share :is(button, input):focus-visible {outline: 2px solid currentColor; outline-offset: 3px}
+.article-share label:not([hidden]) {display: grid; gap: 4px; flex-basis: 100%}
+.article-share input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  font: inherit;
+}
 @media(max-width:600px){.article-reading .article-cover{padding:7px;border-radius:14px}.learn-card[data-format=article] .learn-card-art{padding:4px}}

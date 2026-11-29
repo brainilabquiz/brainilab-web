@@ -88,6 +88,7 @@ await build({entryPoints:['editor/reasoning.js'],outfile:'assets/js/reasoning.bu
 await build({entryPoints:['editor/admin-articles.js'],outfile:'assets/js/admin-articles.bundle.js',bundle:true,format:'iife',platform:'browser',minify:true,target:'es2020',legalComments:'none'});
 await build({entryPoints:['editor/admin-learning.js'],outfile:'assets/js/admin-learning.bundle.js',bundle:true,format:'iife',platform:'browser',minify:true,target:'es2020',legalComments:'none'});
 await build({entryPoints:['editor/learning-progress.js'],outfile:'assets/js/learning-paths.bundle.js',bundle:true,format:'iife',platform:'browser',minify:true,target:'es2020',legalComments:'none'});
+execFileSync(process.execPath,['tools/test-article-share.mjs'],{stdio:'inherit'});
 const output=path.resolve(root,'dist');
 if(path.relative(root,output)!=='dist') throw new Error('Unsafe build output');
 const previous=await lstat(output).catch(error=>{if(error.code!=='ENOENT')throw error;return null;});
