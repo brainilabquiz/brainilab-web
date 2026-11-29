@@ -745,7 +745,7 @@ window.BrainiDailyChoiceGuard=(()=>{
     // Signed-in players may have finished on another device, so they still ask the server.
     const existing=typeof BrainiBackendAuth?.getSession==='function'?await BrainiBackendAuth.getSession().catch(()=>undefined):undefined;
     const mainDone=(window.BrainiData?.daily?.().completedGames||[]).includes(ids[0]);
-    if(!mainDone&&(existing===null||existing?.user?.is_anonymous))return {allowed:false,message:'Complete the main Daily first, then come back for your extra.'};
+    if(!mainDone&&(existing===null||existing?.user?.is_anonymous))return {allowed:false,retryable:false,message:'Complete the main Daily first, then come back for your extra.'};
     let sessionTimer;
     try{await Promise.race([BrainiBackendAuth.ensurePlayerSession(),new Promise((_,reject)=>{sessionTimer=setTimeout(()=>reject(new Error('Connection timed out')),8000);})]);}finally{clearTimeout(sessionTimer);}
     const chosen=await rpc(client,'choose_brainilab_daily_extra',{p_game_id:game,p_challenge_date:day});
@@ -765,11 +765,17 @@ window.BrainiDailyChoiceGuard=(()=>{
   if(result.allowed)return false;
   const target=root||document.querySelector('.labgame-shell');
   if(target){
-   target.innerHTML='<section class="daily-load-error" role="status"><h2>Let’s get you to the right game</h2><p></p><a class="btn" href="/daily-quiz/">Today’s Daily</a> <a class="btn-light" href="/games/">All games</a> <button class="btn-light" type="button">Retry</button></section>';
-   target.querySelector('p').textContent=result.message;
-   const retry=target.querySelector('button');
+   // Keep the game's own header (name, picture, one-line description): people arriving from search still see what
+   // the game is. Everything below it gives way to the explanation and the ways forward.
+   const top=target.querySelector(':scope>:is(.daily-mechanic-top,.brainiword-top,.labgame-top)');
+   const panel=document.createElement('section');panel.className='daily-load-error';panel.setAttribute('role','status');
+   panel.innerHTML='<h2>Let’s get you to the right game</h2><p></p><div class="daily-load-error-actions"><a class="btn" href="/daily-quiz/">Today’s Daily</a><a class="btn-light" href="/games/">All games</a><button class="btn-light" type="button">Retry</button></div>';
+   panel.querySelector('p').textContent=result.message;
+   const retry=panel.querySelector('button');
    if(result.retryable===false)retry.remove();
    else retry.onclick=()=>location.reload();
+   if(top){[...target.children].forEach(el=>{if(el!==top)el.remove();});top.after(panel);}
+   else target.replaceChildren(panel);
   }
   return true;
  }
@@ -1889,3 +1895,5 @@ window.showToast=function(msg){
   t.classList.add("show");
   setTimeout(()=>t.classList.remove("show"),1700);
 }
+/* related-video bundle */
+(()=>{var d=e=>String(e??"").replace(/[&<>"']/g,n=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[n]);function u(e){if(typeof e!="string")return null;let n=e.trim();if(/^[\w-]{11}$/.test(n))return n;try{let t=new URL(n);if(t.protocol!=="https:"||t.username||t.password||t.port)return null;let r=null;return t.hostname==="youtu.be"&&(r=t.pathname.slice(1)),["youtube.com","www.youtube.com","m.youtube.com"].includes(t.hostname)&&(r=t.pathname==="/watch"?t.searchParams.get("v"):t.pathname.match(/^\/(?:shorts|live|embed)\/([\w-]{11})\/?$/)?.[1]),typeof r=="string"&&/^[\w-]{11}$/.test(r)?r:null}catch{return null}}function o(e){let n=u(e?.id),t=typeof e?.title=="string"?e.title.trim().slice(0,180):"";return n&&t?{id:n,title:t,showAfterGame:e.showAfterGame===!0}:null}function i(e,n="article"){let t=o(e);if(!t)return"";let r=n==="post_game"?"post_game":"article";return`<a class="related-video" data-related-video="${r}" data-video-id="${t.id}" href="https://www.youtube.com/watch?v=${t.id}" target="_blank" rel="noopener"><span class="related-video-art"><img src="/api/youtube-thumbnail/${t.id}" width="320" height="180" loading="lazy" decoding="async" alt=""/><span class="related-video-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 5v14l11-7z"/></svg></span></span><span class="related-video-copy"><span class="related-video-label">${r==="post_game"?"Fancy a video quiz?":"Play along on YouTube"}</span><strong>${d(t.title)}</strong><span class="related-video-link">Watch on YouTube <span aria-hidden="true">\u2197</span><span class="sr-only"> (opens in a new tab)</span></span></span></a>`}var s=Object.freeze({brainmix:"/games/brain-mix/",worldflags:"/geography/world-flags-quiz/",worldcapitals:"/geography/world-capitals-quiz/",generalknowledge:"/general-knowledge/general-knowledge-quiz/",science:"/science/science-quiz/",history:"/history/history-quiz/",sports:"/sports/sports-quiz/",connections:"/games/connections/",mathrush:"/games/math-rush/",sequence:"/games/sequence/",brainiword:"/games/brainiword/",numberroute:"/games/number-route/",orderup:"/games/order-up/",topicrush:"/games/topic-rush/",oddoneout:"/games/odd-one-out/",higherlower:"/games/higher-lower/",survival:"/games/survival/"});var a=new Map,l=new WeakMap;function c(e){return a.has(e)||a.set(e,fetch("/api/related-video?game="+encodeURIComponent(e),{credentials:"omit",signal:AbortSignal.timeout(6e3)}).then(async n=>{if(!n.ok)throw Error("Video unavailable");return o((await n.json()).video)}).catch(()=>(a.delete(e),null))),a.get(e)}async function p(e,{gameId:n}={}){if(!e)return;let t={};if(l.set(e,t),e.hidden=!0,e.replaceChildren(),!Object.hasOwn(s,n))return;let r=await c(n);!r||!e.isConnected||l.get(e)!==t||(e.innerHTML=i(r,"post_game"),e.hidden=!1)}document.addEventListener("error",e=>{let n=e.target;n?.matches?.(".related-video-art img")&&(n.hidden=!0)},!0);window.BrainiRelatedVideo={mount:p};})();

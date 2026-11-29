@@ -2401,3 +2401,10 @@ body.braini-visual #official-profiles a[href*="tiktok.com"]{--brand-dot:#111}
 body.braini-visual #official-profiles a[href*="linktr.ee"]{--brand-dot:#43e660}
 body.braini-visual #official-profiles a[href*="spotify.com"]{--brand-dot:#1db954}
 @media(max-width:700px){body.braini-visual .about-details>*{padding:20px 18px}}
+
+/* ===== Off-day Daily games keep their header (Nov 2026) ===== */
+/* When a Daily-only game is not in today's lineup, its title, picture and description stay; the explanation card
+   sits below them with today's Daily and all games. */
+body.braini-visual .daily-load-error-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:4px}
+body.braini-visual .daily-load-error-actions>:is(a,button){display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:0}
+body.braini-visual :is(.daily-mechanic-top,.brainiword-top,.labgame-top)+.daily-load-error{margin:18px auto 22px}
