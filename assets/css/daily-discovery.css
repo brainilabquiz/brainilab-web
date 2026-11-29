@@ -73,3 +73,54 @@
 .daily-other-extra summary:focus-visible{outline:3px solid var(--navy);outline-offset:3px;border-radius:10px}
 .daily-play-panel .daily-other-extra .daily-choice-card.is-unavailable{min-height:0;margin:0 8px 8px;background:#f7f6f3;border-color:#dedbd5;border-left-color:#a8a2b6}
 @media(max-width:600px){.daily-loading,.daily-load-error{min-height:260px;padding:24px}.daily-loading h2,.daily-load-error h2{font-size:25px}.daily-other-extra summary{font-size:13px}}
+
+.daily-play-panel .has-locked-extras {
+  margin-block: 24px 0;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card, #fff);
+}
+.daily-play-panel .has-locked-extras h2 {
+  margin-bottom: 4px;
+  font-size: 20px;
+}
+.daily-locked-extras > summary {
+  box-sizing: border-box;
+  min-height: 44px;
+  padding-block: 12px;
+  color: var(--navy);
+  font-size: 15px;
+  font-weight: 750;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.daily-locked-extras > summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.daily-play-panel .daily-locked-extras .daily-choice-card {
+  grid-template-columns: 44px minmax(0,1fr);
+  gap: 12px;
+  min-height: 0;
+  padding: 12px;
+}
+.daily-play-panel .daily-locked-extras .daily-choice-art {
+  width: 44px;
+  height: 44px;
+}
+.daily-play-panel .daily-locked-extras .daily-choice-art :is(img,svg) {
+  width: 36px;
+  height: 36px;
+}
+.daily-play-panel .daily-locked-extras h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+.daily-play-panel .daily-locked-extras .daily-game-description {
+  margin: 0;
+}
+.daily-play-panel .daily-locked-extras .daily-choice-note {
+  margin: 12px 0 0;
+  font-size: 13px;
+}

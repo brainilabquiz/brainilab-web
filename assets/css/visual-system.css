@@ -57,10 +57,23 @@ body.braini-visual{
 .braini-visual.home-page .home-start>p:first-of-type{font-size:16px;font-weight:500}
 .braini-visual.home-page .home-game-card{border-color:var(--line)}
 .braini-visual.home-page .continuity-card{background:white;border-color:var(--line);border-left:4px solid var(--orange)}
-.braini-visual.games-library-page .game-starters>div{gap:12px}
-.braini-visual.games-library-page .game-starters a{background:#fff;border:1px solid var(--line);border-top:3px solid var(--yellow);border-radius:12px;padding:16px}
-.braini-visual.games-library-page .game-starters a:nth-child(2){border-top-color:var(--green)}
-.braini-visual.games-library-page .game-starters a:nth-child(3){border-top-color:var(--orange)}
+.braini-visual.games-library-page .game-starters{margin:16px 0;padding:0;border:0}
+.braini-visual.games-library-page .game-starters>div{gap:10px}
+.braini-visual.games-library-page .game-starters a{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;
+  min-height:48px;padding:8px 14px 8px 8px;border:1px solid #e8dca0;border-radius:14px;
+  background:#fff8dc;color:var(--navy);
+}
+.braini-visual.games-library-page .game-starters a:nth-child(2){background:#ecf7ee;border-color:#c2ddc8}
+.braini-visual.games-library-page .game-starters a:nth-child(3){background:#fff0e4;border-color:#efd1b7}
+.braini-visual.games-library-page .game-starters img{width:56px;height:56px;object-fit:contain}
+.braini-visual.games-library-page .game-starters span{margin:0}
+.braini-visual.games-library-page .game-starters strong{display:block;color:var(--navy);line-height:1.2}
+.braini-visual.games-library-page .game-starters small{display:block;margin-top:3px;color:var(--muted);font-size:13px;line-height:1.3}
+.braini-visual.games-library-page .game-starters a::after{
+  content:"";width:7px;height:7px;border-block-start:2px solid currentColor;
+  border-inline-end:2px solid currentColor;transform:rotate(45deg);
+}
 .braini-visual.games-library-page .anytime-category-icon{background:#f0eef8;border:1px solid #e4e0f1}
 .braini-visual.games-library-page .anytime-game-card{border-radius:16px}
 .braini-visual.games-library-page .difficulty-actions a{min-height:44px}
@@ -207,7 +220,10 @@ body.braini-visual{
   .braini-visual .seo-copy{padding:22px 18px}
   .braini-visual .footer-links a{min-height:44px}
   .braini-visual.home-page .home-hero{gap:24px}
-  .braini-visual.games-library-page .game-starters a{padding:12px}
+  .braini-visual.games-library-page .game-starters>div{grid-template-columns:1fr;gap:5px}
+  .braini-visual.games-library-page .game-starters a{gap:10px;padding:4px 12px 4px 6px}
+  .braini-visual.games-library-page .game-starters img{width:38px;height:38px}
+  .braini-visual.games-library-page .game-starters small{margin-top:1px}
   .braini-visual.editorial-page .learn-card h3{font-size:22px}
   .braini-visual.editorial-page .learn-catalog .learn-card h3{font-size:20px}
   .braini-visual.editorial-page .learn-catalog :is(.learn-search input,.learn-topic-select select),.braini-visual.rankings-page .ranking-filter select{font-size:16px}
