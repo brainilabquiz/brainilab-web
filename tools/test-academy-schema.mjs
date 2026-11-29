@@ -20,6 +20,28 @@ const base='https://brainilabgames.com';
 const original=structuredClone({articles,authors,paths});
 const path={...paths[0],coverArticle:paths[0].lessons[1].slug,publishedAt:'2026-09-30 18:56:22.650105+00',updatedAt:'2026-10-01 09:05:03.120000+0230'};
 
+const condition="Read <one> & compare.";
+for(const fixture of [
+ {prerequisites:condition,description:'Getting started',introduction:'<p>Choose a lesson.</p>',added:true},
+ {prerequisites:condition,description:'Getting started',introduction:'<p>Read &lt;one&gt; &amp; <em>compare</em>.</p>',added:false},
+ {prerequisites:condition,description:condition,introduction:'<p>Choose a lesson.</p>',added:false},
+ {prerequisites:'',description:'Getting started',introduction:'<p>Choose a lesson.</p>',added:false},
+]){
+ const {added,...fields}=fixture;
+ const p={...path,...fields};
+ const html=renderLearningPage(template,{paths,articles,authors,path:p});
+ const doc=new JSDOM(html);
+ const main=doc.window.document.querySelector('main');
+ const addedLine=main.querySelector('.course-prerequisites');
+ assert.equal(Boolean(addedLine),added);
+ assert.equal(main.querySelector('one'),null,'Prerequisites are always escaped as ordinary text');
+ if(p.prerequisites){
+  assert.equal(main.textContent.split(p.prerequisites).length,2,'The requirement is visible exactly once');
+  assert.equal(courseOf(html).coursePrerequisites,p.prerequisites);
+ }else assert.equal(courseOf(html).coursePrerequisites,undefined);
+ doc.window.close();
+}
+
 for(const p of [path,{...path,coverArticle:undefined}]){
  const cover=articles.find(a=>a.slug===(p.coverArticle||p.lessons[0].slug)).cover;
  const html=renderLearningPage(template,{paths,articles,authors,path:p});
