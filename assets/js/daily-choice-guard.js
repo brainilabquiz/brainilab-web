@@ -25,7 +25,7 @@ window.BrainiDailyChoiceGuard=(()=>{
     // Signed-in players may have finished on another device, so they still ask the server.
     const existing=typeof BrainiBackendAuth?.getSession==='function'?await BrainiBackendAuth.getSession().catch(()=>undefined):undefined;
     const mainDone=(window.BrainiData?.daily?.().completedGames||[]).includes(ids[0]);
-    if(!mainDone&&(existing===null||existing?.user?.is_anonymous))return {allowed:false,message:'Complete the main Daily first, then come back for your extra.'};
+    if(!mainDone&&(existing===null||existing?.user?.is_anonymous))return {allowed:false,retryable:false,message:'Complete the main Daily first, then come back for your extra.'};
     let sessionTimer;
     try{await Promise.race([BrainiBackendAuth.ensurePlayerSession(),new Promise((_,reject)=>{sessionTimer=setTimeout(()=>reject(new Error('Connection timed out')),8000);})]);}finally{clearTimeout(sessionTimer);}
     const chosen=await rpc(client,'choose_brainilab_daily_extra',{p_game_id:game,p_challenge_date:day});
@@ -45,11 +45,17 @@ window.BrainiDailyChoiceGuard=(()=>{
   if(result.allowed)return false;
   const target=root||document.querySelector('.labgame-shell');
   if(target){
-   target.innerHTML='<section class="daily-load-error" role="status"><h2>Let’s get you to the right game</h2><p></p><a class="btn" href="/daily-quiz/">Today’s Daily</a> <a class="btn-light" href="/games/">All games</a> <button class="btn-light" type="button">Retry</button></section>';
-   target.querySelector('p').textContent=result.message;
-   const retry=target.querySelector('button');
+   // Keep the game's own header (name, picture, one-line description): people arriving from search still see what
+   // the game is. Everything below it gives way to the explanation and the ways forward.
+   const top=target.querySelector(':scope>:is(.daily-mechanic-top,.brainiword-top,.labgame-top)');
+   const panel=document.createElement('section');panel.className='daily-load-error';panel.setAttribute('role','status');
+   panel.innerHTML='<h2>Let’s get you to the right game</h2><p></p><div class="daily-load-error-actions"><a class="btn" href="/daily-quiz/">Today’s Daily</a><a class="btn-light" href="/games/">All games</a><button class="btn-light" type="button">Retry</button></div>';
+   panel.querySelector('p').textContent=result.message;
+   const retry=panel.querySelector('button');
    if(result.retryable===false)retry.remove();
    else retry.onclick=()=>location.reload();
+   if(top){[...target.children].forEach(el=>{if(el!==top)el.remove();});top.after(panel);}
+   else target.replaceChildren(panel);
   }
   return true;
  }
