@@ -14,6 +14,15 @@ async function fixture(query='',test){
  try{await test(ui);assert.equal(writes,0);assert.deepEqual([...d.querySelectorAll('.anytime-grid a')].map(a=>a.getAttribute('href')),before);checks++;}finally{w.close();}
 }
 const staticDoc=new JSDOM(html).window.document;
+const starters=staticDoc.querySelector('.game-starters');
+const follows=staticDoc.defaultView.Node.DOCUMENT_POSITION_FOLLOWING;
+assert.ok(staticDoc.querySelector('[data-game-finder]').compareDocumentPosition(starters)&follows);
+assert.ok(starters.compareDocumentPosition(staticDoc.querySelector('#game-catalogue'))&follows);
+assert.deepEqual([...starters.querySelectorAll('a')].map(a=>a.getAttribute('href')),[
+ '/general-knowledge/general-knowledge-quiz/?difficulty=easy&set=1',
+ '/games/connections/',
+ '/games/math-rush/'
+]);
 assert.equal(staticDoc.querySelector('[data-game-finder]').hidden,true,'No dead controls without JS');
 assert.equal(staticDoc.querySelectorAll('[data-anytime-game]:not([hidden])').length,19,'All games remain crawlable and playable');
 assert.ok(staticDoc.querySelector('a[href="#games-content"]'));assert.equal(staticDoc.querySelector('main').id,'games-content');

@@ -10,6 +10,8 @@ window.BrainiDailyOverview=(function(){
     if(location.hash!=='#daily-extras'){fragmentHandled=false;return;}
     const target=document.getElementById('daily-extras');
     if(fragmentHandled||!target)return;
+    const preview=target.querySelector('.daily-locked-extras');
+    if(preview)preview.open=true;
     fragmentHandled=true;target.tabIndex=-1;
     target.focus({preventScroll:true});target.scrollIntoView?.({block:'start',behavior:'instant'});
   }
@@ -42,7 +44,25 @@ window.BrainiDailyOverview=(function(){
     if(choice){const heading=document.createElement('h2');heading.className='daily-main-heading';heading.textContent='Your main challenge';container.querySelector('.daily-choice-heading').after(heading);}
     // Keep both choices available until one is picked. Afterwards, the unused
     // option remains inspectable without competing with the selected game.
-    if(choice&&status.model.choices.includes(status.bonusChoice)){
+    if(choice&&!status.games[status.model.primary]?.completed&&!status.bonusChoice&&
+       status.model.choices.every(id=>!status.games[id]?.completed)){
+      const heading=container.querySelector('.daily-choice-extra-heading');
+      const extras=container.querySelector('.daily-choice-extras');
+      const preview=document.createElement('details');
+      const summary=document.createElement('summary');
+      const names=Array.from(extras.querySelectorAll('h3'),title=>title.textContent);
+      summary.textContent='Preview '+names.join(' and ');
+      preview.className='daily-locked-extras';
+      heading.classList.add('has-locked-extras');
+      heading.querySelector('h2').textContent='Optional extra';
+      heading.querySelector('p').textContent='Finish the main Daily to choose one extra for up to 1,000 points.';
+      for(const card of extras.querySelectorAll('.daily-choice-card')){
+        card.querySelector('.daily-choice-role').remove();
+        card.querySelector('p:not(.daily-game-description)').remove();
+      }
+      preview.append(summary,extras,container.querySelector('.daily-choice-note'));
+      heading.append(preview);
+    }else if(choice&&status.model.choices.includes(status.bonusChoice)){
       const extras=container.querySelector('.daily-choice-extras');
       const all=[...extras.querySelectorAll('.daily-choice-card')];
       const selected=all.find(card=>card.dataset.dailyGame===status.bonusChoice);
@@ -80,7 +100,19 @@ window.BrainiDailyOverview=(function(){
       const markup='<header class="daily-discovery-header"><div><p class="daily-date">Daily #'+Number(status.dailyNumber)+' <span>·</span> <time datetime="'+day+'">'+date+'</time></p><h1>'+title+'</h1><p class="daily-intro">'+intro+'</p></div><a class="daily-progress-link" href="/profile/?section=progress">My progress →</a></header><div class="daily-dashboard"><div class="daily-play-panel" id="todays-games"><div data-daily-journey-hub>'+journey+'</div></div><aside class="daily-side" aria-label="Your Daily progress"><section class="daily-score-summary"><h2>Your day so far</h2>'+scoreRing(status.brainScore,choice?status.model?.maxScore:10000)+'<p class="daily-score-label">Daily ranking points</p><p class="daily-completion '+(done?'is-complete':'')+'">'+(done?'✓ ':'')+progress+'</p><a href="/rankings/">View rankings →</a></section><div data-braini-continuity>'+(window.BrainiContinuity?.markup?.()||'')+'</div><details class="daily-points-guide"><summary>How points work</summary>'+rules(choice)+'<p>New challenges arrive at 00:00 UTC.</p></details></aside></div>';
       root.querySelector('[data-daily-refresh-error]')?.remove();
       if(renderedMarkup!==markup||!root.querySelector('.daily-dashboard')){
+        const previousPreview=root.querySelector('.daily-locked-extras');
+        const summaryFocused=previousPreview?.querySelector('summary')===document.activeElement;
+        const headingFocused=root.querySelector('#daily-extras')===document.activeElement;
         root.innerHTML=markup;decorateJourney(root,status);
+        const preview=root.querySelector('.daily-locked-extras');
+        if(previousPreview&&preview)preview.open=previousPreview.open;
+        if(summaryFocused||headingFocused){
+          const nextFocus=(summaryFocused&&preview?.querySelector('summary'))||root.querySelector('#daily-extras');
+          if(nextFocus){
+            if(nextFocus.id==='daily-extras')nextFocus.tabIndex=-1;
+            nextFocus.focus({preventScroll:true});
+          }
+        }
         window.BrainiFriendChallenge?.mount(root.querySelector('[data-daily-journey-hub]'),status);
         renderedMarkup=markup;
       }
