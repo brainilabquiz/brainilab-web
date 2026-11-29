@@ -16,6 +16,14 @@ assert.deepEqual(list.itemListElement.map(x=>normalise(x.url)).sort(),routes.sor
 assert.deepEqual(list.itemListElement.map(x=>x.position),Array.from({length:cards.length},(_,i)=>i+1));
 const archiveLinks=[...doc.querySelectorAll('[data-random-past-game]')];
 assert.equal(archiveLinks.length,4);
+function checkGameTitleLinks(document){
+ for(const [slug,name] of [['topic-rush','Topic Rush'],['order-up','Order Up']]){
+  const titleLink=document.querySelector(`#${slug} h2 a`);
+  assert.equal(titleLink?.textContent,name);
+  assert.equal(titleLink.getAttribute('href'),`/games/${slug}/`);
+ }
+}
+checkGameTitleLinks(doc);
 for(const a of archiveLinks){
  const url=new URL(a.getAttribute('href'),'https://brainilabgames.com/games/');
  assert.equal(url.origin,'https://brainilabgames.com');
@@ -35,6 +43,7 @@ for(const fixture of fixtures){
  const links=[...w.document.querySelectorAll('[data-random-past-game]')];
  const readings=[...w.document.querySelectorAll('.catalogue-reading')];assert.equal(readings.length,19);
  const readingHrefs=readings.map(a=>a.getAttribute('href'));w.dispatchEvent(new w.Event('brainilab:datachange'));
+ checkGameTitleLinks(w.document);
  assert.ok(readings.every(a=>a.isConnected),'Score/status hydration preserves each reading action');
  assert.deepEqual([...w.document.querySelectorAll('.catalogue-reading')].map(a=>a.getAttribute('href')),readingHrefs);
  assert.ok(w.document.querySelector('[data-anytime-status]').textContent.includes('Played'),'Existing played feedback remains visible beside the reading');
