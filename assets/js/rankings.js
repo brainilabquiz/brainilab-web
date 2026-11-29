@@ -159,7 +159,7 @@ window.BrainiRankings=(function(){
     return `<span class="ranking-avatar ${small?"small":""}">${photo?`<img src="${photo}" alt="">`:`<img src="${BrainiPeople.resolve(row).avatar}" alt="">`}</span>`;
   }
 
-  function tableRow(row){
+  function tableRow(row,onPodium=false){
     const identity=state.mode==="group"
       ? `${crestHtml(row.crest)}
          <div>
@@ -185,11 +185,28 @@ window.BrainiRankings=(function(){
     const rank=Number(row.rank);
     return `<div role="row" class="ranking-row ${
       row.isMe?"is-me":""
-    } ${rank>=1&&rank<=10?"place-"+rank:""}">
+    } ${rank>=1&&rank<=10?"place-"+rank:""}${onPodium?" in-podium":""}">
       <span class="ranking-position" role="cell" aria-label="Rank ${rank}"><span>${rank<=3?`<svg class="ranking-medal" viewBox="0 0 48 56" aria-hidden="true"><path class="medal-ribbon" d="m11 31-2 23 15-8 15 8-2-23"/><circle cx="24" cy="23" r="20"/><circle class="medal-inner" cx="24" cy="23" r="15"/></svg>`:""}<b>${rank}</b></span></span>
       <div class="ranking-identity" role="cell">${identity}</div>
       <span class="ranking-row-score" role="cell">${scoreText(row)}</span>
     </div>`;
+  }
+
+  // The first three rows stand on a podium. It repeats what the table says, so assistive technology reads the
+  // table (where these rows stay, only visually hidden) and skips this drawing.
+  function podiumMarkup(rows){
+    const teams=state.mode==="group";
+    return `<ol class="ranking-podium" aria-hidden="true">${rows.slice(0,3).map((row,i)=>{
+      const rank=Number(row.rank)||i+1,place=rank>=1&&rank<=3?rank:i+1;
+      const art=teams?crestHtml(row.crest):playerAvatar(row);
+      const detail=teams?`${Number(row.members)||0}/5 members`:row.level?`${escapeText(window.BrainiProgressUI?.tier?.(row.level)?.name||"Level")} Lv ${Number(row.level)}`:"";
+      return `<li class="podium-step place-${place}${row.isMe?" is-me":""}">
+        <span class="podium-art">${art}</span>
+        <strong class="podium-name">${escapeText(row.name)}${row.isMe?'<em class="ranking-you">You</em>':""}</strong>
+        ${detail?`<small class="podium-detail">${detail}</small>`:""}
+        <span class="podium-score">${scoreText(row)}</span>
+        <span class="podium-plinth"><b>${rank}</b></span>
+      </li>`;}).join("")}</ol>`;
   }
 
   function personalRankMarkup(user,data){
@@ -341,9 +358,10 @@ window.BrainiRankings=(function(){
     const title=state.metric==='streak'?'Current streaks':state.gameId==='all'?'Daily Brain Score':$('#rankingGame')?.selectedOptions?.[0]?.textContent||'Leaderboard';
     const visible=rows.slice(0,state.expanded?100:10);
     const personal=personalRankMarkup(data.user,data);
-    return `<div class="ranking-layout"><div class="ranking-main"><section class="ranking-board" aria-label="Leaderboard">
+    const podium=rows.length>=3;
+    return `<div class="ranking-layout"><div class="ranking-main"><section class="ranking-board${podium?" has-podium":""}" aria-label="Leaderboard">
       <header class="ranking-board-heading"><div><p class="ranking-board-period">${currentPeriodLabel()}${state.mode==='friends'?' · Friends':state.region==='country'?' · My country':' · Global'}</p><h2 id="rankingBoardTitle">${escapeText(title)}</h2></div><span class="ranking-player-count">${total.toLocaleString()} ${teams?(total===1?'team':'teams'):(total===1?'player':'players')}</span></header>
-      ${rows.length?`<div class="ranking-list" role="table" aria-labelledby="rankingBoardTitle"><div role="row" class="ranking-list-head"><span role="columnheader">Rank</span><span role="columnheader">${teams?'Team':'Player'}</span><span role="columnheader">${escapeText(data.metricLabel||'Points')}</span></div>${visible.map(tableRow).join('')}</div>`:rankingEmptyMarkup(data)}
+      ${podium?podiumMarkup(rows):""}${rows.length?`<div class="ranking-list" role="table" aria-labelledby="rankingBoardTitle"><div role="row" class="ranking-list-head"><span role="columnheader">Rank</span><span role="columnheader">${teams?'Team':'Player'}</span><span role="columnheader">${escapeText(data.metricLabel||'Points')}</span></div>${visible.map((row,i)=>tableRow(row,podium&&i<3)).join('')}</div>`:rankingEmptyMarkup(data)}
       ${rows.length>10?`<div class="ranking-more-wrap"><button class="ranking-more" data-rank-more aria-expanded="${state.expanded}">${state.expanded?'Show top 10':teams?'Show up to 100 teams':'Show up to 100 players'}</button></div>`:''}
       </section>${rulesMarkup()}</div><aside class="ranking-sidebar" aria-label="Your ranking and progress">${personal}${progressPanelMarkup(data)}</aside></div>`;
   }

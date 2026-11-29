@@ -33,7 +33,10 @@ const rendered=[...w.document.querySelectorAll('.ranking-row')];
 assert.equal(rendered.length,rows.length);
 assert.deepEqual(rendered.map(row=>row.querySelector('.ranking-identity strong').textContent),names,'rank order stays server-provided');
 assert.deepEqual(rendered.map(row=>row.querySelector('.ranking-row-score').textContent.trim()),rows.map(row=>row.score.toLocaleString()),'displayed scores stay exact');
-assert.equal(w.document.querySelectorAll('.rank-avatar[data-default-palette]').length,rows.length);
+assert.equal(w.document.querySelectorAll('.ranking-row .rank-avatar[data-default-palette]').length,rows.length);
+// The podium repeats the top three as a drawing, with the same colours as their rows.
+const podium=[...w.document.querySelectorAll('.ranking-podium .rank-avatar')].map(a=>a.dataset.defaultPalette);
+assert.deepEqual(podium,rendered.slice(0,3).map(row=>row.querySelector('.rank-avatar').dataset.defaultPalette),'podium avatars keep their row colours');
 const markup=rendered.map(row=>row.innerHTML);
 await w.BrainiRankings.render();
 assert.deepEqual([...w.document.querySelectorAll('.ranking-row')].map(row=>row.innerHTML),markup,'refresh keeps colors stable');

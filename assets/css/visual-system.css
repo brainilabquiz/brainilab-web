@@ -2316,3 +2316,52 @@ body.braini-visual :is(.footer-contact a,.marketing-consent p a,.reason-header>a
 body.braini-visual :is(.home-section-head>a,.daily-score-summary>a,.section-head>a,.breadcrumb a,a.geo-text-link),body.profile-page.braini-visual dt>a{min-height:24px;align-content:center}
 /* Avatar choices show a clear keyboard focus ring, also on the one already selected. */
 body.braini-visual .reward-choice:focus-visible{outline:3px solid #3fab34!important;outline-offset:3px!important}
+
+/* ===== Rankings: podium stage and card list (Nov 2026) ===== */
+/* The heading and the top three share a navy stage, like the page bands. The table keeps the first three rows for
+   assistive technology; they are only hidden visually while the podium shows them. */
+body.braini-visual .ranking-board.has-podium{border-top:0;background:var(--navy,#2d296e)}
+body.braini-visual .ranking-board.has-podium .ranking-board-heading{background:transparent;color:#fff;padding-bottom:4px}
+body.braini-visual .ranking-board.has-podium .ranking-board-heading h2{color:#fff}
+body.braini-visual .ranking-board.has-podium .ranking-board-period{color:#d9d6f2}
+body.braini-visual .ranking-board.has-podium .ranking-player-count{color:#fff;border-color:#ffffff59;background:#ffffff14}
+body.braini-visual .ranking-board.has-podium .ranking-row.in-podium{position:absolute!important;width:1px;height:1px;min-height:0!important;margin:-1px;padding:0!important;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+body.braini-visual .ranking-podium{position:relative;display:grid;grid-template-columns:1fr 1.18fr 1fr;align-items:end;gap:12px;margin:0;padding:30px 24px 0;list-style:none;background:radial-gradient(ellipse 42% 62% at 50% 30%,#ffd81338,transparent 72%),radial-gradient(#ffffff17 1.5px,transparent 1.7px) 0 0/26px 26px}
+body.braini-visual .podium-step{--medal:#ffd813;--plinth:linear-gradient(180deg,#ffe46b,#f2c200);--plinth-h:108px;display:flex;flex-direction:column;align-items:center;min-width:0;margin:0;text-align:center;color:#fff}
+body.braini-visual .podium-step:nth-child(1){order:2}
+body.braini-visual .podium-step:nth-child(2){order:1;--plinth-h:80px}
+body.braini-visual .podium-step:nth-child(3){order:3;--plinth-h:62px}
+body.braini-visual .podium-step.place-2{--medal:#cfd5e6;--plinth:linear-gradient(180deg,#f3f5fb,#b8c0d6)}
+body.braini-visual .podium-step.place-3{--medal:#e7a873;--plinth:linear-gradient(180deg,#f8d6b5,#cf8a4f)}
+body.braini-visual .podium-art{position:relative;display:grid;place-items:center;margin-bottom:12px}
+body.braini-visual .podium-art :is(.rank-avatar,.ranking-avatar,.ranking-crest){width:68px;height:68px;min-width:68px;border-radius:50%;box-shadow:0 0 0 4px var(--medal),0 10px 22px #0b083059}
+body.braini-visual .podium-step:nth-child(1) .podium-art :is(.rank-avatar,.ranking-avatar,.ranking-crest){width:88px;height:88px;min-width:88px}
+body.braini-visual .podium-step.is-me .podium-art :is(.rank-avatar,.ranking-avatar,.ranking-crest){box-shadow:0 0 0 4px var(--medal),0 0 0 8px #ffffff8c,0 10px 22px #0b083059}
+body.braini-visual .podium-name{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;max-width:100%;overflow:hidden;font-size:15px;font-weight:800;line-height:1.25;overflow-wrap:anywhere;color:#fff}
+body.braini-visual .podium-name .ranking-you{margin-left:4px;vertical-align:1px}
+body.braini-visual .podium-detail{margin-top:3px;font-size:12px;font-weight:600;color:#d9d6f2}
+body.braini-visual .podium-score{margin-top:6px;font-family:"Pally","Montserrat",system-ui,sans-serif;font-size:24px;font-weight:900;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#fff}
+body.braini-visual .podium-step:nth-child(1) .podium-score{font-size:30px;color:var(--yellow,#ffd813)}
+body.braini-visual .podium-plinth{display:flex;justify-content:center;width:100%;height:var(--plinth-h);margin-top:12px;padding-top:10px;border-radius:16px 16px 0 0;background:var(--plinth);box-shadow:inset 0 2px 0 #ffffffa6,inset 0 -8px 16px #0b08301f}
+body.braini-visual .podium-plinth b{font-family:"Pally","Montserrat",system-ui,sans-serif;font-size:40px;font-weight:900;line-height:1;color:#2d296ecc}
+/* Everyone else: light cards on the paper below the stage. */
+body.braini-visual .ranking-board.has-podium .ranking-list{display:grid;gap:8px;padding:14px;border-radius:0;background:var(--rank-paper,#faf8f2)}
+body.braini-visual .ranking-board.has-podium .ranking-list-head{border-radius:12px}
+body.braini-visual .ranking-board.has-podium .ranking-row{min-height:76px;border:1px solid #e6e1f2;border-radius:16px;background:#fff;box-shadow:0 2px 0 #ebe7f6}
+body.braini-visual .ranking-board.has-podium .ranking-row:not(.place-1,.place-2,.place-3) .ranking-position>span{width:36px;height:36px;border-radius:50%;background:#eeeafa;color:var(--navy,#2d296e);font-weight:900}
+body.braini-visual .ranking-board .ranking-row.is-me{background:#fffbe8;border-color:#f2c200;box-shadow:0 0 0 2px #ffd81359}
+body.braini-visual .ranking-board.has-podium .ranking-more-wrap{background:var(--rank-paper,#faf8f2)}
+@media(max-width:600px){
+  body.braini-visual .ranking-podium{gap:6px;padding:24px 10px 0}
+  body.braini-visual .podium-step{--plinth-h:84px}
+  body.braini-visual .podium-step:nth-child(2){--plinth-h:62px}
+  body.braini-visual .podium-step:nth-child(3){--plinth-h:48px}
+  body.braini-visual .podium-art :is(.rank-avatar,.ranking-avatar,.ranking-crest){width:54px;height:54px;min-width:54px}
+  body.braini-visual .podium-step:nth-child(1) .podium-art :is(.rank-avatar,.ranking-avatar,.ranking-crest){width:68px;height:68px;min-width:68px}
+  body.braini-visual .podium-name{font-size:13px}
+  body.braini-visual .podium-detail{font-size:12px}
+  body.braini-visual .podium-score{font-size:19px}
+  body.braini-visual .podium-step:nth-child(1) .podium-score{font-size:23px}
+  body.braini-visual .podium-plinth b{font-size:30px}
+  body.braini-visual .ranking-board.has-podium .ranking-list{padding:10px}
+}
