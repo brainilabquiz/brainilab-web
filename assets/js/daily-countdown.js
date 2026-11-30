@@ -35,17 +35,19 @@ window.BrainiDailyCountdown=(function(){
     const previous=timers.get(element);
     if(previous) clearInterval(previous);
 
+    // A duration, so no time zone label. The timer stops once a re-render removes the element.
+    let id=null;
     const update=()=>{
+      if(id!==null&&!element.isConnected){clearInterval(id);timers.delete(element);return;}
       element.innerHTML=`
-        <span>Next Daily</span>
+        <span>Next Daily in</span>
         <strong>${text()}</strong>
-        <small>UTC</small>
       `;
     };
 
     update();
 
-    const id=setInterval(update,1000);
+    id=setInterval(update,1000);
     timers.set(element,id);
   }
 

@@ -2408,3 +2408,22 @@ body.braini-visual #official-profiles a[href*="spotify.com"]{--brand-dot:#1db954
 body.braini-visual .daily-load-error-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:4px}
 body.braini-visual .daily-load-error-actions>:is(a,button){display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:0}
 body.braini-visual :is(.daily-mechanic-top,.brainiword-top,.labgame-top)+.daily-load-error{margin:18px auto 22px}
+/* ===== Phone focus while playing (Nov 2026): once a game starts or shows its result, its header shrinks to one row (back
+   link, name, small picture), so the question and every option fit the first phone screen. The eyebrow, description and page
+   date stay on the intro, where people decide to play. Browsers without :has() keep the full header. ===== */
+@media(max-width:600px){
+  body.braini-visual[data-world] :is(.labgame-shell:has(>:is([data-stage],[data-result]):not([hidden])),.connections-shell:has(>:is([data-connections-game],[data-connections-result]):not([hidden])),.daily-mechanic-shell:has(>:is([data-ou-game],[data-ou-result],[data-tr-play],[data-tr-result]):not([hidden])))>:is(.labgame-top,.connections-top,.daily-mechanic-top){display:flex;flex-wrap:nowrap;align-items:center;gap:10px;min-height:0;margin-bottom:14px;padding-top:0;padding-bottom:0}
+  body.braini-visual[data-world] :is(.labgame-shell:has(>:is([data-stage],[data-result]):not([hidden])),.connections-shell:has(>:is([data-connections-game],[data-connections-result]):not([hidden])),.daily-mechanic-shell:has(>:is([data-ou-game],[data-ou-result],[data-tr-play],[data-tr-result]):not([hidden])))>:is(.labgame-top,.connections-top,.daily-mechanic-top)>div:first-child{order:2;flex:1 1 auto;min-width:0;margin:0}
+  body.braini-visual[data-world] :is(.labgame-shell:has(>:is([data-stage],[data-result]):not([hidden])),.connections-shell:has(>:is([data-connections-game],[data-connections-result]):not([hidden])),.daily-mechanic-shell:has(>:is([data-ou-game],[data-ou-result],[data-tr-play],[data-tr-result]):not([hidden])))>:is(.labgame-top,.connections-top,.daily-mechanic-top) :is(.labgame-back,.daily-mechanic-back){order:1;flex:none;align-self:center;margin:0}
+  body.braini-visual[data-world] :is(.labgame-shell:has(>:is([data-stage],[data-result]):not([hidden])),.connections-shell:has(>:is([data-connections-game],[data-connections-result]):not([hidden])),.daily-mechanic-shell:has(>:is([data-ou-game],[data-ou-result],[data-tr-play],[data-tr-result]):not([hidden])))>:is(.labgame-top,.connections-top,.daily-mechanic-top) :is(.world-art,.discovery-art,.math-entry-art){order:3;flex:none;width:48px;height:48px;margin:0;padding:0;transform:none}
+  body.braini-visual[data-world] :is(.labgame-shell:has(>:is([data-stage],[data-result]):not([hidden])),.connections-shell:has(>:is([data-connections-game],[data-connections-result]):not([hidden])),.daily-mechanic-shell:has(>:is([data-ou-game],[data-ou-result],[data-tr-play],[data-tr-result]):not([hidden])))>:is(.labgame-top,.connections-top,.daily-mechanic-top) :is(.labgame-eyebrow,.connections-eyebrow,.daily-mechanic-eyebrow,p){display:none}
+  body.braini-visual[data-world] :is(.labgame-shell:has(>:is([data-stage],[data-result]):not([hidden])),.connections-shell:has(>:is([data-connections-game],[data-connections-result]):not([hidden])),.daily-mechanic-shell:has(>:is([data-ou-game],[data-ou-result],[data-tr-play],[data-tr-result]):not([hidden])))>:is(.labgame-top,.connections-top,.daily-mechanic-top) h1{margin:0;font-size:22px;line-height:1.12;overflow-wrap:anywhere}
+}
+/* ===== Next Daily countdown (Nov 2026): readable labels on Home, and the same countdown in the Daily page header once today's
+   main Daily is done, so people know when to come back. ===== */
+body.braini-visual .next-daily-countdown span{font-size:12px;letter-spacing:.04em}
+body.braini-visual .next-daily-countdown strong{font-size:17px}
+body.braini-visual .daily-discovery-header .next-daily-countdown{justify-content:flex-start;margin:14px 0 0;padding:10px 16px;border:1.5px solid #e2c766;background:#fff;color:var(--navy,#2d296e);box-shadow:0 6px 16px #2d296e14}
+body.braini-visual .daily-discovery-header .next-daily-countdown span{color:#5b5670}
+body.braini-visual .daily-discovery-header .next-daily-countdown strong{color:var(--navy,#2d296e)}
+@media(max-width:600px){body.braini-visual .daily-discovery-header .next-daily-countdown{width:max-content;min-height:44px;align-items:center}}
