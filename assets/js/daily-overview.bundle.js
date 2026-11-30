@@ -831,17 +831,19 @@ window.BrainiDailyCountdown=(function(){
     const previous=timers.get(element);
     if(previous) clearInterval(previous);
 
+    // A duration, so no time zone label. The timer stops once a re-render removes the element.
+    let id=null;
     const update=()=>{
+      if(id!==null&&!element.isConnected){clearInterval(id);timers.delete(element);return;}
       element.innerHTML=`
-        <span>Next Daily</span>
+        <span>Next Daily in</span>
         <strong>${text()}</strong>
-        <small>UTC</small>
       `;
     };
 
     update();
 
-    const id=setInterval(update,1000);
+    id=setInterval(update,1000);
     timers.set(element,id);
   }
 
@@ -1631,13 +1633,14 @@ window.BrainiDailyOverview=(function(){
       const title=done?'That’s today’s Daily done.':'Your daily brain break.';
       const intro=done?'Your score is saved. Fancy another round?':choice?'One fresh challenge for your streak. An optional extra when you fancy more.':'Four fresh puzzles. Pick one, get curious, and see what you discover.';
       const journey=await BrainiDailyJourney.markup({status});if(request!==revision||owner!==ownerKey())return;
-      const markup='<header class="daily-discovery-header"><div><p class="daily-date">Daily #'+Number(status.dailyNumber)+' <span>·</span> <time datetime="'+day+'">'+date+'</time></p><h1>'+title+'</h1><p class="daily-intro">'+intro+'</p></div><a class="daily-progress-link" href="/profile/?section=progress">My progress →</a></header><div class="daily-dashboard"><div class="daily-play-panel" id="todays-games"><div data-daily-journey-hub>'+journey+'</div></div><aside class="daily-side" aria-label="Your Daily progress"><section class="daily-score-summary"><h2>Your day so far</h2>'+scoreRing(status.brainScore,choice?status.model?.maxScore:10000)+'<p class="daily-score-label">Daily ranking points</p><p class="daily-completion '+(done?'is-complete':'')+'">'+(done?'✓ ':'')+progress+'</p><a href="/rankings/">View rankings →</a></section><div data-braini-continuity>'+(window.BrainiContinuity?.markup?.()||'')+'</div><details class="daily-points-guide"><summary>How points work</summary>'+rules(choice)+'<p>New challenges arrive at 00:00 UTC.</p></details></aside></div>';
+      const markup='<header class="daily-discovery-header"><div><p class="daily-date">Daily #'+Number(status.dailyNumber)+' <span>·</span> <time datetime="'+day+'">'+date+'</time></p><h1>'+title+'</h1><p class="daily-intro">'+intro+'</p>'+(done?'<div class="next-daily-countdown" data-next-daily-countdown></div>':'')+'</div><a class="daily-progress-link" href="/profile/?section=progress">My progress →</a></header><div class="daily-dashboard"><div class="daily-play-panel" id="todays-games"><div data-daily-journey-hub>'+journey+'</div></div><aside class="daily-side" aria-label="Your Daily progress"><section class="daily-score-summary"><h2>Your day so far</h2>'+scoreRing(status.brainScore,choice?status.model?.maxScore:10000)+'<p class="daily-score-label">Daily ranking points</p><p class="daily-completion '+(done?'is-complete':'')+'">'+(done?'✓ ':'')+progress+'</p><a href="/rankings/">View rankings →</a></section><div data-braini-continuity>'+(window.BrainiContinuity?.markup?.()||'')+'</div><details class="daily-points-guide"><summary>How points work</summary>'+rules(choice)+'<p>New challenges arrive at 00:00 UTC.</p></details></aside></div>';
       root.querySelector('[data-daily-refresh-error]')?.remove();
       if(renderedMarkup!==markup||!root.querySelector('.daily-dashboard')){
         const previousPreview=root.querySelector('.daily-locked-extras');
         const summaryFocused=previousPreview?.querySelector('summary')===document.activeElement;
         const headingFocused=root.querySelector('#daily-extras')===document.activeElement;
         root.innerHTML=markup;decorateJourney(root,status);
+        root.querySelectorAll('[data-next-daily-countdown]').forEach(el=>window.BrainiDailyCountdown?.mount(el));
         const preview=root.querySelector('.daily-locked-extras');
         if(previousPreview&&preview)preview.open=previousPreview.open;
         if(summaryFocused||headingFocused){
