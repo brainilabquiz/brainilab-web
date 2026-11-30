@@ -2427,3 +2427,32 @@ body.braini-visual .daily-discovery-header .next-daily-countdown{justify-content
 body.braini-visual .daily-discovery-header .next-daily-countdown span{color:#5b5670}
 body.braini-visual .daily-discovery-header .next-daily-countdown strong{color:var(--navy,#2d296e)}
 @media(max-width:600px){body.braini-visual .daily-discovery-header .next-daily-countdown{width:max-content;min-height:44px;align-items:center}}
+/* ===== Read next after a round (Nov 2026): the result's reading suggestion and the game page's article cards, with their
+   covers, right after the progress reward. ===== */
+body.braini-visual .post-read-next{margin:22px 0 6px;text-align:left}
+body.braini-visual .post-read-next h3{margin:0 0 10px;color:var(--navy,#2d296e);font:800 19px/1.2 Pally,Montserrat,system-ui,sans-serif}
+body.braini-visual .post-read-list{display:grid;gap:10px}
+body.braini-visual .post-read-next :is(.post-guide,.post-read-card){display:grid;grid-template-columns:84px minmax(0,1fr);grid-template-rows:auto auto;column-gap:14px;row-gap:3px;align-items:center;box-sizing:border-box;min-height:86px;margin:0;padding:10px 14px 10px 10px;border:1px solid #e3def0;border-radius:16px;background:#fff;color:var(--navy,#2d296e);text-align:left;text-decoration:none;box-shadow:0 6px 16px #2d296e0f;transition:border-color .15s,box-shadow .15s,transform .15s}
+body.braini-visual .post-read-next .post-guide{border-color:#cfe3b8;background:#f6fbef}
+body.braini-visual .post-read-next :is(.post-guide,.post-read-card):hover{border-color:#b9b0dc;box-shadow:0 10px 22px #2d296e24;transform:translateY(-1px)}
+body.braini-visual .post-read-next :is(.post-guide,.post-read-card):focus-visible{outline:3px solid var(--navy,#2d296e);outline-offset:2px}
+body.braini-visual .post-read-next :is(.post-guide,.post-read-card)>span:first-child{grid-column:2;grid-row:1;align-self:end;margin:0;color:#5b5670;font-size:12px;font-weight:700;line-height:1.3}
+body.braini-visual .post-read-next .post-guide>span:first-child{color:#46603a}
+body.braini-visual .post-read-next :is(.post-guide,.post-read-card)>strong{grid-column:2;grid-row:2;align-self:start;font-size:15px;font-weight:800;line-height:1.3}
+body.braini-visual .post-read-next .post-read-thumb{display:block;grid-column:1;grid-row:1/3;width:84px;height:64px;margin:0;border-radius:12px;background:#ece8f6 center/cover no-repeat}
+body.braini-visual .post-read-next .post-read-thumb.is-empty{background:#fff3c4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232d296e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 5.5c3-1.5 6.5-1.5 10 1 3.5-2.5 7-2.5 10-1v13c-3-1.5-6.5-1.5-10 1-3.5-2.5-7-2.5-10-1z'/%3E%3Cpath d='M12 6.5v13'/%3E%3C/svg%3E") center/30px no-repeat}
+@media(prefers-reduced-motion:reduce){body.braini-visual .post-read-next :is(.post-guide,.post-read-card){transition:none}body.braini-visual .post-read-next :is(.post-guide,.post-read-card):hover{transform:none}}
+/* ===== Learn article endings with covers, and a reading progress line (Nov 2026). "A little more to discover" shows each
+   suggestion with its cover, topic and reading time. The progress line is CSS only (scroll-driven), so it costs no script;
+   browsers without scroll timelines simply do not show it. ===== */
+body.braini-visual .article-reading .article-next li a.article-next-card{display:grid;grid-template-columns:96px minmax(0,1fr) auto;align-items:center;gap:14px;padding:10px 14px 10px 10px;border-left-width:1px;border-radius:16px;background:#fff;line-height:1.3}
+body.braini-visual .article-reading .article-next .article-next-card img{display:block;width:96px;height:72px;margin:0;border-radius:12px;object-fit:cover;background:#ece8f6}
+body.braini-visual .article-reading .article-next .article-next-copy{display:grid;gap:4px;min-width:0}
+body.braini-visual .article-reading .article-next .article-next-copy>span{color:#5b5670;font-size:12px;font-weight:700}
+body.braini-visual .article-reading .article-next .article-next-copy>strong{color:var(--navy,#2d296e);font-size:16px;font-weight:800;line-height:1.3}
+body.braini-visual .article-reading .article-next .article-next-arrow{color:var(--navy,#2d296e);font-weight:800}
+body.braini-visual .article-reading .article-next .article-next-card:hover strong{text-decoration:underline;text-underline-offset:3px}
+@supports (animation-timeline:scroll()){
+  body.braini-visual:has(main .article-reading)::after{content:"";position:fixed;top:0;left:0;right:0;z-index:1200;height:4px;background:var(--yellow,#ffd813);transform-origin:0 50%;transform:scaleX(0);pointer-events:none;animation:braini-reading-progress linear both;animation-timeline:scroll(root block)}
+  @keyframes braini-reading-progress{to{transform:scaleX(1)}}
+}
