@@ -18,6 +18,19 @@
   const chapterChecks = new Map(chapters.map(lesson => [lesson.id,
     [...lesson.querySelectorAll('[data-academy-check]')].map(check => lesson.id + ':' + check.dataset.academyCheck)
   ]));
+  const outlineBadges = new Map();
+  for (const link of course.querySelectorAll('[data-reader-outline] a[href^="#"]')) {
+    const id = link.getAttribute('href').slice(1);
+    if (!chapterIds.has(id)) continue;
+    const badge = document.createElement('span');
+    badge.className = 'course-outline-complete';
+    badge.dataset.lessonComplete = '';
+    badge.textContent = 'Completed';
+    badge.hidden = true;
+    link.classList.add('course-outline-lesson');
+    link.append(badge);
+    outlineBadges.set(id, badge);
+  }
   const checkIds = checksFor(course);
   const subscribers = new Set();
   const memory = new Map();
@@ -96,18 +109,23 @@
     if (signIn) signIn.hidden = actor !== 'guest';
     if (retry) retry.hidden = !failed;
     const saved = cursor(get(key('cursor')));
-    const recent = saved?.lesson || chapters.findLast(lesson => chapterChecks.get(lesson.id).some(readAttempt))?.id;
-    const index = chapters.findIndex(lesson => lesson.id === recent);
+    const lessons = chapters.map(lesson => account.lessonState(lesson.id, chapterChecks.get(lesson.id).map(readAttempt)));
+    const started = !!saved || lessons.some(lesson => lesson.attempted);
+    const index = account.resumeIndex(lessons, saved?.lesson);
+    for (const lesson of lessons) {
+      const badge = outlineBadges.get(lesson.id);
+      if (badge) badge.hidden = !lesson.completed;
+    }
     if (resume) {
-      resume.hidden = index < 0;
-      if (index >= 0) {
-        resume.href = '#' + chapters[index].id;
-        resume.textContent = 'Continue lesson ' + (index + 1) + ' →';
+      resume.hidden = !started;
+      if (started) {
+        resume.href = index >= 0 ? '#' + chapters[index].id : '#course-overview';
+        resume.textContent = index >= 0 ? 'Continue lesson ' + (index + 1) + ' →' : 'Review course →';
       }
     }
     if (start) {
-      start.textContent = index >= 0 ? 'Start from lesson 1' : 'Start lesson 1 →';
-      start.classList.toggle('course-outline-link', index >= 0);
+      start.textContent = started ? 'Start from lesson 1' : 'Start lesson 1 →';
+      start.classList.toggle('course-outline-link', started);
     }
     for (const listener of subscribers) listener();
   }
