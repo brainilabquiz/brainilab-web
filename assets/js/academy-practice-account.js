@@ -34,6 +34,22 @@ window.BrainiAcademyAccount = (() => {
     return !current || (candidate && candidate.at > current.at) ? candidate : current;
   }
 
+  function lessonState(id, attempts) {
+    return {
+      id,
+      attempted: attempts.some(Boolean),
+      completed: attempts.length > 0 && attempts.every(answer => answer?.passed)
+    };
+  }
+
+  function resumeIndex(lessons, last) {
+    const saved = lessons.findIndex(lesson => lesson.id === last);
+    const current = saved >= 0 ? saved : lessons.findLastIndex(lesson => lesson.attempted);
+    if (current >= 0 && !lessons[current].completed) return current;
+    const next = lessons.findIndex((lesson, index) => index > current && !lesson.completed);
+    return next >= 0 ? next : lessons.findIndex(lesson => !lesson.completed);
+  }
+
   function loadScript(src) {
     return new Promise((resolve, reject) => {
       const script = document.createElement('script');
@@ -101,5 +117,5 @@ window.BrainiAcademyAccount = (() => {
   }
 
   return {prefix, legacyPrefix, legacyOwnerKey, key, readStored, attempt, legacyAttempt,
-    validCursor, latestCursor, bounded, watch};
+    validCursor, latestCursor, lessonState, resumeIndex, bounded, watch};
 })();

@@ -312,6 +312,32 @@ details.course-nav[data-reader-outline][open] > summary { margin-block-end: .35r
   font-weight: 800;
   text-decoration-thickness: .14em;
 }
+.course-nav a.course-outline-lesson {
+  flex-wrap: wrap;
+  align-content: center;
+  gap: .2rem .5rem;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.course-nav .course-outline-complete {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: .2rem;
+  max-inline-size: 100%;
+  padding: .05rem .4rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: var(--soft-green);
+  color: #22592d;
+  font-size: .75rem;
+  font-weight: 750;
+  line-height: 1.35;
+}
+.course-nav .course-outline-complete[hidden] { display: none; }
+@media (forced-colors: active) {
+  .course-nav .course-outline-complete { background: Canvas; color: CanvasText; }
+}
 .course-nav .course-nav-extra { margin: .55rem 0 0; }
 .work-nav-label { margin: .5rem .4rem .1rem; font-size: .88rem; font-weight: 700; color: var(--accent); }
 .course-nav-extra a, .level-jump { font-weight: 700; }

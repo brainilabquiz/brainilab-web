@@ -35,14 +35,10 @@
   }
 
   function summarize(card, reader, includeLegacy) {
-    const lessons = courses[card.slug];
     const remote = cloud.get(card.slug);
-    const lessonIds = new Set(lessons.map(lesson => lesson.id));
     const own = id => reader.get(account.key(actor, card.slug, id));
-    let completed = 0;
-    let recent = '';
-    for (const lesson of lessons) {
-      const correct = lesson.checks.map(check => {
+    const lessons = courses[card.slug].map(lesson => {
+      const attempts = lesson.checks.map(check => {
         const id = lesson.id + ':' + check.key;
         const records = [
           account.attempt(remote?.attempts?.[id], check.options),
@@ -51,16 +47,20 @@
         if (includeLegacy) {
           records.push(account.legacyAttempt(card.slug, id, check, reader.get));
         }
-        if (records.some(Boolean)) recent = lesson.id;
-        return records.some(record => record?.passed);
+        return records.some(Boolean) ? {passed: records.some(record => record?.passed)} : null;
       });
-      if (correct.every(Boolean)) completed++;
-    }
+      return account.lessonState(lesson.id, attempts);
+    });
+    const lessonIds = new Set(lessons.map(lesson => lesson.id));
     const onDevice = account.validCursor(own('cursor'), lessonIds);
     const fromAccount = account.validCursor(remote?.cursor, lessonIds);
     const position = account.latestCursor(fromAccount, onDevice);
-    const last = position?.lesson || recent;
-    return {lessons, completed, last};
+    return {
+      lessons,
+      completed: lessons.filter(lesson => lesson.completed).length,
+      started: !!position || lessons.some(lesson => lesson.attempted),
+      index: account.resumeIndex(lessons, position?.lesson)
+    };
   }
 
   function paint() {
@@ -77,20 +77,19 @@
         card.panel.hidden = true;
         continue;
       }
-      const {lessons, completed, last} = summarize(card, reader, showLegacy);
-      const known = (ready && (actor !== 'guest' || reader.available)) || !!last;
-      const index = lessons.findIndex(lesson => lesson.id === last);
+      const {lessons, completed, started, index} = summarize(card, reader, showLegacy);
+      const known = (ready && (actor !== 'guest' || reader.available)) || started;
       if (!known) {
         card.panel.hidden = true;
         continue;
       }
-      hasCachedProgress ||= !!last;
-      const label = index >= 0 ? 'Continue lesson ' + (index + 1) : 'Start lesson 1';
+      hasCachedProgress ||= started;
+      const label = index < 0 ? 'Review course' : started ? 'Continue lesson ' + (index + 1) : 'Start lesson 1';
       card.panel.hidden = false;
       card.count.textContent = completed + ' of ' + lessons.length + ' lessons completed';
       card.meter.max = lessons.length;
       card.meter.value = completed;
-      card.link.href = card.overview.pathname + '#' + encodeURIComponent(lessons[Math.max(0, index)].id);
+      card.link.href = index < 0 ? card.overview.pathname : card.overview.pathname + '#' + encodeURIComponent(lessons[index].id);
       card.link.textContent = label;
       card.link.setAttribute('aria-label', label + ' in ' + card.title);
     }
