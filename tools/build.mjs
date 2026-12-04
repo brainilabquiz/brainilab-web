@@ -8,6 +8,7 @@ import {homeFirstPaint,homeConsentFirstResponse,homeSeasonFirstPaint} from '../l
 import {brandLogoAVIF} from '../lib/brand-logo-images.js';
 import {skipToContent} from './skip-to-content.mjs';
 import {entryConsent} from '../lib/entry-consent.js';
+import {buildAcademyCatalog} from './build-academy-catalog.mjs';
 // Publish one clean directory; keep editable sources and historical notes out.
 import {build} from 'esbuild';
 import {mkdir,copyFile,rm,lstat,stat,readdir,readFile,writeFile} from 'node:fs/promises';
@@ -170,13 +171,14 @@ for(const file of publicFiles.filter(file=>file.endsWith('.html'))){
   if(file==='index.html')html=homeSeasonFirstPaint(html,file,await readFile(path.join(output,'assets/css/halloween.css'),'utf8'),halloweenAssets['assets/css/halloween.css']);
   await writeFile(path.join(output,file),html);
 }
+await buildAcademyCatalog(output);
 console.log('Page CSS bundles: '+pageStyleBundles.map(item=>item.page+' '+item.sheets+' sheets → 1').join('; '));
 for(const required of ['index.html','404.html','learn/index.html','assets/js/home.bundle.js','_headers']){
   await stat(path.join(output,required));
 }
 await import('./test-digital-skills-release.mjs');
 await import('./test-academy-practice.mjs');
-console.log(`Built ${publicFiles.length} public files in dist; ${count} JS/CSS files minified (${original} → ${compressed} bytes).`);
+console.log(`Built ${publicFiles.length+1} public files in dist; ${count} JS/CSS files minified (${original} → ${compressed} bytes).`);
 const {releaseManifest}=await import('./release-manifest.mjs');
 console.log('Release identity: '+JSON.stringify(await releaseManifest(root)));
 

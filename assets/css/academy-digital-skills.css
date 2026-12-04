@@ -156,6 +156,70 @@ h4 { font-size: 1.08rem; }
 }
 .course-card-link:is(:hover, :focus-visible) .course-card-action { text-decoration: underline; text-underline-offset: .18em; }
 
+.course-card[data-catalog-course] { flex-direction: column; }
+.catalogue-sync {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: .85rem;
+}
+.catalogue-sync [data-catalog-status] {
+  max-inline-size: 65ch;
+  margin: 0 0 .65rem;
+  color: var(--muted);
+  font-size: .9rem;
+}
+.course-card[data-catalog-course] .course-card-learning {
+  display: grid;
+  align-items: center;
+  gap: .55rem 1rem;
+  margin-inline: clamp(.84rem, 2.45vw, 1.5rem);
+  padding-block: .8rem 1rem;
+  border-block-start: 1px solid var(--rule);
+}
+.course-card-progress { min-inline-size: 0; }
+.course-card-progress [data-catalog-count] { margin: 0 0 .3rem; font-size: .86rem; font-weight: 750; }
+.course-card-progress [data-catalog-meter] {
+  display: block;
+  inline-size: 100%;
+  block-size: .6rem;
+  accent-color: var(--accent);
+}
+.course-card[data-catalog-course] .course-card-continue,
+.catalogue-sync .catalogue-retry {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  padding: .5rem .75rem;
+  border: 1px solid var(--navy);
+  border-radius: .65rem;
+  font: inherit;
+  font-size: .88rem;
+  font-weight: 800;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.course-card[data-catalog-course] .course-card-continue {
+  background: var(--navy);
+  color: #fff;
+  text-decoration: none;
+}
+.catalogue-sync .catalogue-retry {
+  margin-block-end: .65rem;
+  background: var(--card);
+  color: var(--navy);
+  cursor: pointer;
+}
+.course-card[data-catalog-course] .course-card-continue:is(:hover, :focus-visible),
+.catalogue-sync .catalogue-retry:is(:hover, :focus-visible) { text-decoration: underline; }
+.course-card[data-catalog-course] .course-card-continue:focus-visible,
+.catalogue-sync .catalogue-retry:focus-visible { outline: 3px solid var(--focus); outline-offset: .18rem; }
+.course-card[data-catalog-course] .course-card-learning[hidden],
+.course-card[data-catalog-course] .course-card-continue[hidden],
+.catalogue-sync [hidden] { display: none; }
+
 .course-overview { margin-block-end: 1.4rem; border: 1px solid var(--rule); border-radius: var(--academy-radius); background: var(--card); }
 .course-overview dl {
   display: grid;
