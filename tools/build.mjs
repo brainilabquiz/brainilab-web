@@ -175,6 +175,7 @@ for(const required of ['index.html','404.html','learn/index.html','assets/js/hom
   await stat(path.join(output,required));
 }
 await import('./test-digital-skills-release.mjs');
+await import('./test-academy-practice.mjs');
 console.log(`Built ${publicFiles.length} public files in dist; ${count} JS/CSS files minified (${original} → ${compressed} bytes).`);
 const {releaseManifest}=await import('./release-manifest.mjs');
 console.log('Release identity: '+JSON.stringify(await releaseManifest(root)));

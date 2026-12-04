@@ -407,7 +407,7 @@ details.course-nav[data-reader-outline][open] > summary { margin-block-end: .35r
   border-radius: .65rem;
 }
 .lesson-notes > summary,
-.lesson > .practice > details > summary {
+.practice-task summary {
   min-block-size: 44px;
   padding-block: .6rem;
   line-height: 1.45;
@@ -419,26 +419,98 @@ details.course-nav[data-reader-outline][open] > summary { margin-block-end: .35r
   border-inline-start: 1px solid var(--rule);
   padding: clamp(.85rem, 3vw, 1.3rem);
 }
-.lesson > .practice > ol {
+.practice-task > ol {
   margin-block: .65rem;
   padding: .65rem .65rem .65rem 2rem;
   border-radius: .65rem;
   background: var(--card);
 }
-.lesson > .practice > ol li + li { margin-block-start: .48rem; }
-.lesson > .practice > ol li::marker { color: var(--accent); font-weight: 800; }
-.lesson > .practice > details {
+.practice-task > ol li + li { margin-block-start: .48rem; }
+.practice-task > ol li::marker { color: var(--accent); font-weight: 800; }
+.practice-task, .practice-task > details {
   margin-block-start: .85rem;
   padding-inline: .75rem;
   border: 1px solid var(--rule);
   border-radius: .65rem;
   background: var(--card);
 }
-.lesson > .practice > details[open] { padding-block-end: .8rem; }
+.practice-task[open], .practice-task > details[open] { padding-block-end: .8rem; }
 .lesson :is(.lesson-example, .practice):focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: .15rem;
 }
+.academy-check-form { display: grid; gap: .75rem; margin-block: .75rem .45rem; }
+.academy-check-options {
+  display: grid;
+  gap: .45rem;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.academy-check-options legend {
+  max-inline-size: 100%;
+  margin-block-end: .7rem;
+  padding: 0;
+  font-weight: 720;
+  overflow-wrap: anywhere;
+}
+.academy-check-choice {
+  display: flex;
+  gap: .65rem;
+  align-items: flex-start;
+  min-block-size: 44px;
+  padding: .56rem .7rem;
+  border: 1px solid var(--rule);
+  border-radius: .6rem;
+  background: var(--card);
+  cursor: pointer;
+}
+.academy-check-choice > span { min-inline-size: 0; overflow-wrap: anywhere; }
+.academy-check-choice input {
+  flex: 0 0 auto;
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+  margin: .18rem 0 0;
+  accent-color: var(--accent);
+}
+.academy-check-choice:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+.academy-check-choice:has(input:checked) { border-color: var(--accent); }
+.academy-check-choice[data-check-result="correct"] { border-color: #286044; }
+.academy-check-choice[data-check-result="incorrect"] { border-color: #8a3c2d; }
+.academy-check-button {
+  justify-self: start;
+  min-block-size: 44px;
+  padding: .5rem .85rem;
+  border: 1px solid var(--navy);
+  border-radius: .6rem;
+  background: var(--navy);
+  color: #fff;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+}
+.academy-check-button:hover { text-decoration: underline; }
+.academy-check-feedback { margin: 0; }
+.academy-check-feedback[data-check-result] {
+  padding: .65rem .8rem;
+  border-inline-start: .22rem solid currentColor;
+  border-radius: .45rem;
+  background: var(--card);
+}
+.academy-check-feedback[data-check-result="correct"] { color: #22563c; }
+.academy-check-feedback:is([data-check-result="incorrect"], [data-check-result="missing"]) { color: #793327; }
+.academy-check-feedback > strong, .academy-check-correction { display: block; }
+.academy-check-correction { margin-block-end: .3rem; }
+.academy-practice-progress { margin-block: .65rem 1rem; }
+.academy-practice-progress progress {
+  display: block;
+  width: min(100%, 22rem);
+  height: .7rem;
+  margin-block: .4rem;
+  accent-color: var(--accent);
+}
+.academy-practice-progress small { color: var(--muted); }
 .teaching { margin-block: 1.15rem; }
 .code-example { display: grid; grid-template-columns: minmax(0, 1fr); }
 pre { max-width: 100%; overflow: auto; background: var(--nav); color: #eaf1ff; padding: 1rem; border-radius: .48rem; margin: .52rem 0 .82rem; font-size: .87rem; line-height: 1.55; tab-size: 4; }
