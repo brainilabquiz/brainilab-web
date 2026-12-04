@@ -1,14 +1,13 @@
 (() => {
   const course = document.querySelector('[data-practice-course]');
-  if (!course) return;
+  const account = window.BrainiAcademyAccount;
+  if (!course || !account) return;
 
   const slug = course.dataset.practiceCourse;
-  const base = 'braini.academy.sync.v1:';
-  const legacyPrefix = 'braini.academy.practice.v1:';
+  const {legacyPrefix, legacyOwnerKey, latestCursor, bounded} = account;
   const legacy = legacyPrefix + slug + ':';
   const otherCourses = ['accessible-web-design', 'digital-safety', 'practical-generative-ai-literacy',
     'python-automation', 'spreadsheet-data-analysis'].filter(candidate => candidate !== slug);
-  const legacyOwnerKey = base + 'legacy-owner';
   const status = course.querySelector('[data-academy-sync-status]');
   const signIn = course.querySelector('[data-academy-sign-in]');
   const retry = course.querySelector('[data-academy-sync-retry]');
@@ -27,10 +26,6 @@
   let identityReady = false;
   let persistent = true;
   let accountClient;
-  let authClient;
-  let sessionKey = '';
-  let authEvent = 0;
-  let connecting = false;
   let scope = {};
   let lastVisited = '';
   let notice = '';
@@ -38,11 +33,8 @@
 
   function get(key) {
     if (memory.has(key)) return memory.get(key);
-    let raw;
-    try { raw = localStorage.getItem(key); }
+    try { return account.readStored(key); }
     catch { persistent = false; return null; }
-    try { return JSON.parse(raw || 'null'); }
-    catch { return null; }
   }
 
   function put(key, value) {
@@ -55,10 +47,6 @@
     }
   }
 
-  function validAt(at) {
-    return Number.isSafeInteger(at) && at >= 0;
-  }
-
   function checksFor(root) {
     return new Map([...root.querySelectorAll('[data-academy-check]')].map(check => [
       check.closest('.lesson').id + ':' + check.dataset.academyCheck,
@@ -67,24 +55,15 @@
   }
 
   function attempt(value, checkId, definitions = checkIds) {
-    if (!value || !Number.isInteger(value.choice) || value.choice < 0 ||
-        value.choice >= definitions.get(checkId).options || typeof value.checked !== 'boolean') return null;
-    return {choice: value.choice, checked: value.checked, passed: value.passed === true, at: validAt(value.at) ? value.at : 0};
+    return account.attempt(value, definitions.get(checkId).options);
   }
 
   function cursor(value) {
-    return chapterIds.has(value?.lesson) && validAt(value.at) ? {lesson: value.lesson, at: value.at} : null;
+    return account.validCursor(value, chapterIds);
   }
 
   function oldAttempt(id, courseSlug = slug, definitions = checkIds) {
-    const source = legacyPrefix + courseSlug + ':' + id;
-    const item = attempt(get(source), id, definitions);
-    const passed = get(source + ':passed') === 1;
-    if (item) {
-      item.at = 0;
-      item.passed ||= passed;
-    }
-    return item || (passed ? attempt({choice: definitions.get(id).correct, checked: true, passed: true, at: 0}, id, definitions) : null);
+    return account.legacyAttempt(courseSlug, id, definitions.get(id), get);
   }
 
   function mergeAttempt(current, candidate) {
@@ -93,16 +72,12 @@
     return {...(candidate.at > current.at ? candidate : current), passed: current.passed || candidate.passed};
   }
 
-  function latestCursor(current, candidate) {
-    return !current || (candidate && candidate.at > current.at) ? candidate : current;
-  }
-
   function same(a, b) {
     return JSON.stringify(a) === JSON.stringify(b);
   }
 
   function key(id, owner = actor, courseSlug = slug) {
-    return base + owner + ':' + courseSlug + ':' + id;
+    return account.key(owner, courseSlug, id);
   }
 
   function readAttempt(id) {
@@ -223,10 +198,6 @@
     void sync(scope);
   }
 
-  function bounded(query) {
-    return query.abortSignal && AbortSignal.timeout ? query.abortSignal(AbortSignal.timeout(10000)) : query;
-  }
-
   async function importOtherCourses(owner, token) {
     if (token.imported || get(legacyOwnerKey) !== owner) return;
     const storageKeys = persistent ? Object.keys(localStorage) : [];
@@ -308,13 +279,12 @@
     }
   }
 
-  function identify(session) {
-    const user = session?.user;
-    const next = user && user.is_anonymous !== true && /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(user.id) ? user.id : 'guest';
+  function identify(next, client) {
     if (identityReady && next === actor) return;
     const first = !identityReady;
     identityReady = true;
     actor = next;
+    accountClient = client;
     scope = {};
     failed = false;
     notice = '';
@@ -330,56 +300,17 @@
     if (actor !== 'guest') void sync(scope);
   }
 
-  function loadScript(src) {
-    return new Promise((resolve, reject) => {
-      const script = document.createElement('script');
-      script.src = src;
-      script.onload = resolve;
-      script.onerror = reject;
-      document.head.append(script);
-    });
+  function unavailable() {
+    failed = true;
+    notice = persistent ? 'Account sync is unavailable. Practice is saved in this browser.' : 'Account sync is unavailable. Practice is available during this visit.';
+    paint();
   }
 
-  async function connect() {
-    if (connecting) return;
-    connecting = true;
-    try {
-      if (!window.BrainiBackendAuth?.getClient) {
-        if (!window.BRAINI_SUPABASE) await loadScript('/assets/js/supabase-config.js');
-        const endpoint = new URL(window.BRAINI_SUPABASE.url);
-        sessionKey = 'sb-' + endpoint.hostname.split('.')[0] + '-auth-token';
-        if (!get(sessionKey)) { identify(null); return; }
-        if (!window.supabase) await loadScript('/assets/js/vendor/supabase-js-2.119.2.js');
-        await loadScript('/assets/js/supabase-auth.js');
-      }
-      const client = authClient || window.BrainiBackendAuth?.getClient?.();
-      if (!client) { identify(null); return; }
-      if (!authClient) {
-        accountClient = client;
-        authClient = client;
-        client.auth.onAuthStateChange((_event, session) => {
-          const revision = ++authEvent;
-          setTimeout(() => { if (revision === authEvent) identify(session); }, 0);
-        });
-      }
-      const started = authEvent;
-      const {data, error} = await client.auth.getSession();
-      if (started === authEvent) {
-        if (error) throw error;
-        identify(data?.session);
-      }
-    } catch {
-      failed = true;
-      notice = persistent ? 'Account sync is unavailable. Practice is saved in this browser.' : 'Account sync is unavailable. Practice is available during this visit.';
-      paint();
-    } finally {
-      connecting = false;
-    }
-  }
+  const connect = account.watch(identify, unavailable, get);
 
   function reconnect() {
     if (actor !== 'guest' && accountClient && !scope.busy) void sync(scope);
-    else if (actor === 'guest' && (failed || !authClient)) void connect();
+    else if (actor === 'guest' && (failed || !accountClient)) void connect();
   }
 
   window.BrainiAcademyPractice = {
@@ -392,7 +323,6 @@
   window.addEventListener('online', reconnect);
   window.addEventListener('hashchange', trackLesson);
   window.addEventListener('storage', event => {
-    if (sessionKey && (event.key === sessionKey || event.key === null) && !authClient) { void connect(); return; }
     if (event.key === null || event.key === legacyOwnerKey || event.key?.startsWith(key('')) ||
         (actor === 'guest' && !get(legacyOwnerKey) && event.key?.startsWith(legacy))) {
       paint();

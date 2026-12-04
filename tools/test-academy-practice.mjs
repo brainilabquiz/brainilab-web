@@ -5,6 +5,7 @@ import {digitalSkillsCourses} from '../lib/digital-skills.js';
 
 const controller = readFileSync('assets/js/academy-practice.js', 'utf8');
 const syncController = readFileSync('assets/js/academy-practice-sync.js', 'utf8');
+const accountController = readFileSync('assets/js/academy-practice-account.js', 'utf8');
 const tidy = text => text.replace(/\s+/g, ' ').trim();
 const origin = 'https://brainilabgames.com';
 const contents = new Map(digitalSkillsCourses.map(path => [path, readFileSync('dist' + path + 'index.html', 'utf8')]));
@@ -55,6 +56,7 @@ function open(storage = [[legacyKey, legacy]], failStorage = false) {
   }
   window.HTMLElement.prototype.scrollIntoView = () => {};
   window.document.querySelector('[data-academy-sync-status]').remove();
+  window.eval(accountController);
   window.eval(syncController);
   window.eval(controller);
   return dom;
