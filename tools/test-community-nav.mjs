@@ -2,13 +2,18 @@ import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {groupCommunityLinks} from '../lib/community-nav.js';
+import {addLearnAiLink} from '../lib/primary-nav.js';
 import {newTabLinks} from '../lib/link-policy.js';
 const {JSDOM}=await import(pathToFileURL(process.env.JSDOM_MODULE).href);
 const fixture=(rankings='/rankings/',groups='/groups/',active='')=>`<header class="topbar"><div class="nav"><nav class="links" id="mainNav"><a href="/games/">Games</a><a href="/daily-quiz/">Daily</a><a href="/learn/">Learn</a><a href="${rankings}"${active==='rankings'?' aria-current="page"':''}>Rankings</a><a href="${groups}"${active==='groups'?' aria-current="page"':''}>Groups</a><a class="news-nav-link" href="/breaking-news/">Breaking News</a></nav><div class="nav-right"><button data-mobile-menu>Menu</button><a href="/profile/">Profile</a></div></div></header><main><button id="outside">Outside</button></main>`;
 for(const [rankings,groups,active] of [['/rankings/','/groups/',''],['../rankings/index.html','index.html','groups'],['index.html','../groups/index.html','rankings']]){
  const html=newTabLinks(fixture(rankings,groups,active));
  const d=new JSDOM(html).window.document;
- assert.equal(d.querySelectorAll('.links > *').length,5);
+ assert.equal(d.querySelectorAll('.links > *').length,6);
+ const learnAi=d.querySelector('.links > .learn-ai-nav-link');
+ assert.equal(learnAi.getAttribute('href'),'/learn/digital-skills/');
+ assert.equal(learnAi.previousElementSibling.textContent,'Learn');
+ assert.equal(learnAi.querySelector('[aria-hidden="true"]').textContent,'✦');
  const group=d.querySelector('.nav-community');assert.ok(group);assert.equal(group.open,false);
  assert.deepEqual([...group.querySelectorAll('a')].map(a=>a.getAttribute('href')),[rankings,groups]);
  assert.equal(group.querySelector('summary').textContent.trim(),'Community');
@@ -21,6 +26,10 @@ const header=fixture();
 const untouched=`<script>const header=${JSON.stringify(header)};</script><style>/* ${header} */</style><!-- ${header} --><footer><nav class="links"><a href="/rankings/">Rankings</a><a href="/groups/">Groups</a></nav></footer><header class="other"><nav class="links"><a>Rankings</a><a>Groups</a></nav></header>`;
 assert.equal(groupCommunityLinks(untouched),untouched);
 assert.equal(groupCommunityLinks(header+untouched),groupCommunityLinks(header)+untouched);
+const spacedTags=untouched.replace('</script>','</script >').replace('</style>','</style >');
+assert.equal(addLearnAiLink(spacedTags),spacedTags);
+assert.equal(groupCommunityLinks(spacedTags),spacedTags);
+assert.equal(newTabLinks(spacedTags),spacedTags);
 assert.equal(groupCommunityLinks(header.replace('<a href="/groups/">Groups</a>','')),header.replace('<a href="/groups/">Groups</a>',''));
 assert.equal(groupCommunityLinks(header.replace('class="links"','class="footer-links"')),header.replace('class="links"','class="footer-links"'));
 assert.equal(groupCommunityLinks(header.replace('>Groups</a>','>Groups</a><a href="/groups/">Groups</a>')),header.replace('>Groups</a>','>Groups</a><a href="/groups/">Groups</a>'));
@@ -52,6 +61,9 @@ for(const path of ['/rankings/','/groups/index.html']){
 w=page(390);d=w.document;g=d.querySelector('.nav-community');s=g.querySelector('summary');const nav=d.querySelector('.links'),menu=d.querySelector('[data-mobile-menu]');
 assert.equal(g.open,true,'both destinations visible when mobile Menu opens');
 click(w,menu);assert.equal(nav.classList.contains('mobile-open'),true);assert.equal(menu.getAttribute('aria-expanded'),'true');
+const firstVisible=nav.querySelector('.learn-ai-nav-link');
+nav.querySelectorAll('a[href]').forEach(link=>{link.getClientRects=()=>link===firstVisible?[{}]:[];});
+menu.focus();key(w,menu,'Tab');assert.equal(d.activeElement,firstVisible,'Tab enters the first visible phone menu link');
 g.querySelector('a').focus();key(w,d.activeElement,'Escape');assert.equal(nav.classList.contains('mobile-open'),false);assert.equal(d.activeElement,menu);
 click(w,menu);click(w,g.querySelector('a'));assert.equal(nav.classList.contains('mobile-open'),false);
 w.innerWidth=1280;w.dispatchEvent(new w.Event('resize'));assert.equal(g.open,false);
@@ -60,6 +72,7 @@ const routes=['index.html','games/index.html','daily-quiz/index.html','learn/ind
 for(const route of routes){
  const root=existsSync('dist/index.html')?'dist/':'';
  const d=new JSDOM(root?readFileSync(root+route,'utf8'):newTabLinks(readFileSync(route,'utf8'))).window.document;
+ assert.equal(d.querySelectorAll('.topbar .links > .learn-ai-nav-link[href="/learn/digital-skills/"]').length,1,route);
  assert.equal(d.querySelectorAll('.topbar .links > .nav-community').length,1,route);
  assert.equal(d.querySelectorAll('.nav-community a').length,2,route);
  assert.equal([...d.querySelectorAll('.topbar .links > a')].some(a=>['Rankings','Groups'].includes(a.textContent)),false,route);

@@ -40,14 +40,15 @@ window.BrainiMobileUI=(function(){
 
       // The dropdown sits before its toggle in the shared header DOM.
       // Enter its links on Tab, then leave it after the last link.
+      const visibleLinks=()=>Array.from(nav.querySelectorAll('a[href]')).filter(link=>link.getClientRects().length);
       button.addEventListener('keydown',event=>{
         if(event.key==='Tab'&&!event.shiftKey&&nav.classList.contains('mobile-open')){
-          const first=nav.querySelector('a[href]');
+          const first=visibleLinks()[0];
           if(first){event.preventDefault();first.focus();}
         }
       });
       nav.addEventListener('keydown',event=>{
-        const links=nav.querySelectorAll('a[href]');
+        const links=visibleLinks();
         if(event.key==='Tab'&&!event.shiftKey&&event.target===links[links.length-1]&&nav.classList.contains('mobile-open')){
           closeMenu(nav,button);
           button.focus();
