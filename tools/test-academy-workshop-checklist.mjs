@@ -9,19 +9,35 @@ const contents = digitalSkillsCourses.map(path => [path, readFileSync('dist' + p
 const accountController = readFileSync('assets/js/academy-practice-account.js', 'utf8');
 const checklistController = readFileSync('assets/js/academy-workshop-checklist.js', 'utf8');
 let guideCount = 0;
+let stepCount = 0;
 
 for (const [path, html] of contents) {
   const {window} = new JSDOM(html);
   try {
     const course = window.document.querySelector('[data-practice-course]');
+    const outline = course.querySelector('details[data-reader-outline]');
     const guides = [...course.querySelectorAll('.work-guide')];
     const activities = new Set();
+    const stepAnchors = new Set();
     assert.equal(guides.length, 9, path);
+    assert.equal(outline.querySelectorAll('a[data-workshop-outline]').length, guides.length, path);
+    assert.equal(outline.querySelectorAll('a[data-workshop-outline-resume]').length, guides.length, path);
     for (const guide of guides) {
-      const {id} = guide.closest('.work-session[id], #capstone');
+      const activity = guide.closest('.work-session[id], #capstone');
+      const {id} = activity;
       assert.match(id, /^(capstone|work-[a-z0-9]+(?:-[a-z0-9]+)*)$/);
       assert(!activities.has(id), 'Duplicate activity ' + path + '#' + id);
       activities.add(id);
+      const primary = outline.querySelector('a[data-workshop-outline="' + id + '"]');
+      const resume = outline.querySelector('a[data-workshop-outline-resume="' + id + '"]');
+      assert.equal(primary.getAttribute('href'), '#' + id, id);
+      assert.equal(window.document.getElementById(primary.hash.slice(1)), activity, id);
+      assert(!primary.closest('[hidden]'), id);
+      assert(primary.textContent.trim(), id);
+      assert(primary.querySelector('[data-workshop-outline-status]').hidden, id);
+      assert.equal(resume.parentElement, primary.parentElement, id);
+      assert.equal(resume.getAttribute('href'), '#' + id, id);
+      assert(resume.hidden, id);
       const orderedSteps = guide.querySelector('ol.work-guide-steps');
       const steps = [...orderedSteps.children];
       assert(steps.length >= 4 && steps.length <= 6, id);
@@ -30,16 +46,71 @@ for (const [path, html] of contents) {
       for (const [index, step] of steps.entries()) {
         assert.equal(step.tagName, 'LI', id);
         assert.equal(step.dataset.workshopStep, 's' + String(index + 1).padStart(2, '0'), id);
+        assert.equal(step.id, id + '-step-' + step.dataset.workshopStep);
+        assert(!stepAnchors.has(step.id), step.id);
+        assert.deepEqual([...window.document.querySelectorAll('#' + step.id)], [step], step.id);
+        stepAnchors.add(step.id);
         assert(step.textContent.trim(), id);
       }
     }
     assert(activities.has('capstone'), path);
     guideCount += guides.length;
+    stepCount += stepAnchors.size;
   } finally {
     window.close();
   }
 }
 assert.equal(guideCount, 45);
+assert.equal(stepCount, 233);
+
+function outlineState(document, activity, done, next) {
+  const {id} = activity;
+  const steps = [...activity.querySelectorAll('li[data-workshop-step]')];
+  const primary = document.querySelector('a[data-workshop-outline="' + id + '"]');
+  const status = primary.querySelector('[data-workshop-outline-status]');
+  const resume = document.querySelector('a[data-workshop-outline-resume="' + id + '"]');
+  const untouched = done === 0 && next === undefined;
+  assert.equal(primary.getAttribute('href'), '#' + id);
+  assert.equal(status.hidden, untouched, id);
+  assert.equal(status.hasAttribute('data-complete'), done === steps.length, id);
+  if (!untouched) assert.equal(status.textContent.trim(), done === steps.length ? 'Completed' : done + ' of ' + steps.length + ' steps done', id);
+  assert.equal(resume.hidden, next === undefined, id);
+  if (next !== undefined) {
+    const action = 'Continue at step ' + next;
+    const title = [...primary.childNodes].filter(node => node !== status)
+      .map(node => node.textContent).join('').trim();
+    assert(resume.textContent.trim().startsWith(action), id);
+    assert((resume.getAttribute('aria-label') || resume.textContent).includes(title), id);
+    assert.equal(resume.getAttribute('href'), '#' + steps[next - 1].id, id);
+    assert.equal(document.getElementById(resume.hash.slice(1)), steps[next - 1], id);
+  }
+}
+
+function connectChecklist(window, owner, slug, read, merge) {
+  const client = {
+    auth: {
+      onAuthStateChange() {},
+      async getSession() { return {data: {session: {user: {id: owner, is_anonymous: false}}}}; }
+    },
+    from(table) {
+      assert.equal(table, 'digital_skills_workshop_progress');
+      return {
+        select(column) { assert.equal(column, 'steps'); return this; },
+        eq(column, value) { assert.equal(value, {account_id: owner, course_slug: slug}[column]); return this; },
+        async maybeSingle() { return {data: {steps: read()}}; }
+      };
+    },
+    rpc(name, payload) {
+      assert.equal(name, 'merge_digital_skills_workshop_progress');
+      assert.equal(payload.p_account, owner);
+      assert.equal(payload.p_course, slug);
+      return merge(structuredClone(payload.p_steps));
+    }
+  };
+  window.BrainiBackendAuth = {getClient: () => client};
+  window.eval(accountController);
+  window.eval(checklistController);
+}
 
 const [path, html] = contents[0];
 const {window} = new JSDOM(html, {url: origin + path, runScripts: 'outside-only'});
@@ -60,29 +131,8 @@ try {
 
   const requests = [];
   let server = {[cleanStep]: olderCheck};
-  const client = {
-    auth: {
-      onAuthStateChange() {},
-      async getSession() { return {data: {session: {user: {id: owner, is_anonymous: false}}}}; }
-    },
-    from(table) {
-      assert.equal(table, 'digital_skills_workshop_progress');
-      return {
-        select(column) { assert.equal(column, 'steps'); return this; },
-        eq(column, value) { assert.equal(value, {account_id: owner, course_slug: slug}[column]); return this; },
-        async maybeSingle() { return {data: {steps: server}}; }
-      };
-    },
-    rpc(name, payload) {
-      assert.equal(name, 'merge_digital_skills_workshop_progress');
-      assert.equal(payload.p_account, owner);
-      assert.equal(payload.p_course, slug);
-      return new Promise(resolve => requests.push({steps: structuredClone(payload.p_steps), resolve}));
-    }
-  };
-  window.BrainiBackendAuth = {getClient: () => client};
-  window.eval(accountController);
-  window.eval(checklistController);
+  connectChecklist(window, owner, slug, () => server,
+    steps => new Promise(resolve => requests.push({steps, resolve})));
   await setImmediate();
   const [uncheck, check] = activity.querySelectorAll('input[data-workshop-toggle]');
   assert.equal(uncheck.type, 'checkbox');
@@ -90,6 +140,7 @@ try {
   assert.equal(uncheck.disabled, false, 'An already loaded checklist stays usable while a queued save is in flight');
   assert.equal(uncheck.checked, false);
   assert.equal(check.checked, true);
+  outlineState(document, activity, 1, 1);
   assert.deepEqual(stored(cleanStep), cleanUncheck);
   assert.deepEqual(requests.map(request => request.steps), [{[pendingStep]: pendingCheck}]);
 
@@ -123,8 +174,73 @@ try {
   assert.equal(check.checked, false);
   assert.equal(retry.hidden, true);
   assert.equal(requests.length, 3);
+  outlineState(document, activity, 0, 1);
 } finally {
   window.close();
 }
 
-console.log('PASS Academy workshop checklists: 45 accessible ordered guides with stable step keys, stale response protection and retry.');
+const reopened = new JSDOM(html, {url: origin + path, runScripts: 'outside-only'});
+try {
+  const {document, localStorage} = reopened.window;
+  const course = document.querySelector('[data-practice-course]');
+  const outline = course.querySelector('details[data-reader-outline]');
+  const workshop = course.querySelector('.work-session[id]');
+  const capstone = course.querySelector('#capstone');
+  const keysFor = activity => [...activity.querySelectorAll('li[data-workshop-step]')]
+    .map(step => activity.id + ':' + step.dataset.workshopStep);
+  const [first, , third] = keysFor(workshop);
+  const capstoneKeys = keysFor(capstone);
+  const owner = '10000000-0000-0000-0000-000000000001';
+  const slug = course.dataset.practiceCourse;
+  const lesson = course.querySelector('article.lesson');
+  const lessonKey = 'braini.academy.sync.v1:' + owner + ':' + slug + ':' + lesson.id + ':applied-v1';
+  const savedLesson = '{"choice":0,"checked":true,"passed":true,"at":30}';
+  localStorage.setItem(lessonKey, savedLesson);
+
+  const checked = {done: true, at: 110};
+  let server = Object.fromEntries([first, third, ...capstoneKeys].map(id => [id, checked]));
+  let reads = 0;
+  const writes = [];
+  connectChecklist(reopened.window, owner, slug, () => {
+    reads++;
+    return server;
+  }, async steps => {
+    writes.push(steps);
+    server = {...server, ...steps};
+    return {data: {steps: server}};
+  });
+  await setImmediate();
+  assert.equal(reopened.window.location.hash, '');
+  assert(!outline.open);
+  assert.equal(reads, 0, 'A closed outline needs no workshop read');
+  outlineState(document, workshop, 0);
+  outlineState(document, capstone, 0);
+
+  const toggled = new Promise(resolve => outline.addEventListener('toggle', resolve, {once: true}));
+  outline.open = true;
+  await toggled;
+  await setImmediate();
+  assert.equal(reads, 1, 'Opening the outline restores the account state without a workshop fragment');
+  assert.equal(writes.length, 0);
+  outlineState(document, workshop, 2, 2);
+  outlineState(document, capstone, capstoneKeys.length);
+
+  const capstoneInput = capstone.querySelector('input[data-workshop-toggle]');
+  assert.equal(capstoneInput.checked, true);
+  capstoneInput.click();
+  await setImmediate();
+  outlineState(document, capstone, capstoneKeys.length - 1, 1);
+  assert.deepEqual(Object.keys(writes[0]), [capstoneKeys[0]]);
+  assert.equal(writes[0][capstoneKeys[0]].done, false);
+  capstoneInput.click();
+  await setImmediate();
+  outlineState(document, capstone, capstoneKeys.length);
+  assert.deepEqual(Object.keys(writes[1]), [capstoneKeys[0]]);
+  assert.equal(writes[1][capstoneKeys[0]].done, true);
+  assert.equal(writes.length, 2);
+  assert.equal(localStorage.getItem(lessonKey), savedLesson);
+} finally {
+  reopened.window.close();
+}
+
+console.log('PASS Academy workshop checklists: 45 ordered guides, 233 stable step anchors, outline recovery and resume, stale response protection and retry.');

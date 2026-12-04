@@ -10,7 +10,7 @@
     const views = [...course.querySelectorAll(viewSelector)];
     const stages = [...course.querySelectorAll(stageSelector)];
     const outline = course.querySelector('details[data-reader-outline]');
-    const outlineLinks = [...(outline?.querySelectorAll('a[href^="#"]') ?? [])];
+    const outlineLinks = [...(outline?.querySelectorAll('a[href^="#"]:not([data-workshop-outline-resume])') ?? [])];
     const firstLevel = outline?.querySelector('details[data-reader-level]');
     const wide = window.matchMedia('(min-width: 64rem)');
     let activeView;
@@ -52,9 +52,14 @@
       for (const stage of stages) stage.hidden = !stage.contains(view);
       for (const panel of views) panel.hidden = panel !== view && !panel.contains(view);
       course.dataset.readerActive = view.dataset.readerKind || 'resource';
+    }
 
+    function selectOutline(view, target) {
+      const activity = target?.closest('.work-session[id]');
+      const nextLink = outlineLinks.find(link => fragmentId(link.hash) === (activity?.id || view.id));
+      if (currentLink === nextLink) return;
       currentLink?.removeAttribute('aria-current');
-      currentLink = outlineLinks.find(link => fragmentId(link.hash) === view.id);
+      currentLink = nextLink;
       if (currentLink) {
         currentLink.setAttribute('aria-current', 'location');
         const level = currentLink.closest('details[data-reader-level]');
@@ -70,6 +75,11 @@
     }
 
     function focusTarget(target) {
+      const checkbox = target.matches('[data-workshop-step]') && target.querySelector('[data-workshop-toggle]:enabled');
+      if (checkbox) {
+        checkbox.focus({preventScroll: true});
+        return;
+      }
       if (!target.matches('a[href], button, input, select, textarea, summary, [tabindex]')) {
         target.setAttribute('tabindex', '-1');
       }
@@ -79,6 +89,7 @@
     function present(id, link) {
       const {view, target, showOutline} = route(id);
       const losingFocus = activeView && activeView !== view && activeView.contains(document.activeElement);
+      if (!showOutline && (target || view !== activeView)) selectOutline(view, target);
       selectView(view);
       if (target) expandTarget(target);
       if (!showOutline && link && !wide.matches && outline?.contains(link)) outline.open = false;
