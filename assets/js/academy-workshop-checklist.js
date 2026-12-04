@@ -1,0 +1,250 @@
+(() => {
+  const course = document.querySelector('[data-practice-course]');
+  const account = window.BrainiAcademyAccount;
+  const panels = [...(course?.querySelectorAll('.work-guide') ?? [])];
+  if (!account || !panels.length) return;
+
+  const slug = course.dataset.practiceCourse;
+  const prefix = 'braini.academy.workshop.v1:';
+  const guestOwnerKey = prefix + 'guest-owner';
+  const cache = new Map();
+  const checklists = [];
+  let scope;
+  let accountUnavailable = false;
+  let persistent = true;
+
+  const courseKey = owner => `${prefix}${owner}:${slug}:`;
+  const stepKey = (owner, id) => courseKey(owner) + id;
+
+  function read(key) {
+    if (cache.has(key)) return cache.get(key);
+    try { return account.readStored(key); }
+    catch { persistent = false; return null; }
+  }
+
+  function write(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+      cache.delete(key);
+    } catch {
+      persistent = false;
+      cache.set(key, value);
+    }
+  }
+
+  function record(value) {
+    return typeof value?.done === 'boolean' && Number.isSafeInteger(value.at) && value.at >= 0
+      ? {done: value.done, at: value.at} : null;
+  }
+
+  function readStep(owner, id) {
+    return read(stepKey(owner, id));
+  }
+
+  function pending(owner) {
+    const steps = {};
+    for (const {items} of checklists) {
+      for (const {id} of items) {
+        const local = readStep(owner, id);
+        const value = local?.pending && record(local);
+        if (value) steps[id] = value;
+      }
+    }
+    return steps;
+  }
+
+  function needsSync(owner) {
+    let target;
+    try { target = document.getElementById(decodeURIComponent(location.hash.slice(1).split(':~:', 1)[0])); }
+    catch { /* A malformed fragment does not identify a workshop. */ }
+    return !!target?.closest('.work-sessions, #capstone') || Object.keys(pending(owner)).length > 0;
+  }
+
+  function status() {
+    const retained = persistent ? 'Changes are saved in this browser.' : 'Changes are kept during this visit.';
+    if (accountUnavailable || scope?.failed) return 'Couldn’t sync steps. ' + retained;
+    if (!scope?.loaded) return 'Loading your saved steps…';
+    if (scope.owner === 'guest') return persistent ? 'Steps saved in this browser.' : 'Steps are kept during this visit.';
+    if (Object.keys(pending(scope.owner)).length) return 'Saving steps…';
+    return 'Steps saved to your BrainiLab account.';
+  }
+
+  function paint() {
+    const owner = scope?.owner;
+    const ready = scope?.loaded || scope?.failed || accountUnavailable;
+    const message = status();
+    const showRetry = scope?.failed || accountUnavailable;
+    for (const checklist of checklists) {
+      let done = 0;
+      for (const {id, input} of checklist.items) {
+        input.checked = !!owner && readStep(owner, id)?.done === true;
+        input.disabled = !ready;
+        if (input.checked) done++;
+      }
+      const count = `${done} of ${checklist.items.length} steps done`;
+      if (checklist.count.textContent !== count) checklist.count.textContent = count;
+      if (checklist.status.textContent !== message) checklist.status.textContent = message;
+      checklist.count.hidden = !ready;
+      checklist.status.hidden = false;
+      checklist.signIn.hidden = owner !== 'guest';
+      if (!showRetry && document.activeElement === checklist.retry) {
+        checklist.status.tabIndex = -1;
+        checklist.status.focus({preventScroll: true});
+      }
+      checklist.retry.hidden = !showRetry;
+    }
+  }
+
+  function ingest(owner, remote) {
+    for (const {items} of checklists) {
+      for (const {id} of items) {
+        const cloud = record(remote[id]);
+        if (!cloud) continue;
+        const local = readStep(owner, id);
+        // A later edit wins. At exactly equal times, restore the unchecked state.
+        const localWins = record(local) &&
+          (local.at > cloud.at || (local.at === cloud.at && !local.done && cloud.done));
+        if (localWins) continue;
+        if (local?.pending || local?.done !== cloud.done || local?.at !== cloud.at) {
+          write(stepKey(owner, id), cloud);
+        }
+      }
+    }
+  }
+
+  function importGuest(owner) {
+    if (!read(guestOwnerKey)) write(guestOwnerKey, owner);
+    const marker = courseKey(owner) + 'guest-imported';
+    if (read(guestOwnerKey) !== owner || read(marker)) return;
+    for (const {items} of checklists) {
+      for (const {id} of items) {
+        if (readStep('guest', id)?.done === true && !readStep(owner, id)) {
+          write(stepKey(owner, id), {done: true, at: 0, pending: true});
+        }
+      }
+    }
+    write(marker, true);
+  }
+
+  function queue() {
+    if (!scope?.client || scope.owner === 'guest' || !scope.loaded || scope.busy || scope.failed || accountUnavailable) return;
+    if (Object.keys(pending(scope.owner)).length) void sync(scope);
+  }
+
+  async function sync(token, refresh = false) {
+    const {owner, client} = token;
+    if (!client || owner === 'guest' || token.busy || accountUnavailable) return;
+    token.busy = true;
+    token.failed = false;
+    paint();
+    try {
+      if (!token.loaded || refresh) {
+        const query = client.from('digital_skills_workshop_progress').select('steps')
+          .eq('account_id', owner).eq('course_slug', slug).maybeSingle();
+        const result = await account.bounded(query);
+        if (token !== scope) return;
+        if (result.error) throw result.error;
+        ingest(owner, result.data?.steps || {});
+        importGuest(owner);
+        token.loaded = true;
+        token.lastRead = Date.now();
+        paint();
+      }
+      const snapshot = pending(owner);
+      if (Object.keys(snapshot).length) {
+        const result = await account.bounded(client.rpc('merge_digital_skills_workshop_progress', {
+          p_account: owner, p_course: slug, p_steps: snapshot
+        }));
+        if (token !== scope) return;
+        const saved = result.data?.steps;
+        if (result.error || !saved || !Object.keys(snapshot).every(id => record(saved[id]))) {
+          throw result.error || Error('Could not confirm all steps were saved');
+        }
+        ingest(owner, saved);
+      }
+    } catch {
+      if (token === scope) token.failed = true;
+    } finally {
+      if (token === scope) {
+        token.busy = false;
+        paint();
+        queue();
+      }
+    }
+  }
+
+  function save(id, done) {
+    const owner = scope.owner;
+    const previous = record(readStep(owner, id));
+    const at = Math.max(Date.now(), (previous?.at ?? 0) + 1);
+    write(stepKey(owner, id), {done, at, pending: owner !== 'guest'});
+    paint();
+    queue();
+  }
+
+  function identify(owner, client) {
+    const recovered = accountUnavailable;
+    accountUnavailable = false;
+    if (scope?.owner === owner && scope.client === client) {
+      if (recovered && owner !== 'guest' && needsSync(owner)) void sync(scope, true);
+      else if (recovered) paint();
+      return;
+    }
+    scope = {owner, client, loaded: owner === 'guest', lastRead: 0, busy: false, failed: false};
+    paint();
+    if (owner !== 'guest' && needsSync(owner)) void sync(scope);
+  }
+
+  function unavailable() {
+    accountUnavailable = true;
+    scope ??= {owner: 'guest', loaded: true};
+    paint();
+  }
+
+  function refresh(urgent = false) {
+    if (accountUnavailable) {
+      if (urgent) void connect();
+      return;
+    }
+    if (scope && scope.owner !== 'guest' && needsSync(scope.owner) && (urgent || Date.now() - scope.lastRead >= 1500)) {
+      void sync(scope, true);
+    }
+  }
+
+  for (const panel of panels) {
+    const activity = panel.closest('.work-session[id], #capstone');
+    const items = [...panel.querySelectorAll('.work-guide-steps > li[data-workshop-step]')].map(step => {
+      const id = activity.id + ':' + step.dataset.workshopStep;
+      const label = document.createElement('label');
+      const input = document.createElement('input');
+      const instructions = document.createElement('span');
+      label.className = 'workshop-step-label';
+      input.type = 'checkbox';
+      input.dataset.workshopToggle = '';
+      input.disabled = true;
+      instructions.append(...step.childNodes);
+      label.append(input, instructions);
+      step.append(label);
+      input.addEventListener('change', () => save(id, input.checked));
+      return {id, input};
+    });
+    const retry = panel.querySelector('[data-workshop-retry]');
+    retry.addEventListener('click', () => refresh(true));
+    checklists.push({items, retry, count: panel.querySelector('[data-workshop-count]'),
+      status: panel.querySelector('[data-workshop-sync]'), signIn: panel.querySelector('[data-workshop-sign-in]')});
+  }
+  const connect = account.watch(identify, unavailable, read);
+  paint();
+  if (!scope) void connect();
+  window.addEventListener('online', () => refresh(true));
+  window.addEventListener('focus', () => refresh());
+  window.addEventListener('hashchange', () => refresh());
+  window.addEventListener('pageshow', event => { if (event.persisted) refresh(true); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+  window.addEventListener('storage', event => {
+    if (scope && (event.key === null || event.key?.startsWith(courseKey(scope.owner)))) {
+      paint();
+      queue();
+    }
+  });
+})();

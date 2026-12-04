@@ -686,6 +686,58 @@ code { font-family: ui-monospace, "Cascadia Mono", "Consolas", monospace; }
 .work-guide-example > :first-child { margin-block-start: 0; }
 .work-guide :is(ol, ul) { margin-block: .2rem .85rem; }
 .work-guide li + li { margin-block-start: .4rem; }
+.workshop-checklist-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: .75rem;
+}
+.workshop-checklist-meta > :is(p, a, button) { margin: 0 0 .35rem; }
+.workshop-checklist-meta > p { font-size: .9rem; color: var(--muted); }
+.workshop-checklist-meta > [data-workshop-count] { color: var(--text); font-weight: 750; }
+.workshop-checklist-meta > :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  font: inherit;
+  font-size: .88rem;
+  font-weight: 750;
+}
+.workshop-checklist-meta > button {
+  padding: .3rem .6rem;
+  border: 1px solid var(--rule);
+  border-radius: .5rem;
+  background: var(--card);
+  color: var(--navy);
+  cursor: pointer;
+}
+.workshop-checklist-meta > [hidden] { display: none; }
+.work-guide-steps .workshop-step-label {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: .65rem;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  padding: .5rem .65rem;
+  border: 1px solid var(--rule);
+  border-radius: .6rem;
+  background: var(--card);
+  cursor: pointer;
+}
+.work-guide-steps .workshop-step-label > [data-workshop-toggle] {
+  inline-size: 1.2em;
+  block-size: 1.2em;
+  margin: .2em 0 0;
+  accent-color: var(--navy);
+  cursor: pointer;
+}
+.workshop-checklist-meta > :is(a, button):focus-visible,
+.work-guide-steps [data-workshop-toggle]:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: .15rem;
+}
 .work-guide-details {
   margin-block-start: 1rem;
   border-block-start: 1px solid var(--rule);
