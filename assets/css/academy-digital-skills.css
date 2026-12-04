@@ -118,6 +118,7 @@ h4 { font-size: 1.08rem; }
 .label { color: var(--accent); font-size: .84rem; margin-block-end: .5rem; }
 .course-hero .label { color: var(--yellow); }
 .course-hero .facts { margin-block-start: .85rem; }
+.course-hero .academy-account { margin-block: .45rem 0; }
 .course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: .95rem; padding-block-end: 3rem; }
 .course-card {
   display: flex;
@@ -245,6 +246,18 @@ h4 { font-size: 1.08rem; }
 [data-reader-stage][hidden]:not([hidden="until-found"]) { display: none; }
 
 .reader-course-path { min-inline-size: 0; margin-block-end: clamp(1.15rem, 3vw, 2rem); }
+.course-start-guide {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: .75rem 1rem;
+  margin-block: .65rem 1rem;
+  padding: .8rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: .75rem;
+  background: var(--card);
+}
+.course-start-guide dt { color: var(--text); font-weight: 800; }
+.course-start-guide dd { margin: .15rem 0 0; color: var(--muted); }
 .reader-level-list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
