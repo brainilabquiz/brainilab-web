@@ -5,6 +5,10 @@ window.BrainiAcademyAccount = (() => {
   const key = (owner, course, id) => prefix + owner + ':' + course + ':' + id;
   const oldKey = (course, id) => legacyPrefix + course + ':' + id;
   const dated = at => Number.isSafeInteger(at) && at >= 0;
+  const identityListeners = [];
+  let connectAccount;
+  let currentIdentity;
+  let identityUnavailable = false;
 
   function readStored(storageKey) {
     const raw = localStorage.getItem(storageKey);
@@ -65,6 +69,14 @@ window.BrainiAcademyAccount = (() => {
   }
 
   function watch(onIdentity, onUnavailable, read = readStored) {
+    identityListeners.push({onIdentity, onUnavailable});
+    if (currentIdentity) onIdentity(...currentIdentity);
+    if (identityUnavailable) onUnavailable();
+    if (!connectAccount) connectAccount = watchConnection(read);
+    return connectAccount;
+  }
+
+  function watchConnection(read) {
     let client;
     let sessionKey = '';
     let authEvent = 0;
@@ -74,7 +86,9 @@ window.BrainiAcademyAccount = (() => {
       const user = session?.user;
       const owner = user && user.is_anonymous !== true &&
         typeof user.id === 'string' && /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(user.id) ? user.id : 'guest';
-      onIdentity(owner, client);
+      currentIdentity = [owner, client];
+      identityUnavailable = false;
+      for (const listener of identityListeners) listener.onIdentity(owner, client);
     }
 
     async function connect() {
@@ -104,7 +118,8 @@ window.BrainiAcademyAccount = (() => {
           identify(data?.session);
         }
       } catch {
-        onUnavailable();
+        identityUnavailable = true;
+        for (const listener of identityListeners) listener.onUnavailable();
       } finally {
         connecting = false;
       }
