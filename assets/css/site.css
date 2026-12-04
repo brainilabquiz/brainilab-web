@@ -23,6 +23,17 @@ button{cursor:pointer}
 .brand img{height:52px;width:auto;display:block}
 .links{display:flex;align-items:center;gap:22px;font-size:14px;font-weight:800;color:#56556a}
 .links a:hover,.links a[aria-current="page"]{color:var(--navy)}
+.topbar .links>a.learn-ai-nav-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:7px 11px;border:1px solid #dec04a;border-radius:12px;background:#fff2ad;color:var(--navy);font-weight:800;white-space:nowrap}
+.topbar .links>a.learn-ai-nav-link:hover{background:#ffe575}
+.topbar .links>a.learn-ai-nav-link[aria-current="page"]{border-color:var(--navy);text-decoration:underline;text-underline-offset:.2em}
+.topbar .links>a.learn-ai-nav-link:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+.learn-ai-spark{color:#6e4807;font-size:1.04em;line-height:1}
+@media(min-width:921px){
+  .topbar .nav:has(>.links>.learn-ai-nav-link)>.brand{flex-shrink:0}
+  .topbar .links:has(>.learn-ai-nav-link){min-width:0;flex-wrap:wrap;gap:4px 12px;padding-block:4px}
+}
+@media(min-width:921px) and (max-width:1120px){.topbar .links:has(>.learn-ai-nav-link){gap:10px}}
+@media(forced-colors:active){.topbar .links>a.learn-ai-nav-link{border-color:LinkText}.topbar .links>a.learn-ai-nav-link:focus-visible{outline-color:Highlight}}
 .nav-community{position:relative;flex:none}
 .nav-community>summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;white-space:nowrap}
 .nav-community>summary::-webkit-details-marker{display:none}
