@@ -1,0 +1,8 @@
+SessionID,Date,Centre,Course,Status,Seats,Attended
+W12,2026-04-02,North,Web,Completed,10,0
+W13,2026-04-03,South,Data,Cancelled,12,
+W14,2026-04-08," south ",Data,Completed,12,9
+W14,2026-04-08," south ",Data,Completed,12,9
+W15,2026-04-10,East,Data,Completed,8,4
+W16,2026-04-31,North,Web,Completed,8,4
+W17,2026-04-16,North,Art,Completed,10,6
