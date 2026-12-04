@@ -214,7 +214,14 @@ code { font-family: ui-monospace, "Cascadia Mono", "Consolas", monospace; }
 
 @media (max-width: 27rem) {
   .frame, .academy-topbar .wrap { width: calc(100% - 1.5rem); }
-  .academy-topbar .links { column-gap: .6rem; font-size: .8rem; }
+  .academy-topbar .links { column-gap: .45rem; }
+  .braini-visual .academy-topbar :is(.links > a, .nav-community > summary) {
+    min-block-size: 44px;
+    padding: .45rem .3rem;
+    font-size: .8rem;
+  }
+  .braini-visual .academy-topbar .links > a.learn-ai-nav-link { padding-inline: .55rem; }
+  body.braini-visual .academy-topbar :is(.links > a, .nav-community > summary)::before { display: none; }
   .academy-local-nav { column-gap: .85rem; }
   .course-card, .course-overview dl div, .practice, .questions, .capstone, .all-sources { padding-inline: .84rem; }
 }
