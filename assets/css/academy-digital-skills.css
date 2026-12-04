@@ -327,6 +327,118 @@ details.course-nav[data-reader-outline][open] > summary { margin-block-end: .35r
 .reader-pagination .reader-next { border-color: var(--navy); background: var(--navy); color: #fff; }
 .reader-pagination a:is(:hover, :focus-visible) { text-decoration: underline; }
 .objective { color: var(--muted); margin-block-end: 1.15rem; font-weight: 550; }
+.lesson-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin-block: .85rem 1rem;
+}
+.lesson-jumps a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding: .4rem .8rem;
+  border: 1px solid var(--rule);
+  border-radius: .6rem;
+  background: var(--card);
+  font-size: .88rem;
+  font-weight: 750;
+}
+.lesson-jumps a:last-child { background: var(--navy); color: #fff; border-color: var(--navy); }
+.lesson-jumps a:hover { text-decoration-thickness: .14em; }
+.lesson-example {
+  padding: clamp(.85rem, 3vw, 1.35rem);
+  border: 1px solid var(--rule);
+  border-inline-start: .25rem solid var(--accent);
+  border-radius: .9rem;
+  background: var(--tint);
+}
+.lesson-example-label {
+  margin-block-end: .4rem;
+  color: var(--accent);
+  font-size: .87rem;
+  font-weight: 800;
+}
+.lesson-example h4, .lesson > .practice h4 { font-size: 1.2rem; }
+.lesson-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.25rem), 1fr));
+  gap: .55rem;
+  list-style: none;
+  margin: .8rem 0 0;
+  padding: 0;
+}
+.lesson-steps li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;
+  gap: 0 .58rem;
+  margin: 0;
+  padding: .75rem;
+  border: 1px solid var(--rule);
+  border-radius: .65rem;
+  background: var(--card);
+}
+.lesson-step-number {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  align-self: start;
+  inline-size: 1.65rem;
+  block-size: 1.65rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: .8rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.lesson-steps h5 {
+  margin: .12rem 0 .25rem;
+  font-size: .95rem;
+  line-height: 1.35;
+  color: var(--accent);
+}
+.lesson-steps p { font-size: .92rem; line-height: 1.55; }
+.lesson-notes {
+  margin-block: 1rem;
+  padding-inline: .85rem;
+  border: 1px solid var(--rule);
+  border-radius: .65rem;
+}
+.lesson-notes > summary,
+.lesson > .practice > details > summary {
+  min-block-size: 44px;
+  padding-block: .6rem;
+  line-height: 1.45;
+}
+.lesson-notes[open] { padding-block-end: .85rem; }
+.lesson-notes .teaching { margin-block: .95rem 0; }
+.lesson > .practice {
+  border-block-start: .25rem solid var(--navy);
+  border-inline-start: 1px solid var(--rule);
+  padding: clamp(.85rem, 3vw, 1.3rem);
+}
+.lesson > .practice > ol {
+  margin-block: .65rem;
+  padding: .65rem .65rem .65rem 2rem;
+  border-radius: .65rem;
+  background: var(--card);
+}
+.lesson > .practice > ol li + li { margin-block-start: .48rem; }
+.lesson > .practice > ol li::marker { color: var(--accent); font-weight: 800; }
+.lesson > .practice > details {
+  margin-block-start: .85rem;
+  padding-inline: .75rem;
+  border: 1px solid var(--rule);
+  border-radius: .65rem;
+  background: var(--card);
+}
+.lesson > .practice > details[open] { padding-block-end: .8rem; }
+.lesson :is(.lesson-example, .practice):focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: .15rem;
+}
 .teaching { margin-block: 1.15rem; }
 .code-example { display: grid; grid-template-columns: minmax(0, 1fr); }
 pre { max-width: 100%; overflow: auto; background: var(--nav); color: #eaf1ff; padding: 1rem; border-radius: .48rem; margin: .52rem 0 .82rem; font-size: .87rem; line-height: 1.55; tab-size: 4; }
@@ -422,13 +534,13 @@ code { font-family: ui-monospace, "Cascadia Mono", "Consolas", monospace; }
   .academy-courses, .course-card, .practice, .stage-heading, .guide thead, .rubric-bands > div, .checkpoint, .home-hero, .course-hero { background: white; color: black; }
   .home-hero :is(.lede, .hero-facts), .course-hero :is(.lede, .facts, .label, .course-byline) { color: black; }
   .frame { width: 100%; }
-  .academy-topbar, .academy-local-nav, .content-skip, .course-nav, .up-link, .course-entry-actions, .reader-inline-nav, .reader-pagination { display: none; }
+  .academy-topbar, .academy-local-nav, .content-skip, .course-nav, .up-link, .course-entry-actions, .reader-inline-nav, .reader-pagination, .lesson-jumps { display: none; }
   .course-layout, .course-grid { display: block; }
   .course-main, .guide section { max-width: none; }
   .home-hero, .course-hero { padding: 0 0 1rem; border: 0; }
   .guide table { min-width: 0; }
   .course-card, .course-overview, .capstone { margin-block: .5rem; }
-  .course-card, .course-overview div, .question, .rubric-bands > div, .session-agenda li, .worked-steps li, tr { break-inside: avoid; }
+  .course-card, .course-overview div, .question, .rubric-bands > div, .session-agenda li, .worked-steps li, .lesson-steps li, tr { break-inside: avoid; }
   h1, h2, h3, h4, h5, h6 { break-after: avoid; }
   pre { background: white; color: black; border: 1px solid #aaa; white-space: pre-wrap; overflow-wrap: anywhere; }
 }
