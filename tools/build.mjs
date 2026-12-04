@@ -174,6 +174,7 @@ console.log('Page CSS bundles: '+pageStyleBundles.map(item=>item.page+' '+item.s
 for(const required of ['index.html','404.html','learn/index.html','assets/js/home.bundle.js','_headers']){
   await stat(path.join(output,required));
 }
+await import('./test-digital-skills-release.mjs');
 console.log(`Built ${publicFiles.length} public files in dist; ${count} JS/CSS files minified (${original} → ${compressed} bytes).`);
 const {releaseManifest}=await import('./release-manifest.mjs');
 console.log('Release identity: '+JSON.stringify(await releaseManifest(root)));

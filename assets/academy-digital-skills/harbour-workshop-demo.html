@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Harbour Workshop | BrainiLab Academy practice</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font: 1rem/1.6 system-ui, sans-serif;
+      background: #f3f7f9;
+      color: #152938;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; overflow-wrap: anywhere; }
+    .wrap { max-width: 46rem; margin-inline: auto; padding: 1rem; }
+    header { background: #0e3947; color: white; }
+    header a { color: #e2fbfa; }
+    a { color: #075975; text-underline-offset: .15em; }
+    :focus-visible { outline: 3px solid #a00049; outline-offset: 4px; }
+    header :focus-visible { outline-color: #ffc471; }
+    .skip:not(:focus) {
+      position: absolute; clip-path: inset(50%); height: 1px; width: 1px; overflow: hidden;
+    }
+    .skip { display: inline-block; margin: .25rem 0 0 .5rem; padding: .5rem; }
+    h1 { line-height: 1.15; font-size: clamp(2rem, 7vw, 3rem); margin-block: .25em; }
+    h2 { line-height: 1.25; }
+    nav ul { display: flex; flex-wrap: wrap; gap: .25rem 1rem; padding: 0; list-style: none; }
+    .notice { border-inline-start: .3rem solid #21696b; padding-inline: .75rem; background: #ecf8f6; }
+    table { border-collapse: collapse; width: 100%; }
+    caption { text-align: start; font-weight: 700; }
+    th, td { padding: .35rem; text-align: start; border-block-end: 1px solid #a7bac3; }
+    td { vertical-align: top; }
+    details { border: 1px solid #a7bac3; border-radius: .5rem; padding: .65rem; margin-top: 1rem; }
+    summary { font-weight: 700; cursor: pointer; }
+    fieldset { margin: 1rem 0; padding: .75rem; min-inline-size: 0; border: 1px solid #687d88; }
+    label { cursor: pointer; }
+    label[for="email"] { font-weight: 700; }
+    input, button { font: inherit; }
+    input[type="email"] {
+      display: block; width: min(100%, 28rem); padding: .55rem;
+      border: 1px solid #536a76; border-radius: .25rem;
+    }
+    input[aria-invalid="true"] { border: 2px solid #9a1834; }
+    button {
+      padding: .6rem 1rem; background: #0e3947; color: white;
+      font-weight: 700; border: 1px solid #0e3947; border-radius: .4rem; cursor: pointer;
+    }
+    #email-help { margin-block: .25rem .5rem; }
+    #email-error { color: #8d0d28; font-weight: 700; }
+    #booking-status { min-block-size: 1.6em; color: #13533c; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="skip" href="#main">Skip to main content</a>
+    <div class="wrap">
+      <a href="/learn/digital-skills/accessible-web-design/">Back to Accessible Web Design</a>
+      <h1>Harbour Workshop</h1>
+      <p>Learn to repair a bicycle puncture in a small group.</p>
+      <nav aria-label="On this page">
+        <ul><li><a href="#schedule">Workshop schedule</a></li><li><a href="#booking">Practise booking</a></li></ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <h2 id="schedule">Workshop schedule</h2>
+    <p>Saturday at Harbour Learning Centre. The step-free entrance is to the left of the main doors.</p>
+    <table>
+      <caption>Saturday session times</caption>
+      <thead><tr><th scope="col">Session</th><th scope="col">Time</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Morning</th><td>10:00–11:30</td></tr>
+        <tr><th scope="row">Afternoon</th><td>14:00–15:30</td></tr>
+      </tbody>
+    </table>
+    <details>
+      <summary>What to bring</summary>
+      <p>Bring a puncture repair kit if you have one. A practice wheel and tools are provided.</p>
+    </details>
+    <h2 id="booking">Practise booking</h2>
+    <p class="notice">This fictional booking stays on this page. Use an example address.</p>
+    <p id="booking-help">Enable JavaScript to practise the local booking check.</p>
+    <form id="practice-booking" novalidate>
+      <label for="email">Example email address</label>
+      <p id="email-help">Use an address such as learner@example.com.</p>
+      <input id="email" type="email" aria-describedby="email-help" required>
+      <p id="email-error" hidden></p>
+      <fieldset>
+        <legend>Preferred session (optional)</legend>
+        <label><input type="radio" name="session" value="morning"> Morning</label>
+        <label><input type="radio" name="session" value="afternoon"> Afternoon</label>
+      </fieldset>
+      <button type="submit" disabled>Check details</button>
+      <p id="booking-status" role="status"></p>
+    </form>
+  </main>
+  <script>
+    const form = document.querySelector('#practice-booking');
+    const email = document.querySelector('#email');
+    const error = document.querySelector('#email-error');
+    const status = document.querySelector('#booking-status');
+
+    function clearError() {
+      error.hidden = true;
+      error.textContent = '';
+      email.removeAttribute('aria-invalid');
+      email.setAttribute('aria-describedby', 'email-help');
+    }
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      status.textContent = '';
+      if (!email.validity.valid) {
+        error.textContent = email.validity.valueMissing
+          ? 'Enter an example email address, such as learner@example.com.'
+          : 'Check the address format. Try learner@example.com.';
+        error.hidden = false;
+        email.setAttribute('aria-invalid', 'true');
+        email.setAttribute('aria-describedby', 'email-help email-error');
+        email.focus();
+        return;
+      }
+      clearError();
+      status.textContent = 'Practice booking validated.';
+    });
+
+    form.addEventListener('input', () => {
+      status.textContent = '';
+      if (email.validity.valid) clearError();
+    });
+
+    document.querySelector('#booking-help').hidden = true;
+    form.querySelector('button').disabled = false;
+  </script>
+</body>
+</html>

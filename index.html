@@ -71,6 +71,10 @@
 <h1 id="home-title">Think you know it all?<br/><span>Try BrainiLab.</span></h1>
 <p class="home-tagline">Daily puzzles, quick quizzes and curious reads. One fresh challenge every day, and plenty more whenever you fancy it.</p>
 <div class="home-hero-actions"><a class="home-hero-primary" href="/daily-quiz/">Play today’s Daily <span aria-hidden="true">→</span></a><a class="home-hero-secondary" href="/games/">Browse all games</a></div>
+<div class="home-academy-entry" data-home-academy-entry>
+  <a href="/learn/digital-skills/" data-home-academy-link><strong>Digital skills courses <span aria-hidden="true">→</span></strong><span>From beginner to expert</span></a>
+  <button type="button" data-home-academy-close aria-label="Dismiss Academy announcement" hidden><span aria-hidden="true">×</span></button>
+</div>
 <!-- home-facts:start --><ul class="home-facts" aria-label="What you will find on BrainiLab"><li><strong>19</strong><span>games and quizzes</span></li><li><strong>340+</strong><span>curious reads</span></li><li><strong>18</strong><span>free beginner courses</span></li></ul><!-- home-facts:end -->
 <aside class="home-account-invite" data-home-account-invite aria-label="Free BrainiLab account" hidden><span class="home-account-faces" aria-hidden="true"><img src="/assets/avatars/knowledge/curie.svg" alt="" width="34" height="34" decoding="async"/><img src="/assets/avatars/knowledge/darwin.svg" alt="" width="34" height="34" decoding="async"/><img src="/assets/avatars/knowledge/noether.svg" alt="" width="34" height="34" decoding="async"/></span><p><strong>Free account</strong> Your scores, streak and avatar, together on any device.</p><button type="button" class="home-account-join" data-home-account-join>Create free account</button><button type="button" class="home-account-dismiss" data-home-account-dismiss aria-label="Not now"><span aria-hidden="true">×</span></button><span class="home-account-status" role="status" hidden></span></aside>
 </section>
@@ -152,6 +156,7 @@
 </div>
 <div class="wrap footer-contact"><a data-contact-link href="/suggestions/">Contact &amp; corrections</a> · <a href="/cookies/#privacy-choices" data-manage-privacy>Manage privacy</a></div></footer>
 <div class="toast">Done</div>
+<script defer src="/assets/js/home-academy-announcement.js"></script>
 <script>
 document.addEventListener("DOMContentLoaded",async()=>{
   const load=()=>BrainiPerf.loadFeature("social.bundle.js");
