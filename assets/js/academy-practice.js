@@ -1,43 +1,11 @@
 (() => {
   const course = document.querySelector('[data-practice-course]');
-  if (!course) return;
+  const store = window.BrainiAcademyPractice;
+  if (!course || !store) return;
 
-  const namespace = 'braini.academy.practice.v1:' + course.dataset.practiceCourse + ':';
   const progress = course.querySelector('[data-practice-progress]');
   const lessons = new Map();
-  const checksByKey = new Map();
-  let canSave = true;
-
-  function read(key) {
-    try {
-      return window.localStorage.getItem(key);
-    } catch {
-      canSave = false;
-      return null;
-    }
-  }
-
-  function write(key, value) {
-    try {
-      window.localStorage.setItem(key, value);
-    } catch {
-      canSave = false;
-    }
-  }
-
-  function readAttempt(key, count) {
-    const raw = read(key);
-    if (!raw) return null;
-    try {
-      const { choice, checked, passed } = JSON.parse(raw);
-      if (Number.isInteger(choice) && choice >= 0 && choice < count && typeof checked === 'boolean') {
-        return { choice, checked, passed: passed === true };
-      }
-    } catch {
-      // Discard a malformed attempt for this check only.
-    }
-    return null;
-  }
+  const checks = new Map();
 
   function make(tag, className, content) {
     const element = document.createElement(tag);
@@ -48,10 +16,10 @@
 
   function showProgress() {
     if (!progress || !lessons.size) return;
-    const total = [...lessons.values()].filter(items => items.every(item => item.passed)).length;
+    const total = [...lessons.values()].filter(ids => ids.every(id => store.read(id)?.passed)).length;
     progress.querySelector('progress').value = total;
     progress.querySelector('[data-practice-count]').textContent = total + ' of ' + lessons.size + ' lessons with all checks correct';
-    progress.querySelector('[data-practice-storage]').textContent = canSave ? 'Saved in this browser.' : 'Progress is available during this visit.';
+    progress.querySelector('[data-practice-storage]').textContent = store.storageMessage();
   }
 
   function enhance(block) {
@@ -65,8 +33,8 @@
     if (!lesson || !question || !explanation || choices.length < 2 ||
         !block.hasAttribute('data-check-answer') || !Number.isInteger(correct) || correct < 0 || correct >= choices.length) return;
 
-    const key = namespace + lesson.id + ':' + block.dataset.academyCheck;
-    if (checksByKey.has(key)) return;
+    const key = lesson.id + ':' + block.dataset.academyCheck;
+    if (checks.has(key)) return;
     const form = make('form', 'academy-check-form');
     const fieldset = make('fieldset', 'academy-check-options');
     const legend = make('legend', '', question.textContent.trim());
@@ -85,15 +53,16 @@
     });
     fieldset.append(legend, ...radios.map(radio => radio.label));
     form.append(fieldset, button, feedback);
-    const passKey = key + ':passed';
-    const check = { passed: false };
     const items = lessons.get(lesson.id) ?? [];
-    items.push(check);
+    items.push(key);
     lessons.set(lesson.id, items);
-    checksByKey.set(key, restore);
-    checksByKey.set(passKey, restore);
+    checks.set(key, restore);
 
+    let rendered;
     function render(attempt) {
+      const signature = attempt ? attempt.choice + ':' + attempt.checked : 'none';
+      if (signature === rendered) return;
+      rendered = signature;
       for (const [index, radio] of radios.entries()) {
         radio.input.checked = index === attempt?.choice;
         delete radio.label.dataset.checkResult;
@@ -117,9 +86,7 @@
     }
 
     function restore() {
-      const attempt = readAttempt(key, choices.length);
-      check.passed = read(passKey) === '1' || attempt?.passed === true || (check.passed && !canSave);
-      render(attempt);
+      render(store.read(key));
     }
 
     function currentChoice() {
@@ -129,10 +96,7 @@
     form.addEventListener('change', () => {
       const choice = currentChoice();
       if (choice < 0) return;
-      const attempt = { choice, checked: false, passed: check.passed };
-      render(attempt);
-      write(key, JSON.stringify(attempt));
-      showProgress();
+      store.save(key, { choice, checked: false, passed: false });
     });
     form.addEventListener('submit', event => {
       event.preventDefault();
@@ -143,15 +107,7 @@
         radios[0].input.focus();
         return;
       }
-      if (choice === correct) {
-        // A later retry can change the latest answer without erasing mastery.
-        check.passed = true;
-        write(passKey, '1');
-      }
-      const attempt = { choice, checked: true, passed: check.passed };
-      write(key, JSON.stringify(attempt));
-      render(attempt);
-      showProgress();
+      store.save(key, { choice, checked: true, passed: choice === correct });
       feedback.scrollIntoView({ block: 'nearest' });
     });
     restore();
@@ -168,14 +124,8 @@
     progress.hidden = false;
     showProgress();
   }
-  window.addEventListener('storage', event => {
-    if (event.key === null) {
-      for (const restore of new Set(checksByKey.values())) restore();
-    } else {
-      const restore = checksByKey.get(event.key);
-      if (!restore) return;
-      restore();
-    }
+  store.subscribe(() => {
+    for (const restore of checks.values()) restore();
     showProgress();
   });
 })();

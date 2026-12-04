@@ -82,6 +82,33 @@ h4 { font-size: 1.08rem; }
 .course-entry-actions .course-start:hover { background: var(--soft-yellow); }
 .course-entry-actions .course-outline-link { border-color: #b7b2dd; color: #fff; }
 .course-entry-actions .course-outline-link:hover { background: #ffffff19; }
+.course-entry-actions .course-start.course-outline-link { background: transparent; }
+.course-entry-actions .course-start.course-outline-link:hover { background: #ffffff19; }
+.course-entry-actions .course-resume[hidden], .academy-account [hidden] { display: none; }
+.academy-account {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 .75rem;
+  margin-block: -.35rem .85rem;
+  font-size: .88rem;
+}
+.academy-account [data-academy-sync-status] { max-inline-size: 46ch; }
+.academy-account a, .academy-account button {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  color: #fff;
+  font: inherit;
+  font-weight: 750;
+}
+.academy-account button {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.academy-account :is(a, button):focus-visible { outline: 2px solid var(--yellow); outline-offset: .15rem; }
 .course-hero .course-entry-actions a:focus-visible { outline-color: var(--yellow); box-shadow: none; }
 .hero-facts, .facts, .label { font-weight: 700; }
 .hero-facts, .facts { color: var(--muted); font-size: .91rem; }

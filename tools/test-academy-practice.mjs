@@ -4,6 +4,7 @@ import {JSDOM} from 'jsdom';
 import {digitalSkillsCourses} from '../lib/digital-skills.js';
 
 const controller = readFileSync('assets/js/academy-practice.js', 'utf8');
+const syncController = readFileSync('assets/js/academy-practice-sync.js', 'utf8');
 const tidy = text => text.replace(/\s+/g, ' ').trim();
 const origin = 'https://brainilabgames.com';
 const contents = new Map(digitalSkillsCourses.map(path => [path, readFileSync('dist' + path + 'index.html', 'utf8')]));
@@ -38,21 +39,23 @@ assert.equal(applied, 80);
 assert.equal(reviewed, 81);
 
 const path = digitalSkillsCourses[0];
-const legacyKey = 'braini.mock.v1';
+const legacyKey = 'brainilab.mock.v1';
 const legacy = '{"progress":{"complete":true},"xp":640}';
 
-function open(storage = [[legacyKey, legacy]], failMarker = false) {
+function open(storage = [[legacyKey, legacy]], failStorage = false) {
   const dom = new JSDOM(contents.get(path), {url: origin + path, runScripts: 'outside-only'});
   const {window} = dom;
   for (const [key,value] of storage) window.localStorage.setItem(key,value);
-  if (failMarker) {
+  if (failStorage) {
     const setItem = window.Storage.prototype.setItem;
     window.Storage.prototype.setItem = function(key, value) {
-      if (key.endsWith(':passed')) throw new window.DOMException('Storage full', 'QuotaExceededError');
+      if (key.startsWith('braini.academy.sync.v1:')) throw new window.DOMException('Storage full', 'QuotaExceededError');
       setItem.call(this, key, value);
     };
   }
   window.HTMLElement.prototype.scrollIntoView = () => {};
+  window.document.querySelector('[data-academy-sync-status]').remove();
+  window.eval(syncController);
   window.eval(controller);
   return dom;
 }
@@ -67,8 +70,8 @@ function choose(dom, check, offset) {
   return form.querySelector('[role="status"]').dataset.checkResult;
 }
 
-for (const failMarker of [false,true]) {
-  const dom = open(undefined, failMarker);
+for (const failStorage of [false,true]) {
+  const dom = open(undefined, failStorage);
   const {document,localStorage} = dom.window;
   try {
     const [practice, review] = document.querySelector('article.lesson').querySelectorAll('[data-check-ready]');
@@ -83,7 +86,11 @@ for (const failMarker of [false,true]) {
     assert.equal(choose(dom,practice,1),'incorrect');
     assert.equal(meter.value,1);
     assert.equal(localStorage.getItem(legacyKey),legacy);
-    assert(Object.keys(localStorage).filter(key=>key!==legacyKey).every(key=>key.startsWith('braini.academy.practice.v1:')));
+    assert(Object.keys(localStorage).filter(key=>key!==legacyKey).every(key=>key.startsWith('braini.academy.sync.v1:')));
+    if (failStorage) {
+      assert.match(document.querySelector('[data-practice-storage]').textContent,/during this visit/);
+      continue;
+    }
     const fresh = open(Object.entries(localStorage));
     try {
       const page = fresh.window.document;
@@ -98,4 +105,18 @@ for (const failMarker of [false,true]) {
     dom.window.close();
   }
 }
-console.log('PASS Academy practice: 161 keyed checks, immediate responses, retry, restore, partial storage failure and untouched player progress.');
+const firstLesson = new JSDOM(contents.get(path));
+const lesson = firstLesson.window.document.querySelector('article.lesson');
+const courseSlug = firstLesson.window.document.querySelector('[data-practice-course]').dataset.practiceCourse;
+const firstCheck = lesson.querySelector('[data-academy-check]');
+const oldKey = 'braini.academy.practice.v1:' + courseSlug + ':' + lesson.id + ':' + firstCheck.dataset.academyCheck;
+const oldCorrect = Number(firstCheck.dataset.checkAnswer);
+firstLesson.window.close();
+const migrated = open([[oldKey, JSON.stringify({choice:oldCorrect,checked:true})],[oldKey + ':passed','1']]);
+try {
+  assert.equal(migrated.window.document.querySelector('.practice [role="status"]').dataset.checkResult,'correct');
+  assert.equal(migrated.window.localStorage.getItem(oldKey + ':passed'),'1');
+} finally {
+  migrated.window.close();
+}
+console.log('PASS Academy practice: 161 keyed checks, immediate responses, retry, restore, legacy answers, blocked storage and untouched player progress.');
