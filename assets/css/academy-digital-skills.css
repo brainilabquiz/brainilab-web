@@ -674,6 +674,24 @@ code { font-family: ui-monospace, "Cascadia Mono", "Consolas", monospace; }
 .session-agenda h6 { margin: 0 0 .1rem; }
 .session-agenda h6 span { display: inline-block; margin-inline-start: .3rem; font-size: .88rem; font-weight: 500; color: var(--muted); }
 .work-session details { border-block-start: 1px solid var(--rule); padding-block-start: .55rem; margin-block-start: .65rem; }
+.work-guide h3, .work-guide h5 { margin-block: .9rem .25rem; }
+.work-guide > p, .work-guide-example p, .work-guide li { max-inline-size: 68ch; }
+.work-guide-example {
+  margin-block: 1rem;
+  padding: .8rem 1rem;
+  border-inline-start: .23rem solid var(--accent);
+  border-radius: .5rem;
+  background: var(--tint);
+}
+.work-guide-example > :first-child { margin-block-start: 0; }
+.work-guide :is(ol, ul) { margin-block: .2rem .85rem; }
+.work-guide li + li { margin-block-start: .4rem; }
+.work-guide-details {
+  margin-block-start: 1rem;
+  border-block-start: 1px solid var(--rule);
+}
+.work-guide-details > summary { min-block-size: 44px; padding-block: .58rem; }
+.work-guide-details > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: .15rem; }
 .up-link { display: inline-block; font-size: .93rem; margin-block-start: 1rem; }
 .capstone, .all-sources { padding: 1.25rem; }
 .capstone h3 { margin-block-start: 1.3rem; }
