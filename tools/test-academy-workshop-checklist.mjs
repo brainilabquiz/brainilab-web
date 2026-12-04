@@ -87,15 +87,18 @@ try {
   const [uncheck, check] = activity.querySelectorAll('input[data-workshop-toggle]');
   assert.equal(uncheck.type, 'checkbox');
   assert(uncheck.labels[0].textContent.trim());
-  assert.equal(uncheck.disabled, false);
+  assert.equal(uncheck.disabled, false, 'An already loaded checklist stays usable while a queued save is in flight');
   assert.equal(uncheck.checked, false);
   assert.equal(check.checked, true);
+  assert.deepEqual(stored(cleanStep), cleanUncheck);
   assert.deepEqual(requests.map(request => request.steps), [{[pendingStep]: pendingCheck}]);
 
   server = {...server, [pendingStep]: pendingCheck};
   requests[0].resolve({data: {steps: server}});
   await setImmediate();
+  assert.equal(uncheck.disabled, false);
   assert.equal(uncheck.checked, false, 'An older same-owner response must preserve a clean newer uncheck');
+  assert.equal(check.checked, true);
   assert.deepEqual(stored(cleanStep), cleanUncheck);
   assert.deepEqual(stored(pendingStep), pendingCheck);
   assert.equal(requests.length, 1, 'A clean mark does not queue another RPC');

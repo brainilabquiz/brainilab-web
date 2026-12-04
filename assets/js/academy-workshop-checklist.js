@@ -141,6 +141,7 @@
         importGuest(owner);
         token.loaded = true;
         token.lastRead = Date.now();
+        paint();
       }
       const snapshot = pending(owner);
       if (Object.keys(snapshot).length) {
