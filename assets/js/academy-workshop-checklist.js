@@ -5,6 +5,9 @@
   if (!account || !panels.length) return;
 
   const slug = course.dataset.practiceCourse;
+  const outline = course.querySelector('details[data-reader-outline]');
+  const outlineLinks = new Map([...outline?.querySelectorAll('[data-workshop-outline]') ?? []]
+    .map(link => [link.dataset.workshopOutline, link]));
   const prefix = 'braini.academy.workshop.v1:';
   const guestOwnerKey = prefix + 'guest-owner';
   const cache = new Map();
@@ -54,6 +57,7 @@
   }
 
   function needsSync(owner) {
+    if (outline?.open) return true;
     let target;
     try { target = document.getElementById(decodeURIComponent(location.hash.slice(1).split(':~:', 1)[0])); }
     catch { /* A malformed fragment does not identify a workshop. */ }
@@ -76,8 +80,11 @@
     const showRetry = scope?.failed || accountUnavailable;
     for (const checklist of checklists) {
       let done = 0;
+      let started = false;
       for (const {id, input} of checklist.items) {
-        input.checked = !!owner && readStep(owner, id)?.done === true;
+        const saved = owner && record(readStep(owner, id));
+        if (saved) started = true;
+        input.checked = saved?.done === true;
         input.disabled = !ready;
         if (input.checked) done++;
       }
@@ -92,7 +99,36 @@
         checklist.status.focus({preventScroll: true});
       }
       checklist.retry.hidden = !showRetry;
+      paintOutline(checklist, ready && started, done, count);
     }
+  }
+
+  function paintOutline(checklist, visible, done, count) {
+    const entry = checklist.outlineEntry;
+    if (!entry) return;
+    const {badge, primary, resume, title} = entry;
+    const complete = visible && done === checklist.items.length;
+    const label = complete ? 'Completed' : count;
+    if (badge.textContent !== label) badge.textContent = label;
+    badge.hidden = !visible;
+    badge.toggleAttribute('data-complete', complete);
+    const firstPending = visible && !complete ? checklist.items.findIndex(({input}) => !input.checked) : -1;
+    const target = checklist.items[firstPending]?.step.id;
+    if (!target) {
+      if (!resume.hidden) {
+        if (document.activeElement === resume) primary.focus({preventScroll: true});
+        resume.setAttribute('href', primary.getAttribute('href'));
+        resume.removeAttribute('aria-label');
+        resume.textContent = 'Continue';
+        resume.hidden = true;
+      }
+      return;
+    }
+    const instruction = 'Continue at step ' + (firstPending + 1);
+    if (resume.textContent !== instruction) resume.textContent = instruction;
+    resume.setAttribute('href', '#' + target);
+    resume.setAttribute('aria-label', instruction + ' in ' + title);
+    resume.hidden = false;
   }
 
   function ingest(owner, remote) {
@@ -226,11 +262,16 @@
       label.append(input, instructions);
       step.append(label);
       input.addEventListener('change', () => save(id, input.checked));
-      return {id, input};
+      return {id, input, step};
     });
+    const primary = outlineLinks.get(activity.id);
+    const badge = primary?.querySelector('[data-workshop-outline-status]');
+    const resume = primary?.nextElementSibling;
+    const outlineEntry = badge && resume?.dataset.workshopOutlineResume === activity.id
+      ? {badge, primary, resume, title: primary.textContent.trim()} : null;
     const retry = panel.querySelector('[data-workshop-retry]');
     retry.addEventListener('click', () => refresh(true));
-    checklists.push({items, retry, count: panel.querySelector('[data-workshop-count]'),
+    checklists.push({items, outlineEntry, retry, count: panel.querySelector('[data-workshop-count]'),
       status: panel.querySelector('[data-workshop-sync]'), signIn: panel.querySelector('[data-workshop-sign-in]')});
   }
   const connect = account.watch(identify, unavailable, read);
@@ -239,6 +280,7 @@
   window.addEventListener('online', () => refresh(true));
   window.addEventListener('focus', () => refresh());
   window.addEventListener('hashchange', () => refresh());
+  outline?.addEventListener('toggle', () => { if (outline.open) refresh(); });
   window.addEventListener('pageshow', event => { if (event.persisted) refresh(true); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
   window.addEventListener('storage', event => {
