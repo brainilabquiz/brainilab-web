@@ -53,6 +53,13 @@
     return steps;
   }
 
+  function needsSync(owner) {
+    let target;
+    try { target = document.getElementById(decodeURIComponent(location.hash.slice(1).split(':~:', 1)[0])); }
+    catch { /* A malformed fragment does not identify a workshop. */ }
+    return !!target?.closest('.work-sessions, #capstone') || Object.keys(pending(owner)).length > 0;
+  }
+
   function status() {
     const retained = persistent ? 'Changes are saved in this browser.' : 'Changes are kept during this visit.';
     if (accountUnavailable || scope?.failed) return 'Couldn’t sync steps. ' + retained;
@@ -179,13 +186,13 @@
     const recovered = accountUnavailable;
     accountUnavailable = false;
     if (scope?.owner === owner && scope.client === client) {
-      if (recovered && owner !== 'guest') void sync(scope, true);
+      if (recovered && owner !== 'guest' && needsSync(owner)) void sync(scope, true);
       else if (recovered) paint();
       return;
     }
     scope = {owner, client, loaded: owner === 'guest', lastRead: 0, busy: false, failed: false};
     paint();
-    if (owner !== 'guest') void sync(scope);
+    if (owner !== 'guest' && needsSync(owner)) void sync(scope);
   }
 
   function unavailable() {
@@ -199,7 +206,7 @@
       if (urgent) void connect();
       return;
     }
-    if (scope && scope.owner !== 'guest' && (urgent || Date.now() - scope.lastRead >= 1500)) {
+    if (scope && scope.owner !== 'guest' && needsSync(scope.owner) && (urgent || Date.now() - scope.lastRead >= 1500)) {
       void sync(scope, true);
     }
   }
@@ -231,6 +238,7 @@
   if (!scope) void connect();
   window.addEventListener('online', () => refresh(true));
   window.addEventListener('focus', () => refresh());
+  window.addEventListener('hashchange', () => refresh());
   window.addEventListener('pageshow', event => { if (event.persisted) refresh(true); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
   window.addEventListener('storage', event => {
