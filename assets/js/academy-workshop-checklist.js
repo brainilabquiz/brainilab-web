@@ -8,6 +8,18 @@
   const outline = course.querySelector('details[data-reader-outline]');
   const outlineLinks = new Map([...outline?.querySelectorAll('[data-workshop-outline]') ?? []]
     .map(link => [link.dataset.workshopOutline, link]));
+  const practice = course.querySelector('[data-course-practice]');
+  const overview = practice && {
+    view: practice.closest('[data-reader-default]'),
+    totals: practice.querySelector('[data-course-practice-totals]'),
+    sessions: practice.querySelector('[data-course-practice-sessions]'),
+    project: practice.querySelector('[data-course-practice-project]'),
+    status: practice.querySelector('[data-course-practice-status]'),
+    action: practice.querySelector('[data-course-practice-action]'),
+    actionLabel: practice.querySelector('[data-course-practice-label]'),
+    actionName: practice.querySelector('[data-course-practice-name]'),
+    projectLink: practice.querySelector('[data-course-practice-project-link]')
+  };
   const prefix = 'braini.academy.workshop.v1:';
   const guestOwnerKey = prefix + 'guest-owner';
   const cache = new Map();
@@ -58,10 +70,13 @@
 
   function needsSync(owner) {
     if (outline?.open) return true;
+    const fragment = location.hash.slice(1).split(':~:', 1)[0];
+    if (overview && !fragment) return true;
     let target;
-    try { target = document.getElementById(decodeURIComponent(location.hash.slice(1).split(':~:', 1)[0])); }
+    try { target = document.getElementById(decodeURIComponent(fragment)); }
     catch { /* A malformed fragment does not identify a workshop. */ }
-    return !!target?.closest('.work-sessions, #capstone') || Object.keys(pending(owner)).length > 0;
+    return !!(target && overview?.view?.contains(target)) || !!target?.closest('.work-sessions, #capstone') ||
+      Object.keys(pending(owner)).length > 0;
   }
 
   function status() {
@@ -78,15 +93,18 @@
     const ready = scope?.loaded || scope?.failed || accountUnavailable;
     const message = status();
     const showRetry = scope?.failed || accountUnavailable;
+    const activities = [];
     for (const checklist of checklists) {
       let done = 0;
-      let started = false;
-      for (const {id, input} of checklist.items) {
+      let lastEdited = -1;
+      let firstPending = -1;
+      for (const [index, {id, input}] of checklist.items.entries()) {
         const saved = owner && record(readStep(owner, id));
-        if (saved) started = true;
+        if (saved) lastEdited = Math.max(lastEdited, saved.at);
         input.checked = saved?.done === true;
         input.disabled = !ready;
         if (input.checked) done++;
+        else if (firstPending < 0) firstPending = index;
       }
       const count = `${done} of ${checklist.items.length} steps done`;
       if (checklist.count.textContent !== count) checklist.count.textContent = count;
@@ -99,21 +117,23 @@
         checklist.status.focus({preventScroll: true});
       }
       checklist.retry.hidden = !showRetry;
-      paintOutline(checklist, ready && started, done, count);
+      const progress = {count, lastEdited, firstPending};
+      paintOutline(checklist, ready && lastEdited >= 0, progress);
+      activities.push({checklist, ...progress});
     }
+    if (overview) paintOverview(ready, showRetry, activities);
   }
 
-  function paintOutline(checklist, visible, done, count) {
+  function paintOutline(checklist, visible, {count, firstPending}) {
     const entry = checklist.outlineEntry;
     if (!entry) return;
     const {badge, primary, resume, title} = entry;
-    const complete = visible && done === checklist.items.length;
+    const complete = visible && firstPending < 0;
     const label = complete ? 'Completed' : count;
     if (badge.textContent !== label) badge.textContent = label;
     badge.hidden = !visible;
     badge.toggleAttribute('data-complete', complete);
-    const firstPending = visible && !complete ? checklist.items.findIndex(({input}) => !input.checked) : -1;
-    const target = checklist.items[firstPending]?.step.id;
+    const target = visible && checklist.items[firstPending]?.step.id;
     if (!target) {
       if (!resume.hidden) {
         if (document.activeElement === resume) primary.focus({preventScroll: true});
@@ -129,6 +149,42 @@
     resume.setAttribute('href', '#' + target);
     resume.setAttribute('aria-label', instruction + ' in ' + title);
     resume.hidden = false;
+  }
+
+  function paintOverview(ready, failed, activities) {
+    const workshops = activities.filter(({checklist}) => checklist.activity.id !== 'capstone');
+    const project = activities.find(({checklist}) => checklist.activity.id === 'capstone');
+    const cached = activities.some(activity => activity.lastEdited >= 0);
+    const showTotals = ready && (!failed || cached);
+    const note = !ready ? 'Loading your saved practice…' : failed
+      ? (cached ? 'Couldn’t sync practice. Showing marks from this browser.' : 'Couldn’t load your saved practice.') : '';
+    if (overview.status.textContent !== note) overview.status.textContent = note;
+    overview.status.hidden = !note;
+    overview.totals.hidden = !showTotals;
+    const completeCount = workshops.filter(activity => activity.firstPending < 0).length;
+    overview.sessions.textContent = showTotals ? `${completeCount} of ${workshops.length} complete` : '';
+    const projectComplete = showTotals && project.firstPending < 0;
+    overview.project.textContent = !showTotals ? '' : projectComplete ? 'Completed'
+      : project.lastEdited < 0 ? 'Not started' : project.count;
+
+    // Keep working on the most recently edited unfinished activity. Untouched activities follow course order.
+    const next = showTotals ? activities.reduce((selected, activity) =>
+      activity.firstPending >= 0 && (!selected || activity.lastEdited > selected.lastEdited) ? activity : selected, null)
+      : workshops[0];
+    const resuming = showTotals && next && next.lastEdited >= 0;
+    const destination = resuming ? next.checklist.items[next.firstPending].step.id : next?.checklist.activity.id;
+    const label = resuming ? `Continue at step ${next.firstPending + 1}` : destination === 'capstone'
+      ? 'Open final project' : showTotals && completeCount ? 'Open next work session' : 'Open first work session';
+    overview.actionLabel.textContent = label;
+    overview.actionName.textContent = showTotals && next ? next.checklist.title || '' : '';
+    overview.actionName.hidden = !overview.actionName.textContent;
+    overview.action.setAttribute('href', '#' + (destination || workshops[0].checklist.activity.id));
+    overview.projectLink.textContent = projectComplete ? 'Review final project' : 'Open final project';
+    const active = document.activeElement;
+    overview.action.hidden = !destination;
+    overview.projectLink.hidden = destination === 'capstone';
+    if (overview.action.hidden && active === overview.action) overview.projectLink.focus();
+    if (overview.projectLink.hidden && active === overview.projectLink) overview.action.focus();
   }
 
   function ingest(owner, remote) {
@@ -271,7 +327,8 @@
       ? {badge, primary, resume, title: primary.textContent.trim()} : null;
     const retry = panel.querySelector('[data-workshop-retry]');
     retry.addEventListener('click', () => refresh(true));
-    checklists.push({items, outlineEntry, retry, count: panel.querySelector('[data-workshop-count]'),
+    const title = activity.querySelector('h2, h4')?.textContent.trim();
+    checklists.push({activity, title, items, outlineEntry, retry, count: panel.querySelector('[data-workshop-count]'),
       status: panel.querySelector('[data-workshop-sync]'), signIn: panel.querySelector('[data-workshop-sign-in]')});
   }
   const connect = account.watch(identify, unavailable, read);
