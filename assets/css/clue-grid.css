@@ -1,0 +1,145 @@
+.cg-page {
+  width: min(100% - 1.5rem, 63rem);
+  margin-inline: auto;
+  padding-block: 1.25rem 5rem;
+  color: #242046;
+}
+.cg-page [hidden] { display: none; }
+.cg-hero {
+  margin-block: .6rem 1rem;
+  padding: clamp(1.05rem, 4vw, 2rem);
+  border-radius: 1.25rem;
+  border-block-start: .25rem solid #ffd813;
+  background: radial-gradient(ellipse at 100% 0, #523487 0, transparent 70%), #292360;
+  color: #fff;
+}
+.cg-hero h1 {
+  margin: 0 0 .45rem;
+  font-size: clamp(2.2rem, 1.85rem + 2.5vw, 3.5rem);
+  line-height: 1.04;
+  text-wrap: balance;
+}
+.cg-hero p { margin: 0; color: #f0ecff; }
+.cg-panel {
+  background: #fff;
+  border: 1px solid #dcd7ed;
+  border-radius: 1.25rem;
+  padding: clamp(.85rem, 3vw, 1.65rem);
+  box-shadow: 0 .35rem 1.35rem #2d296e12;
+}
+.cg-date {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .35rem 1rem;
+  margin-block-end: 1rem;
+  padding-block-end: .65rem;
+  border-block-end: 1px solid #ddd7eb;
+  color: #4f4868;
+  font-size: .88rem;
+  font-weight: 720;
+}
+.cg-panel h2 { margin: 0 0 .6rem; font-size: clamp(1.25rem, 1.1rem + 1vw, 1.65rem); line-height: 1.2; }
+.cg-play { display: grid; min-inline-size: 0; gap: .95rem; }
+.cg-clues {
+  display: grid;
+  gap: .42rem;
+  list-style-position: inside;
+  margin: 0;
+  padding: 0;
+}
+.cg-clues li {
+  padding: .48rem .6rem;
+  border-radius: .55rem;
+  background: #f1ecff;
+  color: #2f2459;
+  font-weight: 660;
+}
+.cg-clues li::marker { font-weight: 850; }
+.cg-edge-note { margin: .55rem 0 0; color: #4f4868; font-size: .87rem; }
+.cg-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .47rem;
+  width: 100%;
+  max-inline-size: 35rem;
+}
+.cg-tile {
+  --tile-bg: #f4edff;
+  --tile-ink: #57368e;
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: .3rem;
+  min-block-size: clamp(4.3rem, 21vw, 6.35rem);
+  min-inline-size: 44px;
+  max-inline-size: 100%;
+  padding: .48rem .2rem;
+  border: 2px solid #d7d0e7;
+  border-radius: .82rem;
+  background: var(--tile-bg);
+  color: var(--tile-ink);
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.cg-tile[data-shape="circle"] { --tile-bg: #e6f4ff; --tile-ink: #214e83; }
+.cg-tile[data-shape="triangle"] { --tile-bg: #fff3d4; --tile-ink: #76520d; }
+.cg-tile[data-shape="square"] { --tile-bg: #e6f5ee; --tile-ink: #245c44; }
+.cg-tile:not([aria-disabled="true"]):hover { border-color: var(--tile-ink); }
+.cg-tile[aria-disabled="true"] { cursor: default; }
+.cg-tile[data-result="correct"] { border-color: #127348; }
+.cg-tile[data-result="miss"] { border-style: dashed; background: #f1eff5; }
+.cg-symbol { font-size: clamp(1.65rem, 8vw, 2.65rem); }
+.cg-tile-name {
+  font-size: .72rem;
+  font-weight: 730;
+  line-height: 1.12;
+  text-transform: capitalize;
+  overflow-wrap: anywhere;
+}
+.cg-mark {
+  position: absolute;
+  inset-block-start: .24rem;
+  inset-inline-end: .33rem;
+  font-size: .92rem;
+  font-weight: 850;
+  color: #252044;
+}
+.cg-result-message { min-block-size: 1.6em; margin: .8rem 0 .55rem; font-size: .92rem; color: #463e60; }
+.cg-page :is(.cg-tile, .cg-next, h2[tabindex]):focus-visible {
+  outline: 3px solid #572fa1;
+  outline-offset: 3px;
+}
+.cg-next {
+  display: inline-flex;
+  align-items: center;
+  max-inline-size: 100%;
+  min-block-size: 44px;
+  padding: .45rem .95rem;
+  border: 1px solid #d4ae00;
+  border-radius: .65rem;
+  background: #ffd813;
+  color: #292360;
+  font: inherit;
+  font-weight: 850;
+  cursor: pointer;
+}
+.cg-next:hover { background: #ffea81; }
+.cg-completed p { margin: 0 .1rem .75rem; }
+.cg-completed a { display: inline-flex; min-block-size: 44px; align-items: center; padding-inline: .5rem; font-weight: 750; }
+.cg-info { margin-block: 1.05rem; }
+.cg-info summary {
+  display: list-item;
+  min-block-size: 44px;
+  padding-block: .6rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+.cg-info p { margin: .25rem 0 .5rem; max-inline-size: 58ch; }
+@media (min-width: 760px) {
+  .cg-play { grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); gap: 1.5rem; }
+}

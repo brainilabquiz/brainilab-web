@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Clue Grid – Free Daily Logic Puzzle | BrainiLab</title>
+  <meta name="description" content="Find the one tile that matches both clues in three quick grids. A new Clue Grid challenge every day, free to play on your phone.">
+  <link rel="canonical" href="https://brainilabgames.com/games/clue-grid/">
+  <link rel="icon" type="image/png" href="/assets/brand/iso-multicolor.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Clue Grid – Free Daily Logic Puzzle | BrainiLab">
+  <meta property="og:description" content="Find the one tile that matches both clues in three quick grids. A new Clue Grid challenge every day, free to play on your phone.">
+  <meta property="og:url" content="https://brainilabgames.com/games/clue-grid/">
+  <meta name="theme-color" content="#2d296e">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/mobile.css">
+  <link rel="stylesheet" href="/assets/css/visual-system.css">
+  <link rel="stylesheet" href="/assets/css/clue-grid.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://brainilabgames.com/games/clue-grid/#webpage","url":"https://brainilabgames.com/games/clue-grid/","name":"Clue Grid | BrainiLab","description":"Find the one tile that matches both clues in three quick grids. A new Clue Grid challenge every day, free to play on your phone.","inLanguage":"en-GB","mainEntity":{"@id":"https://brainilabgames.com/games/clue-grid/#game"}},{"@type":"Game","@id":"https://brainilabgames.com/games/clue-grid/#game","name":"Clue Grid","url":"https://brainilabgames.com/games/clue-grid/","description":"Find the one tile that matches both clues in three quick grids. A new Clue Grid challenge every day, free to play on your phone.","inLanguage":"en-GB","isAccessibleForFree":true}]}</script>
+  <script defer src="/assets/js/consent.bundle.js"></script>
+  <script defer src="/assets/js/shell.bundle.js"></script>
+  <script defer src="/assets/js/clue-grid-model.js"></script>
+  <script defer src="/assets/js/clue-grid.js"></script>
+</head>
+<body data-world="cryptic" class="braini-visual">
+<header class="topbar"><div class="wrap nav">
+<a class="brand" aria-label="BrainiLab home" href="/"><picture><source srcset="/assets/brand/brainilab-logo-200.webp 200w, /assets/brand/brainilab-logo.webp 450w" sizes="(max-width: 600px) 100px, 160px" type="image/webp"/><img src="/assets/brand/brainilab-logo.png" alt="BrainiLab" width="450" height="153" fetchpriority="high" decoding="async"/></picture></a>
+<nav class="links" id="mainNav" aria-label="Main navigation"><a href="/games/" aria-current="page">Games</a><a href="/daily-quiz/">Daily</a><a href="/learn/">Learn</a><a href="/rankings/">Rankings</a><a href="/groups/">Groups</a></nav>
+<div class="nav-right"><div class="streak">🔥 <span data-player-streak>0</span></div><a class="avatar" href="/profile/" aria-label="My BrainiLab">B</a><button class="mobile-menu" data-mobile-menu type="button" aria-controls="mainNav" aria-expanded="false" aria-label="Open navigation menu">Menu</button></div>
+</div></header>
+<main class="cg-page" id="clue-grid" tabindex="-1">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><a href="/games/">Games</a><span aria-hidden="true">›</span><span>Clue Grid</span></nav>
+  <header class="cg-hero">
+    <h1>Clue Grid</h1>
+    <p>Two clues point to one tile. Can you spot it?</p>
+  </header>
+  <section class="cg-panel" aria-label="Today’s Clue Grid" data-clue-grid hidden>
+    <div class="cg-date"><time data-grid-date></time><span>New challenge at 00:00 UTC</span></div>
+    <div class="cg-play" data-grid-playing>
+      <div>
+        <h2 tabindex="-1" data-grid-round></h2>
+        <ol class="cg-clues" id="grid-clues"><li data-grid-clue></li><li data-grid-clue></li></ol>
+        <p class="cg-edge-note" data-grid-edge-note hidden>Tiles touch when they share an edge. Corners don’t count.</p>
+      </div>
+      <div class="cg-grid" role="group" aria-label="Choose a tile" aria-describedby="grid-clues" data-grid-board></div>
+    </div>
+    <p class="cg-result-message" role="status" aria-atomic="true" data-grid-feedback></p>
+    <button type="button" class="cg-next" data-grid-next hidden>Next grid</button>
+    <div class="cg-completed" data-grid-completed hidden>
+      <h2 tabindex="-1">Today’s Clue Grid complete</h2>
+      <a href="/games/">Play another game →</a>
+    </div>
+  </section>
+  <noscript><p>Turn on JavaScript to play Clue Grid, or <a href="/games/">browse BrainiLab’s games</a>.</p></noscript>
+  <details class="cg-info">
+    <summary>How to play</summary>
+    <p>Read both clues and tap the tile that fits. For example, “It is a circle” and “It is in the top row” means you’re looking for the circle in that row.</p>
+    <p>Solve three grids at your own pace. Everyone gets the same grids each day. This browser remembers your progress for today.</p>
+    <p><a href="/learn/sorting-with-two-rules/">Learn how to sort with two rules</a></p>
+  </details>
+</main>
+<footer class="footer">
+<div class="wrap footer-grid">
+<div>
+<picture><source srcset="../../assets/brand/brainilab-logo-200.webp 200w, ../../assets/brand/brainilab-logo.webp 450w" sizes="(max-width: 600px) 100px, 160px" type="image/webp"/><img alt="BrainiLab" class="footer-logo" decoding="async" height="153" loading="lazy" src="../../assets/brand/brainilab-logo.png" width="450"/></picture>
+<div class="footer-copy">Free quiz games, daily challenges and knowledge content from BrainiLab.</div>
+<div class="footer-links"><a href="/daily-quiz/">Today’s Daily</a><a href="/games/">Games</a><a href="/learn/">Learn</a><a href="/learn/paths/">Academy</a><a href="/rankings/">Rankings</a><a href="/groups/">Groups</a><a href="/profile/?section=progress">My progress</a><a href="/about/">About us</a><a href="/privacy/">Privacy</a><a href="/cookies/">Cookies</a></div>
+</div>
+<div>
+<div class="socials">
+<a class="social-link" href="https://www.youtube.com/@BrainiLab" rel="me noopener noreferrer" target="_blank"><span class="social-dot youtube">▶</span>YouTube</a>
+<a class="social-link" href="https://www.instagram.com/brainilab/" rel="me noopener noreferrer" target="_blank"><span class="social-dot instagram">◎</span>Instagram</a>
+</div>
+<div class="footer-copy" style="margin-top:12px">Follow BrainiLab across platforms.</div>
+</div>
+</div>
+<div class="wrap footer-contact"><a data-contact-link href="/suggestions/">Contact &amp; corrections</a> · <a href="/cookies/#privacy-choices" data-manage-privacy>Manage privacy</a></div></footer>
+<div class="toast">Done</div>
+</body></html>
