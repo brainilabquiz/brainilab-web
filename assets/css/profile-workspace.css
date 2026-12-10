@@ -4,7 +4,7 @@
 .profile-page .profile-v27-title{align-items:center}
 .profile-page .profile-v27-title h1{font-size:clamp(30px,4vw,38px);line-height:1.15;margin:4px 0 8px}
 .profile-page .profile-v27-title>div>p{margin:0;color:var(--muted);font-size:14px;font-weight:500;line-height:1.6}
-.profile-page .profile-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:6px;margin-top:24px;overflow:visible}
+.profile-page .profile-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:6px;margin-top:24px;overflow:visible}
 .profile-page .profile-tabs button{min-height:48px;padding:10px 12px;font-size:14px;line-height:1.4;white-space:normal;cursor:pointer}
 .profile-page .profile-tabs button:not(.active):hover{background:var(--soft-navy);color:var(--navy)}
 .profile-page .profile-section{padding-top:28px;padding-bottom:40px}
@@ -12,6 +12,39 @@
 .profile-page .profile-section-intro>span{font-size:11px;letter-spacing:.06em}
 .profile-page .profile-section-intro h2{font-size:clamp(26px,3vw,32px);line-height:1.2;margin:6px 0 10px}
 .profile-page .profile-section-intro p{max-width:65ch;font-size:14px;font-weight:500;line-height:1.7}
+.profile-learn-ai .profile-course-catalogue{
+ display:inline-flex;align-items:center;min-block-size:44px;font-weight:750;text-decoration:underline;text-underline-offset:.18em
+}
+.profile-course-sync{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem 1rem;margin-block-end:1rem}
+.profile-course-sync p{margin:0;font-size:.92rem}
+.profile-course-latest{
+ display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.65rem 1rem;
+ margin-block-end:1rem;padding:1rem;border:1px solid #bdb1e2;border-radius:1rem;background:#eae5ff;color:#2d296e
+}
+.profile-course-latest p{flex:1 1 16rem;min-inline-size:0;margin:0;font-weight:750;overflow-wrap:anywhere}
+.profile-course-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17.5rem),1fr));gap:1rem}
+.profile-course-grid .profile-course-card{
+ min-inline-size:0;padding:1rem;border:1px solid var(--line);border-block-start:3px solid #7565b4;
+ border-radius:1rem;background:var(--card);color:var(--ink);overflow-wrap:anywhere
+}
+.profile-course-card h3{margin:0;font-size:1.17rem;line-height:1.3}
+.profile-course-card .course-card-link{
+ display:inline-flex;align-items:center;min-block-size:44px;color:var(--navy);text-decoration:underline;text-underline-offset:.15em
+}
+.profile-course-card :is(.course-card-learning,.course-card-workshops){margin-block-start:.75rem;padding-block-start:.75rem;border-block-start:1px solid var(--line)}
+.profile-course-card [data-catalog-count]{margin:0;font-size:.86rem;font-weight:700}
+.profile-course-card [data-catalog-meter]{display:block;inline-size:100%;block-size:.7rem;margin-block:.35rem .7rem;accent-color:var(--navy)}
+.profile-course-card dl{display:grid;gap:.4rem;margin:0 0 .75rem;font-size:.86rem}
+.profile-course-card dl div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.15rem .65rem}
+.profile-course-card dt{font-weight:750}
+.profile-course-card dd{margin:0;color:var(--muted)}
+.profile-learn-ai .btn{min-block-size:44px;max-inline-size:100%;font-size:.88rem;white-space:normal;overflow-wrap:anywhere}
+.profile-course-card .course-card-workshop-action{
+ display:grid;justify-items:start;gap:.15rem;background:var(--soft-navy);color:var(--navy);box-shadow:none
+}
+.profile-course-card [data-catalog-workshop-title]{font-size:.8rem;font-weight:600}
+.profile-learn-ai :is(a,button):focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.profile-learn-ai [hidden]{display:none}
 .profile-page .avatar-sharing-note{max-width:30ch;font-size:12px;line-height:1.65;color:var(--muted);margin:16px 0 0;padding-top:16px;border-top:1px solid var(--line)}
 .profile-page .avatar-storage-note{font-size:12px}
 .profile-page .avatar-studio-heading p{font-size:14px}
@@ -204,7 +237,6 @@
  .profile-page .profile-v27-head{padding-top:20px}
  .profile-page .profile-tabs{grid-template-columns:repeat(6,minmax(0,1fr));margin-top:20px}
  .profile-page .profile-tabs button{grid-column:span 2;font-size:12px;padding:10px 6px;min-height:46px}
- .profile-page .profile-tabs button:nth-child(n+4){grid-column:span 3}
  .profile-page .profile-section{padding-top:20px;padding-bottom:28px}
  .profile-page .profile-section-intro{margin-bottom:20px}
  .profile-page .avatar-sharing-note{grid-column:1/-1;max-width:none;margin-top:0;font-size:12px;padding-top:12px}

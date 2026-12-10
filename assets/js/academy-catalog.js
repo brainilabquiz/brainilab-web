@@ -5,10 +5,14 @@
 
   const status = document.querySelector('[data-catalog-status]');
   const retry = document.querySelector('[data-catalog-retry]');
+  const profile = catalog.closest('[data-profile-section="learn-ai"]');
+  const latest = profile?.querySelector('[data-profile-course-latest]');
+  const latestName = latest?.querySelector('[data-profile-course-latest-name]');
+  const latestLink = latest?.querySelector('[data-profile-course-latest-link]');
   const workshopCards = !!catalog.querySelector('[data-catalog-workshops]') && !!account.nextWorkshopActivity;
   const cards = [...catalog.querySelectorAll('[data-catalog-course]')].map(card => ({
     slug: card.dataset.catalogCourse,
-    title: card.querySelector('h2').textContent.trim(),
+    title: card.querySelector('h2, h3').textContent.trim(),
     overview: card.querySelector('.course-card-link'),
     panel: card.querySelector('.course-card-learning'),
     count: card.querySelector('[data-catalog-count]'),
@@ -72,11 +76,34 @@
     };
   }
 
+  function workshopHref(card, activity) {
+    const step = activity.steps[activity.firstPending];
+    return card.overview.pathname + '#' + encodeURIComponent(activity.id + '-step-' + step);
+  }
+
+  function paintLatest(next) {
+    if (!latest) return;
+    if (!next) {
+      if (document.activeElement === latestLink) {
+        profile.querySelector('.profile-course-catalogue').focus({preventScroll: true});
+      }
+      latestLink.removeAttribute('href');
+      latest.hidden = true;
+      return;
+    }
+    const label = 'Resume at step ' + (next.firstPending + 1);
+    latestName.textContent = next.card.title + ' · ' + next.title;
+    latestLink.href = workshopHref(next.card, next);
+    latestLink.textContent = label;
+    latestLink.setAttribute('aria-label', label + ' in ' + next.title + ' (' + next.card.title + ')');
+    latest.hidden = false;
+  }
+
   function paintWorkshops(card, reader, waiting) {
     const hide = () => {
       if (document.activeElement === card.action) card.overview.focus({preventScroll: true});
       card.workshops.hidden = true;
-      return false;
+      return null;
     };
     if (!activities || typeof actor !== 'string' || waiting) return hide();
 
@@ -110,14 +137,14 @@
       const label = next.lastEdited >= 0 ? `Continue at step ${step}` : next.id === 'capstone' ? 'Start final project' : 'Start work session';
       card.actionLabel.textContent = label;
       card.actionTitle.textContent = next.title;
-      card.action.href = card.overview.pathname + '#' + encodeURIComponent(`${next.id}-step-${next.steps[next.firstPending]}`);
+      card.action.href = workshopHref(card, next);
       card.action.setAttribute('aria-label', `${label}: ${next.title} (${card.title})`);
     } else if (document.activeElement === card.action) {
       card.overview.focus({preventScroll: true});
     }
     card.action.hidden = !next;
     card.workshops.hidden = false;
-    return started;
+    return {started, next};
   }
 
   function paint() {
@@ -129,15 +156,22 @@
     const ready = catalogState === 'ready' && authKnown && lessonProgress.state === 'ready';
 
     let hasCachedProgress = false;
+    const resumable = [];
     for (const card of cards) {
-      if (workshopCards) hasCachedProgress = paintWorkshops(card, reader, workshopsWaiting) || hasCachedProgress;
+      if (workshopCards) {
+        const activity = paintWorkshops(card, reader, workshopsWaiting);
+        hasCachedProgress ||= !!activity?.started;
+        if (latest && activity?.next?.lastEdited >= 0) resumable.push({...activity.next, card});
+      }
       if (!courses || !authKnown || lessonsWaiting) {
+        if (document.activeElement === card.link) card.overview.focus({preventScroll: true});
         card.panel.hidden = true;
         continue;
       }
       const {lessons, completed, started, index} = summarize(card, reader, showLegacy);
       const known = (ready && (actor !== 'guest' || reader.available)) || started;
       if (!known) {
+        if (document.activeElement === card.link) card.overview.focus({preventScroll: true});
         card.panel.hidden = true;
         continue;
       }
@@ -151,6 +185,7 @@
       card.link.textContent = label;
       card.link.setAttribute('aria-label', label + ' in ' + card.title);
     }
+    if (latest) paintLatest(account.nextWorkshopActivity(resumable));
 
     const waiting = lessonsWaiting || (workshopCards && workshopsWaiting);
     const lessonsUnavailable = !lessonsWaiting && (!ready || (actor === 'guest' && !reader.available));
@@ -171,7 +206,14 @@
       }
       if (status.textContent !== message) status.textContent = message;
     }
-    if (retry) retry.hidden = !(lessonsUnavailable || workshopsUnavailable);
+    if (retry) {
+      const hide = !(lessonsUnavailable || workshopsUnavailable);
+      if (hide && document.activeElement === retry && status) {
+        status.tabIndex = -1;
+        status.focus({preventScroll: true});
+      }
+      retry.hidden = hide;
+    }
   }
 
   async function loadCatalog() {
@@ -254,6 +296,7 @@
   }, key => localReader().get(key));
 
   function refresh() {
+    if (profile?.hidden) return;
     if (catalogState === 'unavailable' || (catalogState === 'ready' && workshopCards && !activities)) void loadCatalog();
     if (actor && actor !== 'guest' && client) void loadAccount({allowCache: true});
     else void connect();
@@ -269,6 +312,9 @@
     if (document.visibilityState === 'visible' && Date.now() - lastRead > 5000) refresh();
   });
   window.addEventListener('pageshow', event => { if (event.persisted) refresh(); });
+  profile?.addEventListener('brainilab:learn-ai-open', () => {
+    if (Date.now() - lastRead > 5000) refresh();
+  });
   void loadCatalog();
   void connect();
 })();

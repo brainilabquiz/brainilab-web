@@ -10,13 +10,13 @@ const html=readFileSync('profile/index.html','utf8');
 const navigation=new JSDOM(html,{url:'https://brainilabgames.com/profile/?section=social',runScripts:'outside-only'});
 const n=navigation.window,loads=[];let statsReads=0;
 n.BrainiData={authState:()=>({status:'guest'}),player:()=>({}),daily:()=>({})};
-n.BrainiPerf={loadFeature:name=>loads.push(name)};
+n.BrainiPerf={loadFeature:async name=>{loads.push(name);}};
 n.BrainiStatsUI={render:()=>statsReads++};
 n.eval(source('profile-sections'));await tick();
 assert.equal(n.document.querySelector('[data-profile-section]:not([hidden])').dataset.profileSection,'social');
 assert.deepEqual(loads,['profile-social.bundle.js']);
 assert.equal(n.document.querySelector('[data-profile-tab=progress]').textContent,'My Avatar');
-for(const name of ['progress','stats','profile','social','settings']){
+for(const name of ['progress','stats','learn-ai','profile','social','settings']){
  n.document.querySelector(`[data-profile-tab=${name}]`).click();
  assert.equal(n.document.querySelectorAll('[data-profile-section]:not([hidden])').length,1);
  assert.equal(n.document.querySelector('[data-profile-section]:not([hidden])').dataset.profileSection,name);
@@ -25,7 +25,12 @@ for(const name of ['progress','stats','profile','social','settings']){
 }
 assert.ok(statsReads>0);
 n.history.replaceState({},'', '?section=social');n.dispatchEvent(new n.PopStateEvent('popstate'));
-assert.equal(loads.length,3,'deep links, click activation and browser history all load social');
+await tick();
+assert.equal(loads.filter(name=>name==='profile-social.bundle.js').length,3,'deep links, click activation and browser history all load social');
+assert.deepEqual(loads.filter(name=>name.startsWith('academy-')),['academy-practice-account.js','academy-catalog.js']);
+n.document.querySelector('[data-profile-tab=learn-ai]').click();
+await tick();
+assert.equal(loads.filter(name=>name.startsWith('academy-')).length,2,'Reopening Learn AI reuses the loaded controllers');
 n.BrainiProfileSections.show('unknown');
 assert.equal(n.document.querySelector('[data-profile-section]:not([hidden])').dataset.profileSection,'progress');
 assert.equal(n.document.querySelector('[data-profile-activity]').open,false,'progress remains folded');

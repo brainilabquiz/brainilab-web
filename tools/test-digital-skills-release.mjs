@@ -2,13 +2,24 @@ import assert from 'node:assert/strict';
 import {readFileSync,statSync} from 'node:fs';
 import {JSDOM} from 'jsdom';
 import worker from '../worker.js';
-import {digitalSkillsHub,digitalSkillsGuide,digitalSkillsIndex,digitalSkillsLastmod} from '../lib/digital-skills.js';
+import {digitalSkillsHub,digitalSkillsGuide,digitalSkillsCourses,digitalSkillsIndex,digitalSkillsLastmod} from '../lib/digital-skills.js';
 import {serveLearn} from '../lib/learn-worker.js';
 import {compareLearnSchema} from './release-schema.mjs';
 
 const origin='https://brainilabgames.com';
 const sitemap=readFileSync('dist/sitemap.xml','utf8');
 const pageFiles=new Map([...digitalSkillsIndex,digitalSkillsGuide].map(path=>[path,readFileSync('dist'+path+'index.html','utf8')]));
+const profile=new JSDOM(readFileSync('dist/profile/index.html','utf8'));
+try{
+ const section=profile.window.document.querySelector('[data-profile-section="learn-ai"]');
+ assert.equal(section.hidden,true);
+ const cards=[...section.querySelectorAll('[data-catalog-course]')];
+ assert.deepEqual(cards.map(card=>card.querySelector('h3 a').getAttribute('href')).sort(),[...digitalSkillsCourses].sort());
+ for(const card of cards){
+  assert.equal(card.querySelector('[data-catalog-continue]').closest('[hidden]')?.className,'course-card-learning');
+  assert.equal(card.querySelector('[data-catalog-workshops]').hidden,true);
+ }
+}finally{profile.window.close();}
 const env={
  ASSETS:{fetch:async request=>{
   const path=new URL(request.url).pathname,body=path==='/sitemap.xml'?sitemap:pageFiles.get(path);
