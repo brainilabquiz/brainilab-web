@@ -285,6 +285,57 @@ h4 { font-size: 1.08rem; }
 .reader-level-card > a:is(:hover, :focus-visible) { background: var(--tint); text-decoration: underline; }
 .reader-level-card :is(h3, strong) { margin: 0; color: var(--text); font-size: 1.02rem; }
 .reader-level-card p { margin: 0; }
+.course-practice-card {
+  margin-block: .8rem 1rem;
+  padding: .8rem clamp(.8rem, 2vw, 1rem);
+  border: 1px solid var(--rule);
+  border-radius: .75rem;
+  background: var(--card);
+}
+.course-practice-card h3 { margin-block-end: .4rem; font-size: 1.16rem; }
+.course-practice-card [data-course-practice-totals] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem 1.5rem;
+  margin: 0 0 .45rem;
+  font-size: .88rem;
+}
+.course-practice-card dt { font-weight: 750; }
+.course-practice-card dd { margin: 0; color: var(--muted); }
+.course-practice-card [data-course-practice-status] {
+  margin-block: 0 .4rem;
+  font-size: .85rem;
+  color: var(--muted);
+}
+.course-practice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem .65rem;
+}
+.course-practice-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  max-inline-size: 100%;
+  padding: .4rem .55rem;
+  border-radius: .5rem;
+  font-size: .88rem;
+  font-weight: 750;
+  line-height: 1.4;
+}
+.course-practice-actions [data-course-practice-action] {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: .12rem;
+  border: 1px solid var(--rule);
+  background: var(--soft-navy);
+}
+.course-practice-actions [data-course-practice-name] { font-size: .82rem; font-weight: 500; overflow-wrap: anywhere; }
+.course-practice-actions a:focus-visible { outline: 2px solid var(--focus); outline-offset: .15rem; }
+.course-practice-card [hidden] { display: none; }
 .reader-overview-details {
   margin-block: .8rem 1.1rem;
   border: 1px solid var(--rule);
