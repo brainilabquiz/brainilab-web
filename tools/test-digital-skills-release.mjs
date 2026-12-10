@@ -35,7 +35,7 @@ function assertSitemap(xml){
    const loc=entry.querySelector('loc')?.textContent;
    return loc?.startsWith(origin+digitalSkillsHub)?[[loc,entry.querySelector('lastmod')?.textContent]]:[];
   });
-  assert.deepEqual(entries.sort(),digitalSkillsIndex.map(path=>[origin+path,digitalSkillsLastmod]).sort());
+  assert.deepEqual(entries.sort(),digitalSkillsIndex.map(path=>[origin+path,digitalSkillsLastmod(path)]).sort());
  }finally{dom.window.close();}
 }
 assertSitemap(sitemap);
@@ -63,6 +63,8 @@ try{
     assert.ok(!response.headers.has('X-Robots-Tag'),path);
     const schema=compareLearnSchema(html,path);
     assert.equal(schema.ok,true,path+' '+JSON.stringify(schema.problems));
+    const updated=doc.querySelector('time[data-course-modified]');
+    if(updated) assert.equal(updated.getAttribute('datetime'),digitalSkillsLastmod(path),path);
     const canonical=doc.querySelector('link[rel="canonical"]').href;
     const faulty=compareLearnSchema(html.replace(canonical,origin+'/learn/unrelated/'),path);
     assert.equal(faulty.problems.some(p=>p.field==='canonical'&&p.state==='different'),true,path);
