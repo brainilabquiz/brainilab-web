@@ -124,3 +124,17 @@
   margin: 12px 0 0;
   font-size: 13px;
 }
+/* Past Dailies (10 Dec 2026): the last seven Dailies as practice, like "‹ Prev" on the leading daily-puzzle sites. */
+.daily-past{margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+.daily-past-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px;margin:0 0 16px}
+.daily-past-head h2{margin:0;font-size:27px}.daily-past-head p{margin:0;max-width:560px;color:var(--muted,#55546b);font-size:15px;line-height:1.5}
+.daily-past-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
+.daily-past-card{display:flex;flex-direction:column;gap:10px;height:100%;box-sizing:border-box;padding:14px 14px 12px;border-radius:16px;background:#fff;border:1px solid var(--line);color:var(--ink,#181729);text-decoration:none}
+.daily-past-when{display:flex;flex-direction:column;gap:2px;font-weight:800;font-size:14px;color:var(--navy,#2d296e)}.daily-past-when small{font-weight:600;font-size:12px;color:var(--muted,#55546b)}
+.daily-past-game{display:flex;align-items:center;gap:8px;min-height:40px}.daily-past-game .braini-game-mini{flex:none;width:36px;height:36px}.daily-past-game strong{font-size:14px;line-height:1.25}
+.daily-past-state{margin-top:auto;align-self:flex-start;padding:5px 12px;border-radius:999px;background:var(--soft-navy,#f0effa);color:var(--navy,#2d296e);font-weight:800;font-size:13px}
+.daily-past-card:hover .daily-past-state,.daily-past-card:focus-visible .daily-past-state{background:var(--yellow,#ffd813)}
+.daily-past-card.is-played{background:var(--soft-navy,#f0effa)}.daily-past-card.is-played .daily-past-state{background:#fff;color:#1e6b2f}
+@media(prefers-reduced-motion:no-preference){.daily-past-card{transition:transform .18s ease,box-shadow .18s ease}.daily-past-card:hover{transform:translateY(-3px);box-shadow:0 10px 22px #2d296e1f}}
+@media(max-width:1100px){.daily-past-list{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){.daily-past{margin-top:32px}.daily-past-head h2{font-size:24px}.daily-past-list{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding:2px 2px 10px;margin:0 -2px}.daily-past-list>li{flex:0 0 42%;scroll-snap-align:start}}
