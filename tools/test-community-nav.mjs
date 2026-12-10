@@ -26,6 +26,15 @@ const spacedTags=untouched.replace('</script>','</script >').replace('</style>',
 assert.equal(removeTopLevelLearnAi(spacedTags),spacedTags);
 const oldAiLink='<a class="learn-ai-nav-link" href="/learn/digital-skills/">Learn AI</a>';
 assert.equal(removeTopLevelLearnAi(header.replace('</nav>',oldAiLink+'</nav>')+oldAiLink),header+oldAiLink);
+const decoration='<!-- christmas-home:start --><span class="home-christmas-holly" aria-hidden="true"></span><!-- christmas-home:end -->';
+const pretendLinks=`<!-- </header></nav><a href="/groups/">Groups</a>${oldAiLink} -->`;
+const decorated=header.replace('<nav class="links" id="mainNav">',decoration+'<nav class="links" id="mainNav">'+pretendLinks+oldAiLink);
+const decoratedResult=newTabLinks(decorated);
+const decoratedDoc=new JSDOM(decoratedResult).window.document;
+assert.equal(decoratedDoc.querySelectorAll('.topbar .nav-community a').length,2);
+assert.equal(decoratedDoc.querySelector('.topbar .learn-ai-nav-link'),null);
+assert.ok(decoratedResult.includes(decoration)&&decoratedResult.includes(pretendLinks));
+assert.equal(newTabLinks(decoratedResult),decoratedResult);
 assert.equal(groupCommunityLinks(spacedTags),spacedTags);
 assert.equal(newTabLinks(spacedTags),spacedTags);
 assert.equal(groupCommunityLinks(header.replace('<a href="/groups/">Groups</a>','')),header.replace('<a href="/groups/">Groups</a>',''));
