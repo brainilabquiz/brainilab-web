@@ -20,8 +20,8 @@ const edition = (time,n) => ({generatedAt:new Date(time).toISOString(), stories:
   sourceUrl:'https://www.bbc.com/news/articles/example'+n,reportedAt:new Date(time-60_000).toISOString(),evidence:'private evidence'
 }]});
 
-function fixture(count = 26) {
-  const editions = Array.from({length:count},(_,i)=>edition(latestAt-i*REFRESH_MS,i));
+function fixture(count = 26, newest = latestAt) {
+  const editions = Array.from({length:count},(_,i)=>edition(newest-i*REFRESH_MS,i));
   const archived = [...new Map([...manualNewsArchive, ...editions]
     .filter(item => Date.parse(item.generatedAt) <= now)
     .map(item => [Date.parse(item.generatedAt), {...item, generatedAt:new Date(item.generatedAt).toISOString()}])).values()]
@@ -113,6 +113,24 @@ test('archive pagination and old editions match real links, original times and C
   assert.equal(head.headers.get('Cache-Control'),response.headers.get('Cache-Control'));
   assert.deepEqual(f.effects,[]);assert(f.calls.every(path=>path==='/archive'));
   for(const result of [index,second,saved])result.dom.window.close();
+});
+
+test('when live news expires, readers see the most recent archived edition and keep search and filters',async()=>{
+  const f=fixture(26,latestAt-3*24*60*60*1000);
+  const newest=f.archived[0];
+  const response=await worker.fetch(new Request(origin+'/breaking-news/'),f.env,ctx);
+  const {dom,doc}=await page(response);
+  assert.equal(response.status,200);
+  assert.equal(response.headers.get('X-Robots-Tag'),'noindex, follow');
+  assert.match(doc.querySelector('.bn-lede').textContent,/A fresh brief is unavailable/);
+  assert.equal(doc.querySelector('.bn-live time').dateTime,newest.generatedAt);
+  assert.equal(doc.querySelector('.breaking-news').dataset.newsRevision,'');
+  assert.equal(doc.querySelector('.bn-lead h2').textContent,newest.stories[0].title);
+  assert.equal(doc.querySelector('.bn-foot a').getAttribute('href'),editionPath(newest));
+  assert.equal(doc.querySelectorAll('.bn-previous a[data-edition-link]').length,2);
+  assert(doc.querySelector('[data-news-source=bbc]'));
+  assert(doc.querySelector('form[role=search]'));
+  dom.window.close();
 });
 
 test('source filters count current and earlier stories and keep the original archived source link',async()=>{
