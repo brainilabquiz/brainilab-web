@@ -481,3 +481,9 @@ body.home-page #home-title {
 @media (forced-colors:active){.home-season-card{border-color:CanvasText}}
 @media (max-width:900px){.home-season-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.home-season{padding-top:40px}.home-season-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:2px 16px 8px}.home-season-row::-webkit-scrollbar{display:none}.home-season-card{flex:0 0 240px;scroll-snap-align:start}.home-season-card strong{font-size:17px}}
+/* Typical play time on game cards (10 Dec 2026), from completed BrainiLab games. */
+.game-time{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;line-height:1.2}
+.game-time-icon{flex:none}
+.game-time-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.home-game-card .game-time{margin:-8px 0 14px;opacity:.92}
+@media (max-width:600px){.home-game-card .game-time{margin:-4px 0 10px;font-size:11px}}
