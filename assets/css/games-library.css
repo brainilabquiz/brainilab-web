@@ -130,3 +130,8 @@ body.games-library-page.braini-visual a.catalogue-reading{color:#5a5672;font-siz
 body.games-library-page.braini-visual a.catalogue-reading:hover{color:var(--navy);text-decoration-color:currentColor}
 body.games-library-page.braini-visual .difficulty-actions.single-action a{min-width:118px}
 @media(max-width:600px){body.games-library-page.braini-visual .anytime-grid{gap:14px}}
+/* Typical play time on game cards (10 Dec 2026), from completed BrainiLab games. */
+.games-library-page .game-time{display:inline-flex;align-items:center;align-self:flex-start;gap:5px;margin:10px 0 0;padding:4px 11px;border-radius:999px;background:#f3f1f9;color:var(--navy,#2d296e);font-size:12px;font-weight:800;line-height:1.3}
+.games-library-page .game-time+.anytime-difficulty-label{margin-top:6px}
+.games-library-page .game-time-icon{flex:none}
+.games-library-page .game-time-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}

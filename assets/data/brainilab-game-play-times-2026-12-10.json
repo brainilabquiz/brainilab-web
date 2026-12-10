@@ -1,0 +1,24 @@
+{
+  "title": "BrainiLab typical play time per game",
+  "owner": "BrainiLab",
+  "capturedOn": "2026-12-10",
+  "period": {
+    "startDateInclusive": "2026-10-11",
+    "endDateInclusive": "2026-12-10",
+    "timezone": "UTC"
+  },
+  "method": "Median elapsed seconds between the recorded start and completion of completed games in the last 60 days, per game. Excludes BrainiLab administration accounts and games longer than two hours. Only games with at least 20 completed games from at least 10 players are listed.",
+  "excluded": "Connections and Number Route are left out: their Daily has three rounds instead of 20 and 10, so a median of both modes would not describe the game their cards open.",
+  "games": {
+    "brainmix": { "rounds": 50, "players": 49, "medianSeconds": 83 },
+    "generalknowledge": { "rounds": 165, "players": 72, "medianSeconds": 160 },
+    "higherlower": { "rounds": 64, "players": 60, "medianSeconds": 104 },
+    "mathrush": { "rounds": 90, "players": 58, "medianSeconds": 60 },
+    "oddoneout": { "rounds": 59, "players": 57, "medianSeconds": 82 },
+    "science": { "rounds": 72, "players": 35, "medianSeconds": 187 },
+    "sequence": { "rounds": 28, "players": 27, "medianSeconds": 276 },
+    "survival": { "rounds": 61, "players": 26, "medianSeconds": 75 },
+    "topicrush": { "rounds": 31, "players": 31, "medianSeconds": 60 },
+    "worldflags": { "rounds": 46, "players": 30, "medianSeconds": 90 }
+  }
+}
