@@ -85,7 +85,7 @@ assert.equal(changed.selected.current[0].title,'New BBC story');
 assert.equal(changed.selected.rows[0].title,'Current BBC news');
 assert.equal(lists,6,'A new edition invalidates the index immediately');
 
-const launch=manualNewsArchive[1];
+const launch=manualNewsArchive.find(edition=>edition.generatedAt==='2026-11-17T20:10:00Z');
 const afterLaunch=Date.parse(launch.generatedAt)+5000;
 const supplement=await (await store.fetch(new Request('https://news.internal/archive?edition='+editionId(new Date(launch.generatedAt).toISOString())),afterLaunch)).json();
 assert.deepEqual(supplement.edition.stories.map(story=>story.sourceName),['Africanews','Mongabay']);
@@ -102,7 +102,7 @@ assert.equal(repeated.selected.count,1);
 assert.equal(repeated.selected.currentCount,1);
 assert.equal(repeated.selected.olderCount,0);
 
-const official=manualNewsArchive.at(-1);
+const official=manualNewsArchive.find(edition=>edition.generatedAt==='2026-11-17T20:42:00Z');
 const afterOfficial=Date.parse(official.generatedAt)+5000;
 const officialEdition=await (await store.fetch(new Request('https://news.internal/archive?edition='+editionId(new Date(official.generatedAt).toISOString())),afterOfficial)).json();
 assert.deepEqual(officialEdition.edition.stories.map(story=>story.sourceName),['UN Geneva','U.S. Geological Survey','G1 Mundo']);
