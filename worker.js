@@ -75,18 +75,22 @@ async function serveNews(request,url,env,holiday) {
   headers.set('Content-Security-Policy',PAGE_CONTENT_POLICY);
   let page;
   if(latest){
-    const now=Date.now(),edition=bySource?.filters?bySource.edition:selectNewsEdition(automated,now);
+    const now=Date.now(),edition=production?(filtered?bySource?.edition:selectNewsEdition(automated,now)):null;
     const current=freshNews(edition,now).length?{...edition,generatedAt:new Date(edition.generatedAt).toISOString()}:null;
-    const previous=(Array.isArray(history?.items)?history.items:[]).filter(item=>!current||item.generatedAt<current.generatedAt).slice(0,2);
     const selected=bySource?.selected;
-    const display={publishers:PUBLISHERS,nextCheck:new Date((Math.floor(now/REFRESH_MS)+1)*REFRESH_MS),
-      navigation:history?.items?.length?newsEditionNav(current,previous):'',
+    const editions=Array.isArray(history?.items)?history.items:[];
+    const fromArchive=!current&&!filtered?editions[0]:null;
+    const visible=current||fromArchive;
+    const previous=editions.filter(item=>!visible||item.generatedAt<visible.generatedAt).slice(0,2);
+    const display={publishers:PUBLISHERS,fromArchive:Boolean(fromArchive),
+      nextCheck:!fromArchive&&automated?.serviceStatus!=='invalid-key'?new Date((Math.floor(now/REFRESH_MS)+1)*REFRESH_MS):null,
+      navigation:editions.length?newsEditionNav(visible,previous,Boolean(fromArchive)):'',
       pastStories:production?newsPastStories(selected?[]:previous):'',
-      previous:selected?'':renderPreviousEditions(previous),permalink:current&&history?.items?.some(item=>item.generatedAt===current.generatedAt)?editionPath(current):'',
+      previous:selected?'':renderPreviousEditions(previous),permalink:visible&&editions.some(item=>item.generatedAt===visible.generatedAt)?editionPath(visible):'',
       sourceFilters:bySource?.filters?newsSourceFilters(bySource.filters,selected?.id,search):'',
       searchForm:production?newsSearchForm(selectedSource,search):'',
       sourceResults:selected?{...newsSourceResults(selected,search),current:current?selected.current:[]}:null};
-    page={head:newsHead(html,selected?null:current,now),content:renderNews(current,now,display)||renderEmptyNews(display)};
+    page={head:newsHead(html,selected?null:current,now),content:renderNews(visible,now,display)||renderEmptyNews(display)};
     headers.set('Cache-Control',!search&&(current||selected)?'public,max-age=60':'no-store');
     if(!current||selected)headers.set('X-Robots-Tag','noindex, follow');
   }else{

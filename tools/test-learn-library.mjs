@@ -12,6 +12,9 @@ for(const html of [readFileSync('learn/index.html','utf8'),libraryBody(articles)
  const dom=new JSDOM(html,{url:'https://brainilabgames.com/learn/',runScripts:'outside-only'});
  const w=dom.window,d=w.document;
  assert.equal(d.querySelectorAll('.learn-card[data-format=article]').length,articles.length);
+ const tabs=d.querySelector('.learn-section-tabs');
+ assert.equal(tabs.querySelector('[aria-current="page"]').getAttribute('href'),'/learn/');
+ assert.equal(tabs.querySelector('a[href="/learn/digital-skills/"]').textContent.trim(),'✦ Learn AI');
  // Script-only controls are in place from the first paint (no layout shift); the noscript style hides them.
  assert.equal(d.querySelector('.learn-search').hidden,false);
  assert.ok(d.querySelector('noscript').textContent.includes('display:flex!important'));
