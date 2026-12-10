@@ -1,6 +1,7 @@
 import {channelVideo} from './lib/youtube-channel.js';
 import {knowledgeShortsVideo} from './lib/youtube-shorts.js';
 import {cachedHomeVideos,renderHomeVideoCards} from './lib/home-video-cards.js';
+import {renderSeasonShelf} from './lib/season-shelf.js';
 import {readHomeFeaturedVideo,refreshHomeFeaturedVideo} from './lib/home-featured-video.js';
 import {servePublicLearn,learnRelatedVideo} from './lib/learn-store.js';
 import {HEALTH_CRON,scheduledHealth,healthStatus,PRODUCTION_ORIGIN} from './lib/site-health.js';
@@ -215,7 +216,7 @@ async function serveSite(request,env,ctx){
           readHomeFeaturedVideo(request,env,ctx,caches.default),
           cachedHomeVideos(request,ctx,caches.default,fetch,env.YOUTUBE_API_KEY||'',['knowledge'],{knowledge:'short'})
         ]);
-        response=new Response(christmasHome(renderHomeVideoCards(html,{...videos,brainilab})).replace('<!-- breaking-news -->',()=>news),{status:response.status,headers});
+        response=new Response(christmasHome(renderSeasonShelf(renderHomeVideoCards(html,{...videos,brainilab}))).replace('<!-- breaking-news -->',()=>news),{status:response.status,headers});
       }
       const secured=new Response(response.body,response);
       secured.headers.set('X-Content-Type-Options','nosniff');

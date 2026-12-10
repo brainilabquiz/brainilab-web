@@ -465,3 +465,19 @@ body.home-page #home-title {
 @media (max-width: 430px) {
   .home-christmas-arrow { width: 29px; height: 29px; }
 }
+/* Christmas videos and winter reads (10 Dec 2026): the worker adds this row to the home from 1 December to 6 January, next to the Christmas special card. */
+.home-season{padding-top:64px}
+.home-season-eyebrow{display:inline-flex;align-items:center;min-height:26px;margin-bottom:10px;padding:0 12px;border-radius:999px;background:var(--yellow,#ffd813);color:var(--navy,#2d296e);font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.home-season-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.home-season-card{display:flex;flex-direction:column;min-width:0;border-radius:22px;overflow:hidden;background:#fff;border:1px solid #e3e0f0;box-shadow:0 10px 24px #2d296e14;color:var(--navy,#2d296e);text-decoration:none}
+.home-season-card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#ebe9f7}
+.home-season-copy{display:flex;flex-direction:column;gap:6px;padding:14px 16px 16px}
+.home-season-label{color:#185f13;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.home-season-card.is-video .home-season-label{color:#b42318}
+.home-season-card strong{font:600 19px/1.2 var(--display,"Pally","Montserrat",sans-serif)}
+.home-season-text{color:#5b5675;font-size:14px;line-height:1.45}
+.home-season-card:focus-visible{outline:3px solid var(--navy,#2d296e);outline-offset:3px}
+@media (prefers-reduced-motion:no-preference){.home-season-card{transition:transform .15s ease,box-shadow .15s ease}.home-season-card:hover{transform:translateY(-3px);box-shadow:0 14px 28px #2d296e24}}
+@media (forced-colors:active){.home-season-card{border-color:CanvasText}}
+@media (max-width:900px){.home-season-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.home-season{padding-top:40px}.home-season-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:2px 16px 8px}.home-season-row::-webkit-scrollbar{display:none}.home-season-card{flex:0 0 240px;scroll-snap-align:start}.home-season-card strong{font-size:17px}}
