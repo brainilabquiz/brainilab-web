@@ -828,6 +828,11 @@ code { font-family: ui-monospace, "Cascadia Mono", "Consolas", monospace; }
   outline: 2px solid var(--focus);
   outline-offset: .15rem;
 }
+.work-guide-cards > li { padding-block: .2rem; }
+.work-guide-cards > li > p { margin-block: .12rem 0; }
+.work-guide-cards > li > strong { color: var(--text); }
+.work-guide-materials > summary { text-wrap: balance; }
+.work-guide-materials .work-guide-details { margin-block: .25rem .4rem; }
 .work-guide-details {
   margin-block-start: 1rem;
   border-block-start: 1px solid var(--rule);
