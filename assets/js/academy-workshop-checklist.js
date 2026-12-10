@@ -20,7 +20,7 @@
     actionName: practice.querySelector('[data-course-practice-name]'),
     projectLink: practice.querySelector('[data-course-practice-project-link]')
   };
-  const prefix = 'braini.academy.workshop.v1:';
+  const {workshopPrefix: prefix, workshopMark: record} = account;
   const guestOwnerKey = prefix + 'guest-owner';
   const cache = new Map();
   const checklists = [];
@@ -28,7 +28,7 @@
   let accountUnavailable = false;
   let persistent = true;
 
-  const courseKey = owner => `${prefix}${owner}:${slug}:`;
+  const courseKey = owner => account.workshopKey(owner, slug);
   const stepKey = (owner, id) => courseKey(owner) + id;
 
   function read(key) {
@@ -45,11 +45,6 @@
       persistent = false;
       cache.set(key, value);
     }
-  }
-
-  function record(value) {
-    return typeof value?.done === 'boolean' && Number.isSafeInteger(value.at) && value.at >= 0
-      ? {done: value.done, at: value.at} : null;
   }
 
   function readStep(owner, id) {
@@ -167,10 +162,7 @@
     overview.project.textContent = !showTotals ? '' : projectComplete ? 'Completed'
       : project.lastEdited < 0 ? 'Not started' : project.count;
 
-    // Keep working on the most recently edited unfinished activity. Untouched activities follow course order.
-    const next = showTotals ? activities.reduce((selected, activity) =>
-      activity.firstPending >= 0 && (!selected || activity.lastEdited > selected.lastEdited) ? activity : selected, null)
-      : workshops[0];
+    const next = showTotals ? account.nextWorkshopActivity(activities) : workshops[0];
     const resuming = showTotals && next && next.lastEdited >= 0;
     const destination = resuming ? next.checklist.items[next.firstPending].step.id : next?.checklist.activity.id;
     const label = resuming ? `Continue at step ${next.firstPending + 1}` : destination === 'capstone'
@@ -194,9 +186,7 @@
         if (!cloud) continue;
         const local = readStep(owner, id);
         // A later edit wins. At exactly equal times, restore the unchecked state.
-        const localWins = record(local) &&
-          (local.at > cloud.at || (local.at === cloud.at && !local.done && cloud.done));
-        if (localWins) continue;
+        if (account.latestWorkshopMark(cloud, record(local)) !== cloud) continue;
         if (local?.pending || local?.done !== cloud.done || local?.at !== cloud.at) {
           write(stepKey(owner, id), cloud);
         }

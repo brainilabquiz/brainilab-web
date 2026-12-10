@@ -42,7 +42,33 @@ function readCourse(html, slug) {
     if (records.length === 0 || checkCount !== main.querySelectorAll('[data-academy-check]').length) {
       throw Error(`Missing or unassigned Academy lessons or checks: ${slug}`);
     }
-    return records;
+    const activityIds = new Set();
+    const activities = [...main.querySelectorAll('article.work-session, section#capstone')].map(activity => {
+      const {id} = activity;
+      const title = activity.querySelector(id === 'capstone' ? 'h2' : 'h4')?.textContent.trim();
+      if ((!id.startsWith('work-') && id !== 'capstone') || !slugPattern.test(id) || activityIds.has(id) || !title) {
+        throw Error(`Invalid or duplicate Academy activity: ${slug}/${id}`);
+      }
+      activityIds.add(id);
+
+      const stepKeys = new Set();
+      const steps = [...activity.querySelectorAll('.work-guide-steps > li[data-workshop-step]')].map(step => {
+        const key = step.dataset.workshopStep;
+        if (!/^s[0-9]{2}$/.test(key) || stepKeys.has(key) || step.id !== `${id}-step-${key}` ||
+            window.document.getElementById(step.id) !== step) {
+          throw Error(`Invalid or duplicate Academy activity step: ${slug}/${id}/${key}`);
+        }
+        stepKeys.add(key);
+        return key;
+      });
+      if (!steps.length) throw Error(`Missing Academy activity steps: ${slug}/${id}`);
+      return {id,title,steps};
+    });
+    if (activities.length < 2 || activities.at(-1)?.id !== 'capstone' ||
+        activities.reduce((count, activity) => count + activity.steps.length, 0) !== main.querySelectorAll('[data-workshop-step]').length) {
+      throw Error(`Missing or unassigned Academy activities or steps: ${slug}`);
+    }
+    return {lessons: records, activities};
   } finally {
     window.close();
   }
@@ -50,15 +76,18 @@ function readCourse(html, slug) {
 
 export async function buildAcademyCatalog(output) {
   const courses = Object.create(null);
+  const activities = Object.create(null);
   for (const route of digitalSkillsCourses) {
     const slug = route.slice(digitalSkillsHub.length, -1);
     if (!slugPattern.test(slug) || route !== `${digitalSkillsHub}${slug}/` || Object.hasOwn(courses, slug)) {
       throw Error(`Invalid or duplicate Academy route: ${route}`);
     }
     const file = join(output, route.slice(1), 'index.html');
-    courses[slug] = readCourse(await readFile(file, 'utf8'), slug);
+    const course = readCourse(await readFile(file, 'utf8'), slug);
+    courses[slug] = course.lessons;
+    activities[slug] = course.activities;
   }
   const target = join(output, assetPath);
   await mkdir(dirname(target), {recursive:true});
-  await writeFile(target, JSON.stringify({courses})+'\n');
+  await writeFile(target, JSON.stringify({courses,activities})+'\n');
 }

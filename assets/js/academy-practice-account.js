@@ -1,5 +1,7 @@
 window.BrainiAcademyAccount = (() => {
   const prefix = 'braini.academy.sync.v1:';
+  const workshopPrefix = 'braini.academy.workshop.v1:';
+  const workshopKey = (owner, course) => `${workshopPrefix}${owner}:${course}:`;
   const legacyPrefix = 'braini.academy.practice.v1:';
   const legacyOwnerKey = prefix + 'legacy-owner';
   const key = (owner, course, id) => prefix + owner + ':' + course + ':' + id;
@@ -131,6 +133,24 @@ window.BrainiAcademyAccount = (() => {
     return connect;
   }
 
+  function workshopMark(value) {
+    return typeof value?.done === 'boolean' && Number.isSafeInteger(value.at) && value.at >= 0
+      ? {done: value.done, at: value.at} : null;
+  }
+
+  function latestWorkshopMark(current, candidate) {
+    if (!candidate) return current;
+    if (!current || candidate.at > current.at || (candidate.at === current.at && current.done && !candidate.done)) return candidate;
+    return current;
+  }
+
+  function nextWorkshopActivity(activities) {
+    // Keep working on the most recently edited unfinished activity. Untouched activities follow course order.
+    return activities.reduce((selected, activity) =>
+      activity.firstPending >= 0 && (!selected || activity.lastEdited > selected.lastEdited) ? activity : selected, null);
+  }
+
   return {prefix, legacyPrefix, legacyOwnerKey, key, readStored, attempt, legacyAttempt,
-    validCursor, latestCursor, lessonState, resumeIndex, bounded, watch};
+    validCursor, latestCursor, lessonState, resumeIndex, bounded, watch,
+    workshopPrefix, workshopKey, workshopMark, latestWorkshopMark, nextWorkshopActivity};
 })();
