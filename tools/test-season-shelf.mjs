@@ -35,7 +35,7 @@ assert.ok(home.search(specialLink)<home.indexOf(SEASON_SHELF_MARKER),'The specia
 
 // The worker renders it on the home request, after the video cards and next to the Christmas special card.
 assert.match(worker,/^import \{renderSeasonShelf\} from '\.\/lib\/season-shelf\.js';$/m);
-assert.match(worker,/response=new Response\(christmasHome\((?:renderPopularGames\()?renderSeasonShelf\(renderHomeVideoCards\(html,\{\.\.\.videos,brainilab\}\)\)/);
+assert.match(worker,/response=new Response\((?:renderHomeCryptic\()?christmasHome\((?:renderPopularGames\()?renderSeasonShelf\(renderHomeVideoCards\(html,\{\.\.\.videos,brainilab\}\)\)/);
 
 // Outside the season the marker disappears and nothing else changes.
 const page=`<main><p>Daily</p>${SEASON_SHELF_MARKER}<p>Reads</p></main>`;
