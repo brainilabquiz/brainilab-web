@@ -504,12 +504,13 @@ body.home-page #home-title {
 @media (forced-colors:active){.home-popular-card{border:1px solid CanvasText}}
 @media (max-width:900px){.home-popular-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.home-popular{padding-top:40px}.home-popular-row{gap:10px}.home-popular-card{gap:10px;min-height:72px;padding:12px 10px 10px 14px;border-radius:16px}.home-popular-art{width:42px;height:42px}.home-popular-rank{top:-7px;left:-7px;width:22px;height:22px;font-size:12px}.home-popular-name{font-size:15px}}
-/* Today's Cryptic clue on the home card (10 Dec 2026): the clue and its length, never the answer. */
-body.home-page .home-game-card p.home-cryptic-clue{display:block;overflow:visible;-webkit-line-clamp:unset;margin-bottom:18px}
+/* Today's Cryptic clue on the home card (10 Dec 2026): the clue and its length, never the answer.
+   The .braini-visual selector outranks the 3-line clamp of card text in visual-system.css (loaded later) on mobile. */
+body.home-page .home-game-card p.home-cryptic-clue,body.home-page.braini-visual .home-game-card p.home-cryptic-clue{display:block;overflow:visible;-webkit-line-clamp:unset;margin-bottom:18px}
 .home-cryptic-label{display:inline-block;margin:0 0 8px;padding:3px 10px;border-radius:999px;background:#ffffff2e;font-size:12px;font-weight:800;line-height:1.4}
 .home-cryptic-text{display:block;font-size:17px;font-weight:700;line-height:1.35}
 .home-cryptic-text q{quotes:'\201C' '\201D'}
 .home-cryptic-length{white-space:nowrap;font-weight:800}
 .home-cryptic-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media (forced-colors:active){.home-cryptic-label{border:1px solid CanvasText}}
-@media (max-width:600px){body.home-page .home-game-card p.home-cryptic-clue{margin-bottom:12px}.home-cryptic-label{margin-bottom:6px;font-size:11px}.home-cryptic-text{font-size:14px}}
+@media (max-width:600px){body.home-page .home-game-card p.home-cryptic-clue,body.home-page.braini-visual .home-game-card p.home-cryptic-clue{margin-bottom:12px}.home-cryptic-label{margin-bottom:6px;font-size:11px}.home-cryptic-text{font-size:14px}}
