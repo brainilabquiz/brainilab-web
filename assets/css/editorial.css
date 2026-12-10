@@ -247,3 +247,33 @@
   font: inherit;
 }
 @media(max-width:600px){.article-reading .article-cover{padding:7px;border-radius:14px}.learn-card[data-format=article] .learn-card-art{padding:4px}}
+
+.learn-christmas {
+  margin-block: 0 1.15rem;
+  padding: .55rem clamp(.8rem, 2vw, 1.25rem) .85rem;
+  border: 1px solid #cbd9c5;
+  border-radius: 16px;
+  background: #f0f5e9;
+}
+.learn-christmas h2 { margin: 0; font-size: clamp(1.12rem, 2vw, 1.45rem); line-height: 1.2; }
+.learn-christmas ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .25rem .4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.learn-christmas a {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  min-block-size: 44px;
+  color: #174630;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+.learn-christmas li a { padding-inline: .55rem; border-radius: 8px; background: #fffdf6; }
+.learn-christmas a:hover { color: #702d38; }
+.learn-christmas a:focus-visible { outline: 2px solid #174630; outline-offset: 2px; }
+@media (min-width: 700px) { .learn-christmas ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
