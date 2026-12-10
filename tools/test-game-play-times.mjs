@@ -63,6 +63,18 @@ for(const [id,game] of Object.entries(data.games)){
   // Small groups never reach the public file, not only the page.
   assert.ok(game.rounds>=PLAY_TIME_MIN_ROUNDS&&game.players>=PLAY_TIME_MIN_PLAYERS,id+': below the publishing threshold');
 }
+// A game whose Daily is shorter than the game its card opens cannot use a median of both modes.
+const {readdir}=await import('node:fs/promises');
+for(const file of await readdir(new URL('../assets/js/',import.meta.url))){
+  if(!file.endsWith('.js'))continue;
+  const code=await read('assets/js/'+file);
+  const daily=code.match(/DAILY_ROUNDS=(\d+)/),anytime=code.match(/ANYTIME_ROUNDS=(\d+)/);
+  if(daily&&anytime&&daily[1]!==anytime[1]){
+    const id=file.replace(/\.js$/,'').replace(/-/g,'');
+    assert.ok(!data.games[id],id+': its Daily has '+daily[1]+' rounds and Anytime '+anytime[1]+', so a pooled median would mislead');
+    assert.match(data.excluded,new RegExp(id==='numberroute'?'Number Route':id,'i'));
+  }
+}
 const shown=Object.keys(data.games).filter(id=>playTimeFor(data,id));
 console.log('Real play times shown for: '+shown.map(id=>id+' '+playTimeFor(data,id)).join(', '));
 
