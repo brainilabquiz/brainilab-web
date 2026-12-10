@@ -84,8 +84,19 @@ assert.deepEqual(await cachedPopularCounts(request,env,ctx,cache,['/games/connec
 assert.equal(calls,1,'second read comes from the cache');
 assert.equal(await cachedPopularCounts(request,{},ctx,cache,['/games/connections/']),null);
 assert.equal(await cachedPopularCounts(request,env,ctx,cache,[]),null);
-const failing={LEARN_PAGES:{idFromName:n=>n,get:()=>({fetch:async()=>new Response(null,{status:500})})}};
+let failingCalls=0;
+const failing={LEARN_PAGES:{idFromName:n=>n,get:()=>({fetch:async()=>{failingCalls++;return new Response(null,{status:500});}})}};
 assert.equal(await cachedPopularCounts(request,failing,ctx,null,['/games/connections/']),null);
+// A failure is remembered for five minutes, so the next home visits skip the counter.
+const failMemory=new Map(),failWaits=[];
+const failCache={match:async req=>failMemory.get(req.url)?.clone(),put:async(req,resp)=>{failMemory.set(req.url,resp);}};
+const failCtx={waitUntil:p=>failWaits.push(p)};
+failingCalls=0;
+assert.equal(await cachedPopularCounts(request,failing,failCtx,failCache,['/games/connections/']),null);
+await Promise.all(failWaits);
+assert.match(failMemory.get(key).headers.get('Cache-Control'),/max-age=300/);
+assert.equal(await cachedPopularCounts(request,failing,failCtx,failCache,['/games/connections/']),null);
+assert.equal(failingCalls,1,'the remembered failure is not retried at once');
 const broken={LEARN_PAGES:{idFromName:n=>n,get:()=>({fetch:async()=>{throw Error('down');}})}};
 assert.equal(await cachedPopularCounts(request,broken,ctx,null,['/games/connections/']),null);
 const slow={LEARN_PAGES:{idFromName:n=>n,get:()=>({fetch:()=>new Promise(r=>setTimeout(()=>r(Response.json({counts:{}})),3000))})}};
