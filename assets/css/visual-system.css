@@ -2456,3 +2456,85 @@ body.braini-visual .article-reading .article-next .article-next-card:hover stron
   body.braini-visual:has(main .article-reading)::after{content:"";position:fixed;top:0;left:0;right:0;z-index:1200;height:4px;background:var(--yellow,#ffd813);transform-origin:0 50%;transform:scaleX(0);pointer-events:none;animation:braini-reading-progress linear both;animation-timeline:scroll(root block)}
   @keyframes braini-reading-progress{to{transform:scaleX(1)}}
 }
+/* ===== A prop polish (10 Dec 2026): the interface improvements made on apropguia.cat, brought to BrainiLab.
+   Only presentation: games, scores, content and order of the page do not change. Everything that moves sits
+   under prefers-reduced-motion:no-preference, so with reduced motion the site behaves exactly as before. ===== */
+@media (prefers-reduced-motion:no-preference){
+  :root{interpolate-size:allow-keywords}
+  /* 1. Buttons, pills, chips and tabs sink a little when pressed and come back with a soft spring. The separate
+        "scale" property adds to the transforms the site already uses (hover lifts, game presses). */
+  body.braini-visual :is(.btn,.btn-secondary,.btn-light,.header-account-button,.home-hero-primary,.home-hero-secondary,.home-jump-bar a,.home-world-filter button,.home-worlds-more a,.learn-format-filters button,.ranking-mode-tabs button,.profile-tabs button,.game-hop-list a,.braini-tabbar a,button[aria-pressed]){
+    transition-property:transform,scale,background-color,color,border-color,box-shadow,opacity;
+    transition-duration:.2s;transition-timing-function:cubic-bezier(.34,1.56,.64,1);
+  }
+  body.braini-visual :is(.btn,.btn-secondary,.btn-light,.header-account-button,.home-hero-primary,.home-hero-secondary,.home-jump-bar a,.home-world-filter button,.home-worlds-more a,.learn-format-filters button,.ranking-mode-tabs button,.profile-tabs button,.game-hop-list a,.braini-tabbar a,button[aria-pressed]):active:not(:disabled,[aria-disabled=true]){
+    scale:.96;transition-duration:.08s;transition-timing-function:ease-out;
+  }
+  /* 2. Between pages, the current item of the header and of the phone tab bar slides to the new one. The page
+        fade is shorter (it was 150/260 ms): during a transition the browser does not take clicks. */
+  body.braini-visual .topbar .links>a[aria-current=page]{view-transition-name:braini-current-nav}
+  body.braini-visual .braini-tabbar a[aria-current=page]{view-transition-name:braini-current-tab}
+  ::view-transition-group(braini-current-nav),::view-transition-group(braini-current-tab){animation-duration:.22s;animation-timing-function:cubic-bezier(.34,1.25,.64,1)}
+  ::view-transition-old(root){animation-duration:100ms}
+  ::view-transition-new(root){animation-duration:180ms}
+  ::view-transition-group(braini-topbar),::view-transition-group(braini-tabbar){animation-duration:180ms}
+  /* 3. Questions, worked examples and "see more" panels open smoothly from where they are, and the chevron turns
+        with them. Only the inline panels that already wear the chevron: never menus that float over the page. */
+  body.braini-visual :is(:is(.home-faq,.daily-faqs,.game-faq,.geo-faq,.topic-faq,.seo-copy,.academy-outline,.entry-example,:where(.article-body section)) details,:is(.entry-example,.route-demo,.discovery-example,.lab-times-table,.article-fold,.practice-answer,.daily-points-guide,.groups-help,.group-room-settings,.ranking-rules,.ranking-streak-details,.ranking-privacy,.avatar-help,.profile-period-details,.profile-reward-rules,.profile-xp-guide,.profile-ranks,.suggestions-reply))::details-content{
+    block-size:0;overflow-y:clip;
+    transition:block-size .3s cubic-bezier(.2,.8,.2,1),content-visibility .3s allow-discrete;
+  }
+  body.braini-visual :is(:is(.home-faq,.daily-faqs,.game-faq,.geo-faq,.topic-faq,.seo-copy,.academy-outline,.entry-example,:where(.article-body section)) details,:is(.entry-example,.route-demo,.discovery-example,.lab-times-table,.article-fold,.practice-answer,.daily-points-guide,.groups-help,.group-room-settings,.ranking-rules,.ranking-streak-details,.ranking-privacy,.avatar-help,.profile-period-details,.profile-reward-rules,.profile-xp-guide,.profile-ranks,.suggestions-reply))[open]::details-content{block-size:auto}
+  body.braini-visual :is(:is(.home-faq,.daily-faqs,.game-faq,.geo-faq,.topic-faq,.seo-copy,.academy-outline,.entry-example,:where(.article-body section)) details,:is(.entry-example,.route-demo,.discovery-example,.lab-times-table,.article-fold,.practice-answer,.daily-points-guide,.groups-help,.group-room-settings,.ranking-rules,.ranking-streak-details,.ranking-privacy,.avatar-help,.profile-period-details,.profile-reward-rules,.profile-xp-guide,.profile-ranks,.suggestions-reply))>summary::after{transition:transform .28s cubic-bezier(.34,1.56,.64,1)}
+  /* 4. After the visitor has used the page (class set by play-feedback.js on the first tap or key), cards that
+        appear because of a filter slide in. Never on the first paint, so the page shows at once. */
+  html.motion-ready body.home-page.braini-visual .home-game-grid>.home-game-card[data-world]{transition:transform .22s cubic-bezier(.2,1.2,.4,1),box-shadow .22s ease,opacity .26s ease-out,translate .3s cubic-bezier(.2,.8,.2,1)}
+  html.motion-ready body.braini-visual .anytime-game-card{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,opacity .26s ease-out,translate .3s cubic-bezier(.2,.8,.2,1)}
+  html.motion-ready body.braini-visual .learn-catalog .learn-card{transition:box-shadow .18s,border-color .18s,opacity .26s ease-out,translate .3s cubic-bezier(.2,.8,.2,1)}
+  @starting-style{
+    html.motion-ready body.braini-visual :is(.home-game-grid>.home-game-card,.anytime-game-card,.learn-catalog .learn-card){opacity:0;translate:0 8px}
+  }
+}
+/* 5. Clean controls: a mouse click or a tap leaves no box around what was pressed (the keyboard focus ring stays
+      exactly as it was), no grey flash when tapping on phones, and drop-downs get the site's own arrow in the
+      text colour instead of the system box. They stay native <select>s: keyboard, screen readers and the phone
+      picker work as before. */
+body.braini-visual:not(.admin-body) :focus:not(:focus-visible){outline:none}
+body.braini-visual :is(a,button,select,summary,label,input){-webkit-tap-highlight-color:transparent}
+body.braini-visual:not(.admin-body):not(#x) select:not([multiple],[size]){
+  appearance:none;-webkit-appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
+  background-position:calc(100% - 22px) 52%,calc(100% - 16px) 52%;
+  background-size:6px 6px,6px 6px;background-repeat:no-repeat;
+  padding-inline-end:44px;cursor:pointer;
+}
+/* 6. Bigger tap areas: small text links (answers in the FAQs, the article byline, breadcrumbs, the footer contact
+      line, "Open Learn") get an invisible layer a few pixels larger on each side. Nothing moves or changes look. */
+body.braini-visual :is(:is(.home-faq,.daily-faqs,.game-faq,.geo-faq,.topic-faq,.seo-copy) details p a,.article-byline a,.breadcrumb a,.footer-contact a,.home-section-head>a){position:relative}
+body.braini-visual :is(:is(.home-faq,.daily-faqs,.game-faq,.geo-faq,.topic-faq,.seo-copy) details p a,.article-byline a,.breadcrumb a,.footer-contact a,.home-section-head>a)::after{content:"";position:absolute;inset:-6px -4px}
+/* 7. One family of filters and tabs, as on A prop: every option is a pill, the chosen one is yellow with navy
+      text (like the Games library and the profile tabs already were), the others are light with a soft border. */
+body.braini-visual :is(.home-world-filter button,.learn-catalog .learn-format-filters button,.ranking-mode-tabs button){border-radius:999px}
+body.braini-visual :is(.home-world-filter button[aria-pressed=true],.learn-catalog .learn-format-filters button[aria-pressed=true],.ranking-mode-tabs button.active){background:var(--yellow,#ffd813)!important;color:var(--navy,#2d296e)!important;border-color:var(--yellow,#ffd813)!important;box-shadow:0 3px 0 #c9a700}
+body.braini-visual.rankings-page .ranking-mode-tabs{border-radius:999px}
+@media (forced-colors:active){
+  body.braini-visual :is(.home-world-filter button[aria-pressed=true],.learn-catalog .learn-format-filters button[aria-pressed=true],.ranking-mode-tabs button.active){border:2px solid Highlight!important}
+}
+/* 8. The most important first, on phones: today's Daily comes straight after the promise; the counts and the
+      free-account invitation follow it (they were above it and pushed the Play button off the first screen). */
+@media (max-width:600px){
+  body.home-page.braini-visual .home-hero{display:flex;flex-direction:column;gap:14px}
+  body.home-page.braini-visual .home-hero>.home-intro{display:contents}
+  body.home-page.braini-visual .home-hero>.challenge-wrap{order:1;margin-top:8px}
+  body.home-page.braini-visual .home-intro>.home-facts{order:2;margin-top:10px}
+  body.home-page.braini-visual .home-intro>.home-account-invite{order:3;margin-top:0}
+}
+/* 9. The game's clay art never covers its name: the card keeps room for the art above the text, so on narrow
+      screens the card grows instead of sliding the title under the picture ("Math R…", "Numbe…"). */
+@media (max-width:1100px){
+  body.home-page.braini-visual .home-game-card[data-world]:has(.home-world-art){padding-top:174px}
+}
+@media (max-width:600px){
+  body.home-page.braini-visual .home-game-card[data-world]:has(.home-world-art){min-height:0;padding-top:100px}
+  body.home-page.braini-visual .home-game-card[data-world] img.home-world-art{width:96px!important;height:96px!important}
+}

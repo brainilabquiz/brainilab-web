@@ -5330,14 +5330,15 @@ window.BrainiMobileUI=(function(){
 
       // The dropdown sits before its toggle in the shared header DOM.
       // Enter its links on Tab, then leave it after the last link.
+      const visibleLinks=()=>Array.from(nav.querySelectorAll('a[href]')).filter(link=>link.getClientRects().length);
       button.addEventListener('keydown',event=>{
         if(event.key==='Tab'&&!event.shiftKey&&nav.classList.contains('mobile-open')){
-          const first=nav.querySelector('a[href]');
+          const first=visibleLinks()[0];
           if(first){event.preventDefault();first.focus();}
         }
       });
       nav.addEventListener('keydown',event=>{
-        const links=nav.querySelectorAll('a[href]');
+        const links=visibleLinks();
         if(event.key==='Tab'&&!event.shiftKey&&event.target===links[links.length-1]&&nav.classList.contains('mobile-open')){
           closeMenu(nav,button);
           button.focus();
@@ -5559,6 +5560,11 @@ window.BrainiAvatarAnnouncement=(()=>{
   const COLOURS=["#ffd813","#e6680c","#e52720","#40ab34","#6a64c9","#ffffff"];
   const reduced=window.matchMedia?window.matchMedia("(prefers-reduced-motion: reduce)"):{matches:false};
   let lastControl=null,lastAt=0,lastCelebration=0,streak=0,layer=null;
+  // Microinteractions (10 Dec 2026): once the visitor has tapped or pressed a key, cards that a filter brings
+  // back slide in (CSS in visual-system.css, only without reduced motion). Never on the first paint.
+  const markMotionReady=()=>document.documentElement.classList.add("motion-ready");
+  document.addEventListener("pointerdown",markMotionReady,{once:true,capture:true});
+  document.addEventListener("keydown",markMotionReady,{once:true,capture:true});
 
   function remember(target){
     const control=target&&target.closest?target.closest(CONTROL):null;
