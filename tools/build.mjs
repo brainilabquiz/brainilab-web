@@ -73,6 +73,7 @@ import './test-catalogue-readings.mjs';
 import './test-page-styles.mjs';
 import './test-entry-consent.mjs';
 import './test-cryptic.mjs';
+import './test-clue-grid.mjs';
 
 const root=path.resolve('.');
 await build({entryPoints:['editor/cryptic.js'],outfile:'assets/js/cryptic.bundle.js',bundle:true,format:'iife',platform:'browser',minify:true,target:'es2020',legalComments:'none'});
