@@ -29,7 +29,7 @@ BUNDLES={
  'quiz.bundle.js':['supabase-content.js','quiz.js'],
  'daily.bundle.js':['supabase-daily.js','daily-hub.js','daily-journey.js','daily-games.js'],
  'daily-overview.bundle.js':['supabase-daily.js','daily-hub.js','daily-countdown.js','daily-games.js','daily-journey.js','daily-overview.js','daily-past.js','anytime-browser.js'],
- 'home.bundle.js':['supabase-content.js','supabase-daily.js','daily-hub.js','daily-countdown.js','daily-journey.js','daily-games.js','home-entry.js'],
+ 'home.bundle.js':['supabase-content.js','supabase-daily.js','daily-hub.js','daily-countdown.js','daily-journey.js','daily-games.js','home-entry.js','higher-lower-pairs.js','home-quick-question.js'],
  'games.bundle.js':['games-library.js','game-discovery.js'],
  'social.bundle.js':['supabase-friends.js','supabase-groups.js','social.js'],
  'rankings.bundle.js':['supabase-friends.js','supabase-groups.js','supabase-rankings.js','rankings.js'],
