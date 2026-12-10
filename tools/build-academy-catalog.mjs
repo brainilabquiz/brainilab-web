@@ -74,6 +74,38 @@ function readCourse(html, slug) {
   }
 }
 
+async function buildProfileCards(output) {
+  const catalogue = await readFile(join(output, digitalSkillsHub.slice(1), 'index.html'), 'utf8');
+  const {window} = new JSDOM(catalogue);
+  try {
+    const cards = [...window.document.querySelectorAll('[data-digital-skills-courses] [data-catalog-course]')];
+    const routes = cards.map(card => card.querySelector('.course-card-link')?.getAttribute('href'));
+    if (routes.length !== digitalSkillsCourses.length || new Set(routes).size !== routes.length ||
+        routes.some(route => !digitalSkillsCourses.includes(route))) {
+      throw Error('The Learn AI profile must list every published course exactly once');
+    }
+    for (const card of cards) {
+      const link = card.querySelector('.course-card-link');
+      const sourceTitle = link.querySelector('h2');
+      const title = window.document.createElement('h3');
+      title.id = sourceTitle.id;
+      link.removeAttribute('aria-labelledby');
+      link.textContent = sourceTitle.textContent;
+      link.replaceWith(title);
+      title.append(link);
+      card.className = 'panel profile-course-card';
+      for (const action of card.querySelectorAll('.course-card-continue')) action.classList.add('btn');
+    }
+    const profilePath = join(output, 'profile', 'index.html');
+    const profile = await readFile(profilePath, 'utf8');
+    const marker = '<!-- Learn AI profile cards -->';
+    if (!profile.includes(marker)) throw Error('Missing Learn AI profile card slot');
+    await writeFile(profilePath, profile.replace(marker, () => cards.map(card => card.outerHTML).join('\n')));
+  } finally {
+    window.close();
+  }
+}
+
 export async function buildAcademyCatalog(output) {
   const courses = Object.create(null);
   const activities = Object.create(null);
@@ -90,4 +122,5 @@ export async function buildAcademyCatalog(output) {
   const target = join(output, assetPath);
   await mkdir(dirname(target), {recursive:true});
   await writeFile(target, JSON.stringify({courses,activities})+'\n');
+  await buildProfileCards(output);
 }

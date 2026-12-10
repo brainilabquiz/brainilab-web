@@ -1361,7 +1361,7 @@ window.BrainiStatsUI=(function(){
   BrainiLab My BrainiLab Sections — V27
 */
 window.BrainiProfileSections=(function(){
-  const valid=["progress","stats","profile","social","settings"];
+  const valid=["progress","stats","learn-ai","profile","social","settings"];
 
   function selected(){
     const params=new URLSearchParams(location.search);
@@ -1399,6 +1399,29 @@ window.BrainiProfileSections=(function(){
     }
     // Click, keyboard activation, deep links and browser history share one loader.
     if(section==="social")window.BrainiPerf?.loadFeature?.("profile-social.bundle.js");
+    if(section==="learn-ai")openLearnAI();
+  }
+
+  let learnAILoad;
+  function openLearnAI(){
+    const panel=document.querySelector('[data-profile-section="learn-ai"]');
+    if(!panel||!window.BrainiPerf?.loadFeature)return;
+    if(learnAILoad){
+      panel.dispatchEvent(new Event("brainilab:learn-ai-open"));
+      return;
+    }
+    const status=panel.querySelector("[data-catalog-status]");
+    const retry=panel.querySelector("[data-catalog-retry]");
+    status.hidden=false;
+    status.textContent="Loading course progress…";
+    retry.hidden=true;
+    learnAILoad=window.BrainiPerf.loadFeature("academy-practice-account.js")
+      .then(()=>window.BrainiPerf.loadFeature("academy-catalog.js"))
+      .catch(()=>{
+        learnAILoad=null;
+        status.textContent="Course progress is temporarily unavailable.";
+        retry.hidden=false;
+      });
   }
 
   let recentRequest=0,recentOwner=null;
@@ -1618,6 +1641,9 @@ window.BrainiProfileSections=(function(){
     }
   }
   function bind(){
+    document.querySelector('[data-profile-section="learn-ai"] [data-catalog-retry]')?.addEventListener("click",()=>{
+      if(!learnAILoad)openLearnAI();
+    });
     document.querySelector('[data-profile-rank-hero]')?.addEventListener('click',event=>{
       const goal=event.target.closest('[data-progress-goal-kind]'),studio=document.querySelector('[data-profile-rewards]');
       if(!goal||!studio||!window.BrainiAvatarStudioUI)return;
