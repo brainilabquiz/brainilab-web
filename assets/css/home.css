@@ -490,3 +490,17 @@ body.home-page #home-title {
 .game-time-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .home-game-card .game-time{margin:-8px 0 14px;opacity:.92}
 @media (max-width:600px){.home-game-card .game-time{margin:-4px 0 10px;font-size:11px}}
+/* Popular this week (10 Dec 2026): the four games opened most in the last seven days, from our own visit counter. */
+.home-popular{padding-top:56px}
+.home-popular-eyebrow{display:inline-block;margin:0 0 8px;padding:4px 11px;border-radius:999px;background:#f0effa;color:var(--navy,#2d296e);font-size:12px;font-weight:800;line-height:1.3}
+.home-popular-row{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.home-popular-card{display:flex;align-items:center;gap:12px;min-height:84px;padding:14px 16px 14px 18px;border-radius:20px;background:var(--world,#2d296e);color:var(--world-ink,#fff);text-decoration:none;box-shadow:0 3px 0 #0000002e}
+.home-popular-art{position:relative;flex:none;display:block;width:56px;height:56px}
+.home-popular-rank{position:absolute;top:-8px;left:-8px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#fff;color:var(--world-deep,#2d296e);font-size:14px;font-weight:900;line-height:1;box-shadow:0 2px 0 #00000026}
+.home-popular-art img{display:block;width:100%;height:100%;object-fit:contain}
+.home-popular-name{min-width:0;font:600 18px/1.2 var(--display,"Pally","Montserrat",sans-serif);overflow-wrap:break-word}
+.home-popular-card:focus-visible{outline:3px solid var(--navy,#2d296e);outline-offset:3px}
+@media (prefers-reduced-motion:no-preference){.home-popular-card{transition:transform .18s ease,box-shadow .18s ease}.home-popular-card:hover{transform:translateY(-2px);box-shadow:0 6px 0 #0000002e}}
+@media (forced-colors:active){.home-popular-card{border:1px solid CanvasText}}
+@media (max-width:900px){.home-popular-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.home-popular{padding-top:40px}.home-popular-row{gap:10px}.home-popular-card{gap:10px;min-height:72px;padding:12px 10px 10px 14px;border-radius:16px}.home-popular-art{width:42px;height:42px}.home-popular-rank{top:-7px;left:-7px;width:22px;height:22px;font-size:12px}.home-popular-name{font-size:15px}}

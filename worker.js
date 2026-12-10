@@ -2,6 +2,7 @@ import {channelVideo} from './lib/youtube-channel.js';
 import {knowledgeShortsVideo} from './lib/youtube-shorts.js';
 import {cachedHomeVideos,renderHomeVideoCards} from './lib/home-video-cards.js';
 import {renderSeasonShelf} from './lib/season-shelf.js';
+import {cachedPopularCounts,popularPaths,renderPopularGames} from './lib/popular-games.js';
 import {readHomeFeaturedVideo,refreshHomeFeaturedVideo} from './lib/home-featured-video.js';
 import {servePublicLearn,learnRelatedVideo} from './lib/learn-store.js';
 import {HEALTH_CRON,scheduledHealth,healthStatus,PRODUCTION_ORIGIN} from './lib/site-health.js';
@@ -212,11 +213,12 @@ async function serveSite(request,env,ctx){
       if(request.method==='GET'&&['/','/index.html'].includes(url.pathname)&&response.ok&&response.headers.get('Content-Type')?.includes('text/html')){
         const html=await response.text(),news='';
         const headers=new Headers(response.headers);headers.delete('Content-Length');headers.delete('ETag');
-        const [brainilab,videos]=await Promise.all([
+        const [brainilab,videos,popular]=await Promise.all([
           readHomeFeaturedVideo(request,env,ctx,caches.default),
-          cachedHomeVideos(request,ctx,caches.default,fetch,env.YOUTUBE_API_KEY||'',['knowledge'],{knowledge:'short'})
+          cachedHomeVideos(request,ctx,caches.default,fetch,env.YOUTUBE_API_KEY||'',['knowledge'],{knowledge:'short'}),
+          cachedPopularCounts(request,env,ctx,caches.default,popularPaths(html))
         ]);
-        response=new Response(christmasHome(renderSeasonShelf(renderHomeVideoCards(html,{...videos,brainilab}))).replace('<!-- breaking-news -->',()=>news),{status:response.status,headers});
+        response=new Response(christmasHome(renderPopularGames(renderSeasonShelf(renderHomeVideoCards(html,{...videos,brainilab})),popular)).replace('<!-- breaking-news -->',()=>news),{status:response.status,headers});
       }
       const secured=new Response(response.body,response);
       secured.headers.set('X-Content-Type-Options','nosniff');
