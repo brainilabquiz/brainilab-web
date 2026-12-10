@@ -60,8 +60,8 @@
 .cg-edge-note { margin: .55rem 0 0; color: #4f4868; font-size: .87rem; }
 .cg-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: .47rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(.28rem, 1.5vw, .47rem);
   width: 100%;
   max-inline-size: 35rem;
 }
@@ -73,10 +73,10 @@
   align-content: center;
   justify-items: center;
   gap: .3rem;
-  min-block-size: clamp(4.3rem, 21vw, 6.35rem);
+  min-block-size: clamp(3.55rem, 17vw, 5.25rem);
   min-inline-size: 44px;
   max-inline-size: 100%;
-  padding: .48rem .2rem;
+  padding: .48rem .1rem;
   border: 2px solid #d7d0e7;
   border-radius: .82rem;
   background: var(--tile-bg);
@@ -93,7 +93,7 @@
 .cg-tile[aria-disabled="true"] { cursor: default; }
 .cg-tile[data-result="correct"] { border-color: #127348; }
 .cg-tile[data-result="miss"] { border-style: dashed; background: #f1eff5; }
-.cg-symbol { font-size: clamp(1.65rem, 8vw, 2.65rem); }
+.cg-symbol { font-size: clamp(1.45rem, 6.8vw, 2.35rem); }
 .cg-tile-name {
   font-size: .72rem;
   font-weight: 730;

@@ -1,14 +1,25 @@
 window.BrainiClueGrid = (() => {
   const dayLength = 86_400_000;
+  const size = 4;
   const shapes = Object.freeze(['circle', 'triangle', 'diamond', 'square']);
-  const neighbours = [
-    [1, 3], [0, 2, 4], [1, 5],
-    [0, 4, 6], [1, 3, 5, 7], [2, 4, 8],
-    [3, 7], [4, 6, 8], [5, 7],
+  const halves = ['top', 'bottom', 'left', 'right'];
+  const cells = Array.from({length: size * size}, (_, index) => index);
+  const x = index => index % size;
+  const y = index => Math.floor(index / size);
+  const neighbours = {
+    edge: cells.map(index => cells.filter(other =>
+      Math.abs(x(index) - x(other)) + Math.abs(y(index) - y(other)) === 1)),
+    corner: cells.map(index => cells.filter(other =>
+      Math.abs(x(index) - x(other)) === 1 && Math.abs(y(index) - y(other)) === 1))
+  };
+  const inHalf = [
+    index => y(index) < 2,
+    index => y(index) >= 2,
+    index => x(index) < 2,
+    index => x(index) >= 2
   ];
-  const fallback = [0, 1, 1, 2, 0, 3, 2, 3, 1];
-  const positions = ['top', 'middle', 'bottom'];
-  const columns = ['left', 'middle', 'right'];
+  const fallback = [0, 1, 1, 2, 2, 0, 3, 1, 2, 3, 0, 2, 1, 1, 3, 0];
+  const modulo = (value, length) => ((value % length) + length) % length;
 
   function randomFor(day) {
     let seed = Math.imul(day, 0x9e3779b1);
@@ -20,77 +31,83 @@ window.BrainiClueGrid = (() => {
     };
   }
 
-  const pick = (items, random) => items[Math.floor(random() * items.length)];
-  const lineOf = (index, type) => type === 'row' ? Math.floor(index / 3) : index % 3;
-  const randomShape = random => Math.floor(random() * shapes.length);
-  const randomTiles = random => Array.from({length: 9}, () => randomShape(random));
-
   function matches(tiles, index, rule) {
     if (rule.type === 'shape') return tiles[index] === rule.value;
-    if (rule.type === 'row' || rule.type === 'column') return lineOf(index, rule.type) === rule.value;
-    const count = neighbours[index].filter(neighbour => tiles[neighbour] === rule.value).length;
-    return rule.type === 'touches' ? count > 0 : count === 2;
+    if (rule.type === 'not-shape') return tiles[index] !== rule.value;
+    if (rule.type === 'half') return inHalf[rule.value](index);
+    const count = neighbours[rule.type][index].filter(other => tiles[other] === rule.value).length;
+    return count === rule.count;
   }
 
   function clueText(rule) {
     if (rule.type === 'shape') return 'It is a ' + shapes[rule.value] + '.';
-    if (rule.type === 'row') return 'It is in the ' + positions[rule.value] + ' row.';
-    if (rule.type === 'column') return 'It is in the ' + columns[rule.value] + ' column.';
-    if (rule.type === 'touches') return 'It touches at least one ' + shapes[rule.value] + '.';
-    return 'It touches exactly two ' + shapes[rule.value] + 's.';
+    if (rule.type === 'not-shape') return 'It is not a ' + shapes[rule.value] + '.';
+    if (rule.type === 'half') return 'It is in the ' + halves[rule.value] + ' half.';
+    const quantity = rule.count === 1 ? 'one ' + shapes[rule.value] : 'two ' + shapes[rule.value] + 's';
+    const contact = rule.type === 'edge' ? 'by an edge.' : 'by a corner.';
+    return 'It touches exactly ' + quantity + ' ' + contact;
   }
 
-  function firstGrid(day, random) {
-    const solution = ((day % 9) + 9) % 9;
-    const tiles = randomTiles(random);
-    const value = tiles[solution];
-    const type = random() < 0.5 ? 'row' : 'column';
-    const line = lineOf(solution, type);
-    const elsewhere = [];
-    for (let index = 0; index < tiles.length; index++) {
-      if (lineOf(index, type) !== line) {
-        elsewhere.push(index);
-      } else if (index !== solution && tiles[index] === value) {
-        tiles[index] = (value + 1 + Math.floor(random() * 3)) % shapes.length;
-      }
-    }
-    // Both clues are needed. The target shape also appears outside its line.
-    tiles[pick(elsewhere, random)] = value;
-    return {tiles, rules: [{type: 'shape', value}, {type, value: line}], solution};
+  function shapeRules(type) {
+    return shapes.map((_, value) => ({type, value}));
   }
 
-  function candidates(tiles, type) {
+  function contactRules(type) {
+    return shapes.flatMap((_, value) => [1, 2].map(count => ({type, value, count})));
+  }
+
+  const edges = contactRules('edge');
+  const corners = contactRules('corner');
+  const rounds = [
+    [shapeRules('shape'), edges, halves.map((_, value) => ({type: 'half', value}))],
+    [shapeRules('shape'), edges, corners],
+    [shapeRules('not-shape'), edges, corners]
+  ];
+
+  const many = mask => (mask & (mask - 1)) !== 0;
+
+  function candidates(tiles, round) {
+    const [shapeClues, edgeClues, otherClues] = rounds[round].map(rules => rules.map(rule => ({
+      rule,
+      mask: cells.reduce((mask, index) => matches(tiles, index, rule) ? mask | (1 << index) : mask, 0)
+    })).filter(({mask}) => many(mask)));
     const results = [];
-    for (const [value] of shapes.entries()) {
-      const first = {type: 'shape', value};
-      const shapeTiles = tiles.flatMap((shape, index) => shape === value ? [index] : []);
-      if (shapeTiles.length < 2) continue;
-      for (const [touching] of shapes.entries()) {
-        const second = {type, value: touching};
-        const matching = tiles.flatMap((_, index) => matches(tiles, index, second) ? [index] : []);
-        if (matching.length < 2) continue;
-        const intersection = shapeTiles.filter(index => matching.includes(index));
-        if (intersection.length === 1) results.push({tiles, rules: [first, second], solution: intersection[0]});
+    for (const shape of shapeClues) {
+      for (const edge of edgeClues) {
+        const firstPair = shape.mask & edge.mask;
+        if (!many(firstPair)) continue;
+        for (const other of otherClues) {
+          if (round === 2 && edge.rule.count === 1 && other.rule.count === 1) continue;
+          // With any one clue removed, there must still be a choice to make.
+          if (!many(shape.mask & other.mask) || !many(edge.mask & other.mask)) continue;
+          const intersection = firstPair & other.mask;
+          if (!intersection || many(intersection)) continue;
+          results.push({tiles, rules: [shape.rule, edge.rule, other.rule], solution: Math.log2(intersection)});
+        }
       }
     }
     return results;
   }
 
-  function neighbourGrid(type, random) {
-    for (let attempt = 0; attempt < 36; attempt++) {
-      const options = candidates(randomTiles(random), type);
+  const pick = (items, random) => items[Math.floor(random() * items.length)];
+
+  function gridFor(day, round, random) {
+    // The first tile always changes on consecutive days, even on a fallback board.
+    const firstShape = modulo(day + round, shapes.length);
+    for (let attempt = 0; attempt < 24; attempt++) {
+      const tiles = cells.map(index => index === 0 ? firstShape : Math.floor(random() * shapes.length));
+      const options = candidates(tiles, round);
       if (options.length) return pick(options, random);
     }
-    // This layout gives a valid pair for either rule. Rotating the shape names preserves its solutions.
-    const offset = randomShape(random);
-    const tiles = fallback.map(shape => (shape + offset) % shapes.length);
-    return pick(candidates(tiles, type), random);
+    // This layout has valid groups of three clues in every round. Renaming its shapes preserves them.
+    const tiles = fallback.map(shape => (shape + firstShape) % shapes.length);
+    return pick(candidates(tiles, round), random);
   }
 
   function forDay(day) {
     const random = randomFor(day);
-    return [firstGrid(day, random), neighbourGrid('touches', random), neighbourGrid('touches-two', random)];
+    return rounds.map((_, round) => gridFor(day, round, random));
   }
 
-  return {dayLength, shapes, dayAt: ms => Math.floor(ms / dayLength), forDay, matches, clueText};
+  return {dayLength, size, shapes, dayAt: ms => Math.floor(ms / dayLength), forDay, matches, clueText};
 })();

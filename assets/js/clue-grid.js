@@ -3,11 +3,11 @@
   if (!root || !window.BrainiClueGrid) return;
 
   const model = window.BrainiClueGrid;
-  const key = 'brainilab.clue-grid.v1';
+  const key = 'brainilab.clue-grid.v2';
+  const tileCount = model.size * model.size;
   const date = root.querySelector('[data-grid-date]');
   const roundTitle = root.querySelector('[data-grid-round]');
   const clues = [...root.querySelectorAll('[data-grid-clue]')];
-  const edgeNote = root.querySelector('[data-grid-edge-note]');
   const feedback = root.querySelector('[data-grid-feedback]');
   const next = root.querySelector('[data-grid-next]');
   const playing = root.querySelector('[data-grid-playing]');
@@ -16,7 +16,7 @@
   const board = root.querySelector('[data-grid-board]');
   const formatter = new Intl.DateTimeFormat('en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'});
   const glyphs = ['●', '▲', '◆', '■'];
-  const controls = Array.from({length: 9}, (_, index) => {
+  const controls = Array.from({length: tileCount}, (_, index) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'cg-tile';
@@ -43,7 +43,7 @@
     try {
       const saved = JSON.parse(raw);
       if (saved?.day === day && Array.isArray(saved.masks) && saved.masks.length === 3 &&
-          saved.masks.every(mask => Number.isInteger(mask) && mask >= 0 && mask < 512)) return saved.masks;
+          saved.masks.every(mask => Number.isInteger(mask) && mask >= 0 && mask < (1 << tileCount))) return saved.masks;
     } catch { /* An interrupted or invalid save does not stop the puzzle. */ }
     return [0, 0, 0];
   }
@@ -75,7 +75,6 @@
     const grid = grids[round];
     const locked = solved(round);
     roundTitle.textContent = 'Grid ' + (round + 1) + ' of ' + grids.length;
-    edgeNote.hidden = round === 0;
     for (const [index, rule] of grid.rules.entries()) clues[index].textContent = model.clueText(rule);
     controls.forEach(({button, symbol, name, mark}, index) => {
       const shape = grid.tiles[index];
@@ -84,8 +83,8 @@
       button.dataset.shape = model.shapes[shape];
       button.dataset.result = tried ? (correct ? 'correct' : 'miss') : '';
       button.setAttribute('aria-disabled', String(locked || tried));
-      button.setAttribute('aria-label', model.shapes[shape] + ', row ' + (Math.floor(index / 3) + 1) +
-        ', column ' + (index % 3 + 1) + (tried ? (correct ? ', correct' : ', already tried') : ''));
+      button.setAttribute('aria-label', model.shapes[shape] + ', row ' + (Math.floor(index / model.size) + 1) +
+        ', column ' + (index % model.size + 1) + (tried ? (correct ? ', correct' : ', already tried') : ''));
       symbol.textContent = glyphs[shape];
       name.textContent = model.shapes[shape];
       mark.textContent = tried ? (correct ? '✓' : '×') : '';
@@ -140,12 +139,13 @@
     const grid = grids[round];
     paint();
     if (solved(round)) {
-      say('Correct. That tile matches both clues.');
+      say('Correct. That tile matches all three clues.');
       next.focus();
     } else {
       const misses = grid.rules.flatMap((rule, ruleIndex) => model.matches(grid.tiles, index, rule) ? [] : [ruleIndex + 1]);
-      say(misses.length === 2 ? 'That tile misses both clues. Try another tile.'
-        : 'That tile misses clue ' + misses[0] + '. Try another tile.');
+      const missed = misses.length === 3 ? 'all three clues' : misses.length === 2 ? 'clues ' + misses.join(' and ')
+        : 'clue ' + misses[0];
+      say('That tile misses ' + missed + '. Try another tile.');
     }
   }
 
