@@ -22,6 +22,11 @@ assert.deepEqual(byWorld.connections,{world:'connections',href:'/games/connectio
 assert.equal(byWorld['world-flags'].href,'/geography/world-flags-quiz/');
 assert.equal(new Set(popularPaths(home)).size,popularPaths(home).length);
 for(const card of cards)assert.match(card.href,/^\/[a-z0-9-]+\/[a-z0-9-]+\/$/,card.world);
+// Only plain-text names are read: markup or entities in a heading leave that card out.
+const odd='<a class="home-game-card" data-world="x" href="/games/x/"><img class="home-world-art" src="/assets/illustrations/worlds/x-256.webp"/><h3>X<b>y</b></h3></a>'+
+  '<a class="home-game-card" data-world="y" href="/games/y/"><img class="home-world-art" src="/assets/illustrations/worlds/y-256.webp"/><h3>A &amp;lt;script&amp;gt;</h3></a>'+
+  '<a class="home-game-card" data-world="z" href="/games/z/"><img class="home-world-art" src="/assets/illustrations/worlds/z-256.webp"/><h3>Higher or Lower</h3></a>';
+assert.deepEqual(popularCandidates(odd).map(card=>card.name),['Higher or Lower']);
 
 // Ranking: most visits first, ties by name, minimum visits, at least three games, at most four.
 const counts={'/games/connections/':40,'/games/math-rush/':55,'/games/sequence/':40,'/geography/world-flags-quiz/':12,'/games/survival/':9,'/games/brainiword/':80};
