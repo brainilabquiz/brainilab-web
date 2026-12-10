@@ -60,10 +60,14 @@ body.christmas-special {
     radial-gradient(circle at 12px 1px, #ffdb83 0 3px, #ffdb8355 4px 6px, transparent 9px) 0 5px / 56px 13px repeat-x,
     radial-gradient(circle at 12px 1px, #ee7b71 0 2px, #ee7b7155 3px 5px, transparent 8px) 28px 8px / 56px 12px repeat-x;
 }
-.xmas-actions, .xmas-nav { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
-.xmas-nav { margin-block: .9rem 2rem; }
+.xmas-actions { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
+.xmas-nav {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  gap: .45rem; max-inline-size: 41rem; margin-block: .9rem 2rem;
+}
 .xmas-nav a {
-  padding: .3rem .85rem; border: 1px solid #c9c8b2; border-radius: 999px;
+  display: grid; place-items: center; min-block-size: 44px; padding: .35rem .5rem;
+  border: 1px solid #c9c8b2; border-radius: 12px; text-align: center; line-height: 1.25;
   background: #fffef7; color: var(--xmas-green);
 }
 .xmas-nav a:hover { background: #edf2e6; }
@@ -134,6 +138,20 @@ body.christmas-special {
 .xmas-gift { display: grid; place-content: center; line-height: 1.1; padding-inline: .25rem; }
 .xmas-gift span { font-size: 1.15rem; }
 .xmas-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: .9rem; }
+.xmas-calendar {
+  display: grid; grid-template-columns: minmax(0, 1fr);
+  gap: .65rem; margin: 0; padding: .65rem; border: 1px solid #29513d; border-radius: 18px;
+  background: #153b2d;
+}
+.xmas-calendar > div { padding: .25rem .9rem .9rem; border-radius: 12px; background: #fffaf0; }
+.xmas-calendar a {
+  display: flex; align-items: center; justify-content: space-between; gap: .4rem; min-block-size: 44px;
+  color: #73323b; font-weight: 800; text-decoration: underline; text-underline-offset: .15em;
+}
+.xmas-calendar dd { margin: 0; line-height: 1.5; }
+.xmas-calendar dd strong { display: block; margin-block-end: .12rem; color: var(--xmas-green); }
+@media (min-width: 560px) { .xmas-calendar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 850px) { .xmas-calendar { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .xmas-tradition {
   min-width: 0; padding: 1rem 1.15rem; background: #fffdf6; border: 1px solid var(--xmas-line);
   border-block-start: 4px solid #9a3e48; border-radius: 16px; box-shadow: 0 6px 16px #2c442e0c;
