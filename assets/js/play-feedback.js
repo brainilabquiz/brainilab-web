@@ -11,6 +11,11 @@
   const COLOURS=["#ffd813","#e6680c","#e52720","#40ab34","#6a64c9","#ffffff"];
   const reduced=window.matchMedia?window.matchMedia("(prefers-reduced-motion: reduce)"):{matches:false};
   let lastControl=null,lastAt=0,lastCelebration=0,streak=0,layer=null;
+  // Microinteractions (10 Dec 2026): once the visitor has tapped or pressed a key, cards that a filter brings
+  // back slide in (CSS in visual-system.css, only without reduced motion). Never on the first paint.
+  const markMotionReady=()=>document.documentElement.classList.add("motion-ready");
+  document.addEventListener("pointerdown",markMotionReady,{once:true,capture:true});
+  document.addEventListener("keydown",markMotionReady,{once:true,capture:true});
 
   function remember(target){
     const control=target&&target.closest?target.closest(CONTROL):null;
