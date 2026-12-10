@@ -9,6 +9,7 @@ import {productionRequest} from './lib/production-origin.js';
 import {crypticAPI} from './lib/cryptic-api.js';
 import {HALLOWEEN,halloweenState,halloweenPublicConfig,isHalloweenPath,hiddenHalloweenArticle} from './lib/halloween-event.js';
 import {decorateHalloween,renderHalloweenPage} from './lib/halloween-render.js';
+import {christmasHome} from './lib/christmas-season.js';
 import {renderNews,renderEmptyNews,freshNews,newsEditionRevision,newsHead} from './lib/breaking-news.js';
 import {newsArchive,newsEdition,REFRESH_MS} from './lib/news-refresh.js';
 import {ARCHIVE_PATH,NEWS_PATH,editionInstant,editionPath,sourceArchiveQuery} from './lib/news-archive.js';
@@ -215,7 +216,7 @@ async function serveSite(request,env,ctx){
           readHomeFeaturedVideo(request,env,ctx,caches.default),
           cachedHomeVideos(request,ctx,caches.default,fetch,env.YOUTUBE_API_KEY||'',['knowledge'],{knowledge:'short'})
         ]);
-        response=new Response(renderSeasonShelf(renderHomeVideoCards(html,{...videos,brainilab})).replace('<!-- breaking-news -->',()=>news),{status:response.status,headers});
+        response=new Response(christmasHome(renderSeasonShelf(renderHomeVideoCards(html,{...videos,brainilab}))).replace('<!-- breaking-news -->',()=>news),{status:response.status,headers});
       }
       const secured=new Response(response.body,response);
       secured.headers.set('X-Content-Type-Options','nosniff');
