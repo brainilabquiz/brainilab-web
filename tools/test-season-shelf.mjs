@@ -29,8 +29,9 @@ assert.match(lines[at-1],/data-ad-slot="home_after_play"/);
 assert.match(lines[at+1],/^<section class="section home-learn"/);
 assert.ok(home.indexOf('class="section home-featured"')<home.indexOf(SEASON_SHELF_MARKER));
 assert.ok(!home.includes('id="season-title"'),'The heading id is free on the home');
-assert.match(home,/<aside class="home-christmas wrap" aria-label="Christmas special">\s*<a class="home-christmas-link" href="\/christmas\/">/,'The Christmas special card stays as it is');
-assert.ok(home.indexOf('class="home-christmas wrap"')<home.indexOf(SEASON_SHELF_MARKER),'The special card comes first');
+const specialLink=/<aside class="home-christmas" aria-label="Christmas special">\s*<a class="home-christmas-link" href="\/christmas\/">/;
+assert.match(home,specialLink,'The Christmas special stays linked');
+assert.ok(home.search(specialLink)<home.indexOf(SEASON_SHELF_MARKER),'The special announcement comes first');
 
 // The worker renders it on the home request, after the video cards and next to the Christmas special card.
 assert.match(worker,/^import \{renderSeasonShelf\} from '\.\/lib\/season-shelf\.js';$/m);
