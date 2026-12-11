@@ -1,6 +1,6 @@
 /* BrainiLab Christmas special (Dec 2026 redesign).
    The pages sit inside the normal site shell (header, footer, phone tab bar), use the brand navy and yellow,
-   and keep the brand red and green as the festive accent. Games come first; the six traditions appear once. */
+   and keep the brand red and green as the festive accent. Games come first; each tradition appears once. */
 body.christmas-special {
   --xmas-navy: var(--navy, #2D296E);
   --xmas-ink: var(--ink, #181729);
@@ -207,6 +207,7 @@ body.christmas-special {
   .xmas-cards { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
   .xmas-card-link { flex-direction: row; align-items: stretch; border-radius: 16px; }
   .xmas-card-photo { flex: 0 0 108px; aspect-ratio: auto; min-height: 132px; }
+  #tradition-colombia .xmas-card-photo img { object-position: 70% center; }
   .xmas-card-body { padding: .75rem .85rem .8rem; }
   .xmas-date { margin-bottom: .3rem; padding: .2rem .55rem; font-size: .74rem; }
   .xmas-card h3 { margin: .2rem 0 .3rem; font-size: 1.08rem; }
