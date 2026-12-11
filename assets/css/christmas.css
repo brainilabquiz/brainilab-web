@@ -170,9 +170,10 @@ body.christmas-special {
 .xmas-reading-photo img { display: block; width: 100%; max-height: 480px; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
 #tradition-wales .xmas-card-photo img { object-position: center 18%; }
 #tradition-guatemala .xmas-card-photo img { object-position: center 39%; }
-/* The feet beneath the Mari and the silhouette of the effigy are part of the stories. */
-#photo-wales, #photo-guatemala { max-width: 410px; margin-inline: auto; }
-#photo-wales img, #photo-guatemala img { max-height: none; aspect-ratio: auto; }
+#tradition-denmark .xmas-card-photo img { object-position: center 38%; }
+/* Keep the full height of portrait photographs on the reading pages. */
+#photo-wales, #photo-guatemala, #photo-denmark { max-width: 410px; margin-inline: auto; }
+#photo-wales img, #photo-guatemala img, #photo-denmark img { max-height: none; aspect-ratio: auto; }
 .xmas-reading-photo figcaption { padding: .8rem 1rem; color: var(--xmas-muted); line-height: 1.45; }
 .xmas-reading-photo .xmas-credit { display: block; margin: .3rem 0 0; }
 .xmas-reading-photo a, .xmas-reading-sources a { color: var(--xmas-navy); text-decoration: underline; }
@@ -217,6 +218,9 @@ body.christmas-special {
   #tradition-canada .xmas-card-photo img { object-position: 90% center; }
   #tradition-colindat .xmas-card-photo img { object-position: 81% center; }
   #tradition-austria .xmas-card-photo img { object-position: 58% center; }
+  #tradition-venezuela .xmas-card-photo img { object-position: left center; }
+  #tradition-norway .xmas-card-photo img { object-position: 40% center; }
+  #tradition-egypt .xmas-card-photo img { object-position: 86% center; }
   #tradition-colombia .xmas-card-photo img { object-position: 70% center; }
   .xmas-card-body { padding: .75rem .85rem .8rem; }
   .xmas-date { margin-bottom: .3rem; padding: .2rem .55rem; font-size: .74rem; }
