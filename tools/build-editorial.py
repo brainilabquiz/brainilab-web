@@ -150,6 +150,7 @@ for p in (ROOT/'learn').glob('*/index.html'):
 
 ns = 'http://www.sitemaps.org/schemas/sitemap/0.9'
 ET.register_namespace('', ns)
+ET.register_namespace('image', 'http://www.google.com/schemas/sitemap-image/1.1')
 tree = ET.parse(ROOT/'sitemap.xml')
 for entry in list(tree.getroot()):
     loc = entry.find('{'+ns+'}loc')
