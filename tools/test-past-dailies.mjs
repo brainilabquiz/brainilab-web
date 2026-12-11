@@ -48,8 +48,8 @@ assert.match(root.innerHTML,/aria-label="Play the Daily of Mon 7 Dec: Topic Rush
 const early=run('2026-10-01');early.ctx.BrainiDailyPast.render();
 assert.equal(early.root.hidden,true);
 
-assert.match(page,/<section class="daily-past wrap" data-daily-past aria-labelledby="daily-past-title" hidden><\/section>\r?\n<section class="daily-anytime-section">/,'The strip sits after today’s Daily and before Play anytime');
-assert.match(builder,/'daily-overview\.js','daily-past\.js','anytime-browser\.js'/);
+assert.match(page,/<section class="daily-past wrap" data-daily-past aria-labelledby="daily-past-title" hidden><\/section>\r?\n(?:<section class="daily-calendar wrap"[^>]*><\/section>\r?\n)?<section class="daily-anytime-section">/,'The strip sits after today’s Daily and before Play anytime (the month calendar may follow it)');
+assert.match(builder,/'daily-overview\.js','daily-past\.js',(?:'daily-calendar\.js',)?'anytime-browser\.js'/);
 assert.ok(bundle.replace(/\r/g,'').includes(past.replace(/\r/g,'').split('\n').slice(3,8).join('\n')),'The Daily page bundle carries the module');
 assert.match(css,/\.daily-past-list\{list-style:none[^}]*grid-template-columns:repeat\(7,minmax\(0,1fr\)\)/);
 assert.match(css,/@media\(max-width:760px\)\{[^\n]*\.daily-past-list\{display:flex;overflow-x:auto;scroll-snap-type:x mandatory/,'Phones swipe through the days');
