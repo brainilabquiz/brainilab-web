@@ -1,6 +1,6 @@
 /* BrainiLab Christmas special (Dec 2026 redesign).
    The pages sit inside the normal site shell (header, footer, phone tab bar), use the brand navy and yellow,
-   and keep the brand red and green as the festive accent. Games come first; the six traditions appear once. */
+   and keep the brand red and green as the festive accent. Games come first; each tradition appears once. */
 body.christmas-special {
   --xmas-navy: var(--navy, #2D296E);
   --xmas-ink: var(--ink, #181729);
@@ -168,6 +168,12 @@ body.christmas-special {
 .xmas-byline { margin: 0; color: #e9e8f6; font-size: .9rem; }
 .xmas-reading-photo { overflow: hidden; margin: 1rem 0; border: 1px solid var(--xmas-line); border-radius: 18px; background: #fff; }
 .xmas-reading-photo img { display: block; width: 100%; max-height: 480px; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+#tradition-wales .xmas-card-photo img { object-position: center 18%; }
+#tradition-guatemala .xmas-card-photo img { object-position: center 39%; }
+#tradition-denmark .xmas-card-photo img { object-position: center 38%; }
+/* Keep the full height of portrait photographs on the reading pages. */
+#photo-wales, #photo-guatemala, #photo-denmark { max-width: 410px; margin-inline: auto; }
+#photo-wales img, #photo-guatemala img, #photo-denmark img { max-height: none; aspect-ratio: auto; }
 .xmas-reading-photo figcaption { padding: .8rem 1rem; color: var(--xmas-muted); line-height: 1.45; }
 .xmas-reading-photo .xmas-credit { display: block; margin: .3rem 0 0; }
 .xmas-reading-photo a, .xmas-reading-sources a { color: var(--xmas-navy); text-decoration: underline; }
@@ -207,6 +213,18 @@ body.christmas-special {
   .xmas-cards { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
   .xmas-card-link { flex-direction: row; align-items: stretch; border-radius: 16px; }
   .xmas-card-photo { flex: 0 0 108px; aspect-ratio: auto; min-height: 132px; }
+  #tradition-wales .xmas-card-photo img { object-position: 31% 18%; }
+  #tradition-finland .xmas-card-photo img { object-position: 68% center; }
+  #tradition-canada .xmas-card-photo img { object-position: 90% center; }
+  #tradition-colindat .xmas-card-photo img { object-position: 81% center; }
+  #tradition-austria .xmas-card-photo img { object-position: 58% center; }
+  #tradition-brazil .xmas-card-photo img { object-position: 24% center; }
+  #tradition-singapore .xmas-card-photo img { object-position: 25% center; }
+  #tradition-oaxaca .xmas-card-photo img { object-position: 26% center; }
+  #tradition-venezuela .xmas-card-photo img { object-position: left center; }
+  #tradition-norway .xmas-card-photo img { object-position: 40% center; }
+  #tradition-egypt .xmas-card-photo img { object-position: 86% center; }
+  #tradition-colombia .xmas-card-photo img { object-position: 70% center; }
   .xmas-card-body { padding: .75rem .85rem .8rem; }
   .xmas-date { margin-bottom: .3rem; padding: .2rem .55rem; font-size: .74rem; }
   .xmas-card h3 { margin: .2rem 0 .3rem; font-size: 1.08rem; }

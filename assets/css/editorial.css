@@ -274,6 +274,8 @@
   text-underline-offset: .15em;
 }
 .learn-christmas li a { padding-inline: .55rem; border-radius: 8px; background: #fffdf6; }
+.learn-christmas summary { cursor: pointer; padding-block: .8rem; font-weight: 800; color: #174630; }
+.learn-christmas summary:focus-visible { outline: 2px solid #174630; outline-offset: 2px; }
 .learn-christmas a:hover { color: #702d38; }
 .learn-christmas a:focus-visible { outline: 2px solid #174630; outline-offset: 2px; }
 @media (min-width: 700px) { .learn-christmas ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
