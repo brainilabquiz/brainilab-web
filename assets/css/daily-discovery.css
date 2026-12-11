@@ -139,16 +139,16 @@
 @media(max-width:1100px){.daily-past-list{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:760px){.daily-past{margin-top:32px}.daily-past-head h2{font-size:24px}.daily-past-list{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding:2px 2px 10px;margin:0 -2px}.daily-past-list>li{flex:0 0 42%;scroll-snap-align:start}}
 /* Month calendar (10 Dec 2026), after the monthly calendar on Sudoku.com: completed main Dailies of the month. */
-.daily-calendar{margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+.daily-calendar{margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}.daily-calendar[hidden]{display:none!important}
 .daily-calendar-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 20px;margin:0 0 14px}
 .daily-calendar-head h2{margin:0;font-size:27px}.daily-calendar-note{margin:4px 0 0;color:var(--muted,#55546b);font-size:15px;line-height:1.5}
 .daily-calendar-nav{display:flex;align-items:center;gap:6px}.daily-calendar-nav strong{min-width:9.5em;text-align:center;font-size:16px;color:var(--navy,#2d296e)}
 .daily-calendar-step{display:inline-grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--navy,#2d296e);font:inherit;font-size:22px;font-weight:800;line-height:1;cursor:pointer}
 .daily-calendar-step:hover:not(:disabled),.daily-calendar-step:focus-visible{background:var(--yellow,#ffd813)}.daily-calendar-step:disabled{opacity:.35;cursor:default}
-.daily-calendar-weekdays,.daily-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;max-width:560px}
+.daily-calendar-body{max-width:440px}.daily-calendar-weekdays,.daily-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .daily-calendar-weekdays{margin:0 0 6px}.daily-calendar-weekdays span{text-align:center;font-size:12px;font-weight:800;color:var(--muted,#55546b)}
 .daily-calendar-grid{list-style:none;margin:0;padding:0}
-.daily-calendar-grid li{position:relative;display:grid;place-items:center;aspect-ratio:1;min-height:40px;border-radius:12px;background:#fff;border:1px solid var(--line);color:var(--ink,#181729);font-weight:800;font-size:15px}
+.daily-calendar-grid li{position:relative;display:grid;place-items:center;aspect-ratio:1;min-height:40px;border-radius:11px;background:#fff;border:1px solid var(--line);color:var(--ink,#181729);font-weight:800;font-size:15px}
 .daily-calendar-grid li.is-blank{background:none;border:0}
 .daily-calendar-grid li.is-done{background:var(--yellow,#ffd813);border-color:var(--yellow,#ffd813);color:var(--navy,#2d296e)}
 .daily-calendar-tick{position:absolute;right:5px;top:3px;font-size:11px;line-height:1}
@@ -158,4 +158,5 @@
 .daily-calendar-swatch{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;background:var(--yellow,#ffd813);color:var(--navy,#2d296e);font-size:11px;font-weight:800}
 .daily-calendar-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(forced-colors:active){.daily-calendar-grid li.is-done{border:2px solid CanvasText}.daily-calendar-grid li.is-today{outline:2px dashed CanvasText}}
-@media(max-width:760px){.daily-calendar{margin-top:32px}.daily-calendar-head h2{font-size:24px}.daily-calendar-weekdays,.daily-calendar-grid{gap:5px;max-width:none}.daily-calendar-grid li{border-radius:10px;font-size:14px;min-height:0}.daily-calendar-tick{right:3px;top:2px;font-size:9px}}
+@media(min-width:900px){.daily-calendar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);grid-template-rows:auto 1fr;column-gap:48px;align-items:start}.daily-calendar-head{grid-column:1;grid-row:1;flex-direction:column;align-items:flex-start;gap:16px;margin:0}.daily-calendar-key{grid-column:1;grid-row:2;align-self:start}.daily-calendar-body{grid-column:2;grid-row:1/span 2;width:100%}.daily-calendar-nav strong{min-width:8.5em}}
+@media(max-width:760px){.daily-calendar{margin-top:32px}.daily-calendar-head h2{font-size:24px}.daily-calendar-body{max-width:none}.daily-calendar-weekdays,.daily-calendar-grid{gap:5px}.daily-calendar-grid li{border-radius:10px;font-size:14px;min-height:0}.daily-calendar-tick{right:3px;top:2px;font-size:9px}}

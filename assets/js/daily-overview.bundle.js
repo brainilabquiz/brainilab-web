@@ -1790,8 +1790,8 @@ window.BrainiDailyCalendar=(function(){
     return '<div class="daily-calendar-head"><div><h2 id="daily-calendar-title">Your Daily calendar</h2>'+
       '<p class="daily-calendar-note">'+esc(note)+'</p></div>'+
       '<div class="daily-calendar-nav">'+nav('prev',prev,'‹')+'<strong id="daily-calendar-month" aria-live="polite">'+esc(monthName(value))+'</strong>'+nav('next',next,'›')+'</div></div>'+
-      '<div class="daily-calendar-weekdays" aria-hidden="true">'+WEEKDAYS.map(d=>'<span>'+d+'</span>').join('')+'</div>'+
-      '<ol class="daily-calendar-grid" aria-labelledby="daily-calendar-title daily-calendar-month">'+list.map(cell).join('')+'</ol>'+
+      '<div class="daily-calendar-body"><div class="daily-calendar-weekdays" aria-hidden="true">'+WEEKDAYS.map(d=>'<span>'+d+'</span>').join('')+'</div>'+
+      '<ol class="daily-calendar-grid" aria-labelledby="daily-calendar-title daily-calendar-month">'+list.map(cell).join('')+'</ol></div>'+
       '<p class="daily-calendar-key"><span class="daily-calendar-swatch is-done" aria-hidden="true">✓</span>Main Daily completed (UTC days)</p>';
   }
   async function load(value,{force=false}={}){

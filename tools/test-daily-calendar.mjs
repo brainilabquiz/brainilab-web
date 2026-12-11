@@ -54,6 +54,7 @@ assert.equal(ctx.BrainiDailyCalendar.earliest('2028-03'),'2027-03','At most twel
   assert.match(h,/<li class="is-missed">[^]*?Wednesday 2 December: no Daily/);
   assert.match(h,/<li class="is-future">[^]*?Friday 11 December: still to come/);
   assert.match(h,/aria-labelledby="daily-calendar-title daily-calendar-month"/);
+  assert.match(h,/<div class="daily-calendar-body"><div class="daily-calendar-weekdays" aria-hidden="true"><span>Mon<\/span>[^]*<\/ol><\/div><p class="daily-calendar-key">/,'Weekdays and days are grouped so the month can sit beside the heading');
   assert.match(h,/Main Daily completed \(UTC days\)/,'The key says what a marked day means and which day boundary is used');
 
   // Previous month: one more read, then back from the cache.
@@ -121,6 +122,9 @@ assert.ok(bundle.includes('/* ===== daily-calendar.js ===== */\n\n'+calendar.tri
 for(const rule of ['.daily-calendar-grid{list-style:none','.daily-calendar-grid li.is-done{background:var(--yellow','.daily-calendar-grid li.is-today{border:2px solid','.daily-calendar-sr{position:absolute','@media(forced-colors:active){.daily-calendar-grid li.is-done'])
   assert.ok(css.includes(rule),rule);
 assert.match(css,/@media\(max-width:760px\)\{\.daily-calendar\{[^\n]*\.daily-calendar-grid li\{border-radius:10px;font-size:14px;min-height:0\}/);
+assert.match(css,/@media\(min-width:900px\)\{\.daily-calendar\{display:grid;grid-template-columns:minmax\(0,1fr\) minmax\(0,440px\)/,'On wide screens the heading and month steps sit beside a compact month');
+assert.match(css,/\.daily-calendar-body\{max-width:440px\}/);
+assert.ok(css.includes('.daily-calendar[hidden]{display:none!important}'),'The wide-screen grid layout never shows a hidden, empty calendar');
 
 // The server function: the caller's own rows, read-only, the streak card's completion rule, a bounded month range.
 assert.match(sql,/create or replace function public\.get_my_daily_calendar\(p_month date default null\)\s+returns jsonb\s+language plpgsql\s+stable\s+security definer\s+set search_path = ''/);
