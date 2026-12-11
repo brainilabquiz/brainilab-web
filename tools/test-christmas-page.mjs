@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFile,access} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 
-// Christmas special redesign (11 Dec 2026): the page and its thirty stories sit inside the normal site shell,
+// Christmas special redesign (11 Dec 2026): the page and its thirty-six stories sit inside the normal site shell,
 // the games come first, and each tradition appears once with its date, summary, photo credit and story link.
 const read=f=>readFile(new URL('../'+f,import.meta.url),'utf8');
 const exists=f=>access(new URL('../'+f,import.meta.url)).then(()=>true,()=>false);
@@ -10,8 +10,11 @@ const [page,css,script]=await Promise.all(['christmas/index.html','assets/css/ch
 
 // The facts on the cards are the ones the special was published with: dates, places and photo licences.
 const TRADITIONS=[
+  {key:'brazil',slug:'natal-luz-gramado-christmas-lights',date:'October to January',country:'Gramado, Brazil',author:'Larissa Fraga',licence:'CC BY 3.0'},
   {key:'puertorico',slug:'puerto-rico-christmas-parranda',date:'November to January',country:'Puerto Rico',author:'Maria Beatriz Colon',licence:'CC BY-SA 4.0'},
+  {key:'singapore',slug:'orchard-road-christmas-lights-singapore',date:'November to January',country:'Singapore',author:'Sgconlaw',licence:'CC BY-SA 4.0'},
   {key:'norway',slug:'trafalgar-square-christmas-tree-norway',date:'Early December',country:'Norway and the UK',author:'Steve Knight',licence:'CC BY 4.0'},
+  {key:'germany',slug:'dresden-christmas-market-arch-pyramid',date:'Advent',country:'Dresden, Germany',author:'Pixel Shaper',licence:'CC BY 3.0'},
   {key:'austria',slug:'krampus-austria-st-nicholas',date:'Around 6 December',country:'Austria',author:'Naturpuur',licence:'CC BY-SA 4.0'},
   {key:'colombia',slug:'day-of-the-little-candles-colombia',date:'7 December',country:'Colombia',author:'Barelyok',licence:'CC BY-SA 4.0'},
   {key:'guatemala',slug:'quema-del-diablo-guatemala-december',date:'7 December',country:'Guatemala',author:'Konjiki1',licence:'CC0'},
@@ -25,7 +28,9 @@ const TRADITIONS=[
   {key:'greece',slug:'greek-christmas-boat-karavaki',date:'Christmas season',country:'Greece',author:'Catlemur',licence:'CC BY-SA 4.0'},
   {key:'newzealand',slug:'pohutukawa-new-zealand-christmas-tree',date:'December',country:'New Zealand',author:'Sarang',licence:'Public domain'},
   {key:'japan',slug:'christmas-in-japan-chicken-cake',date:'Christmas season',country:'Japan',author:'Shoestring',licence:'CC BY-SA 4.0'},
+  {key:'jamaica',slug:'jamaican-christmas-sorrel-drink',date:'Christmas season',country:'Jamaica',author:'Earl Benton',licence:'CC BY-SA 4.0'},
   {key:'canada',slug:'mummering-newfoundland-labrador',date:'Christmas season',country:'Newfoundland and Labrador, Canada',author:'Derrick Mercer',licence:'CC BY-SA 2.0'},
+  {key:'oaxaca',slug:'night-of-the-radishes-oaxaca',date:'23 December',country:'Oaxaca, Mexico',author:'drewleavy',licence:'CC BY-SA 2.0'},
   {key:'peru',slug:'santurantikuy-cusco-christmas-market',date:'24 December',country:'Cusco, Peru',author:'Renate Zindel',licence:'CC BY 2.0'},
   {key:'finland',slug:'turku-finland-christmas-peace',date:'24 December at noon',country:'Finland',author:'Antti Leppänen',licence:'CC BY 4.0'},
   {key:'ukraine',slug:'didukh-ukrainian-christmas-sheaf',date:'Christmas Eve',country:'Ukraine',author:'Anna Korcheva',licence:'CC BY-SA 4.0'},
@@ -34,6 +39,7 @@ const TRADITIONS=[
   {key:'newmexico',slug:'albuquerque-luminarias-new-mexico-farolitos',date:'Christmas Eve',country:'New Mexico, USA',author:'Camerafiend at English Wikipedia',licence:'CC BY-SA 3.0'},
   {key:'colindat',slug:'colindat-christmas-romania-moldova',date:'Christmas Eve',country:'Romania and Moldova',author:'Ralucutza17',licence:'CC BY-SA 4.0'},
   {key:'australia',slug:'christmas-in-australia-summer-traditions',date:'Christmas Eve and Christmas Day',country:'Australia',author:'Aksu0129',licence:'CC0'},
+  {key:'portugal',slug:'bolo-rei-portuguese-christmas-cake',date:'Christmas to 6 January',country:'Portugal',author:'José Conçalves',licence:'CC BY-SA 3.0'},
   {key:'wales',slug:'mari-lwyd-wales-christmas',date:'Christmas Day to Twelfth Night',country:'Wales',author:'Frederic Evans',licence:'Public domain'},
   {key:'ghana',slug:'christmas-ghana-takoradi-ankos-festival',date:'25–26 December and 1 January',country:'Takoradi, Ghana',author:'Robertjamal12',licence:'CC BY-SA 4.0'},
   {key:'bahamas',slug:'junkanoo-parades-bahamas',date:'26 December and 1 January',country:'The Bahamas',author:'Jon Worth',licence:'CC BY-SA 2.0'},
@@ -59,14 +65,14 @@ function shell(html,label){
 }
 shell(page,'Christmas page');
 
-// Order: hero, then the games, then the thirty traditions. The in-page pill menu, calendar and photo gallery are gone.
+// Order: hero, then the games, then the thirty-six traditions. The in-page pill menu, calendar and photo gallery are gone.
 const at=s=>{const i=page.indexOf(s);assert.ok(i>0,'Missing '+s);return i;};
 assert.ok(at('<header class="xmas-hero">')<at('id="christmas-games"'));
 assert.ok(at('id="christmas-games"')<at('id="christmas-traditions"'));
 assert.ok(at('id="christmas-traditions"')<at('<footer class="footer">'));
 assert.doesNotMatch(page,/class="xmas-nav"|class="xmas-calendar"|class="xmas-photo"|class="xmas-tradition"/);
 assert.match(page,/<a class="xmas-button" href="#christmas-games">Play the Christmas games/);
-assert.match(page,/<a class="xmas-button xmas-ghost" href="#christmas-traditions">Explore 30 traditions<\/a>/);
+assert.match(page,/<a class="xmas-button xmas-ghost" href="#christmas-traditions">Explore 36 traditions<\/a>/);
 
 // The two games keep the markup christmas.js expects.
 const count=s=>page.split(s).length-1;
@@ -77,7 +83,7 @@ assert.equal(count('data-present-place'),5);
 for(const hook of ['data-christmas-quiz','data-quiz-start','data-quiz-play','data-quiz-result','data-quiz-next','data-quiz-retry','data-present-post','data-present-start','data-present-check','data-present-undo'])
   assert.equal(count(hook+(hook.endsWith('post')||hook.endsWith('quiz')?'>':'')),1,hook);
 
-// Thirty cards, in calendar order, one per tradition, each once on the page.
+// Thirty-six cards, in calendar order, one per tradition, each once on the page.
 const cards=[...page.matchAll(/<article class="xmas-card" id="tradition-([a-z]+)">([\s\S]*?)<\/article>/g)];
 assert.deepEqual(cards.map(m=>m[1]),TRADITIONS.map(t=>t.key),'Cards in calendar order');
 for(const [t,[, ,card]] of TRADITIONS.map((t,i)=>[t,cards[i]])){
@@ -97,7 +103,7 @@ for(const [t,[, ,card]] of TRADITIONS.map((t,i)=>[t,cards[i]])){
   assert.match(card,/loading="lazy"/,t.key+': card photos load lazily');
 }
 
-// Structured data lists the same thirty stories, in the same order as the cards.
+// Structured data lists the same thirty-six stories, in the same order as the cards.
 const data=JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
 const list=data['@graph'].find(n=>n['@type']==='CollectionPage').mainEntity;
 assert.equal(list['@type'],'ItemList');
@@ -108,6 +114,7 @@ for(const [i,item] of list.itemListElement.entries())assert.ok(page.includes(`<h
 
 // All seasonal links stay in Learn and the sitemap, with or without JavaScript.
 const [learn,map]=await Promise.all([read("lib/learn-content.js"),read("sitemap.xml")]);
+assert.ok(map.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'),"Image sitemap namespace");
 for(const {slug} of TRADITIONS){
   const path="/christmas/"+slug+"/";
   assert.equal(learn.split('href="'+path+'"').length,2,path+" once in Learn");
@@ -126,6 +133,8 @@ for(const t of TRADITIONS){
   assert.ok(story.includes('property="article:published_time" content="'+article.datePublished+'"'));
   assert.ok(story.includes('property="og:image" content="'+article.image.url+'"'));
   assert.ok(story.includes('<img src="'+new URL(article.image.url).pathname+'"'));
+  const entry=map.split("<url>").find(row=>row.includes("<loc>"+article.url+"</loc>"))?.split("</url>")[0] || "";
+  assert.deepEqual([...entry.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map(m=>m[1]),[article.image.url],t.key+": sitemap has the story photo exactly once");
   assert.equal(article.image.creditText,t.author);
   assert.ok(story.includes('href="'+article.image.license+'">'+t.licence+'</a>'));
   assert.match(story,/<body class="braini-visual christmas-special christmas-reading">/);
@@ -161,5 +170,5 @@ if(process.env.JSDOM_MODULE){
   assert.equal(doc.querySelector('[data-present-play]').hidden,false,'Present Post opens');
   doc.querySelector('[data-present-gift="Bell"]').click();
   assert.equal(doc.querySelector('[data-present-place]').textContent,'Bell');
-  console.log('PASS Christmas page: site shell, games first, thirty traditions once with credits, story links back, games run.');
+  console.log('PASS Christmas page: site shell, games first, thirty-six traditions once with credits, story links back, games run.');
 }else console.log('PASS Christmas page (markup and styles; set JSDOM_MODULE to also play the games).');

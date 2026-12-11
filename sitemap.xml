@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://brainilabgames.com/</loc>
   </url>
@@ -14,122 +14,254 @@
   <url>
     <loc>https://brainilabgames.com/christmas/tio-de-nadal-catalonia/</loc>
     <lastmod>2026-12-10</lastmod>
+    <image:image>
+      <image:loc>https://brainilabgames.com/assets/images/specials/christmas-catalonia.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://brainilabgames.com/christmas/las-posadas-mexico-christmas/</loc>
     <lastmod>2026-12-10</lastmod>
+    <image:image>
+      <image:loc>https://brainilabgames.com/assets/images/specials/christmas-mexico.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://brainilabgames.com/christmas/lucia-day-sweden-christmas/</loc>
     <lastmod>2026-12-10</lastmod>
+    <image:image>
+      <image:loc>https://brainilabgames.com/assets/images/specials/christmas-sweden.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://brainilabgames.com/christmas/christmas-in-japan-chicken-cake/</loc>
     <lastmod>2026-12-10</lastmod>
+    <image:image>
+      <image:loc>https://brainilabgames.com/assets/images/specials/christmas-japan.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://brainilabgames.com/christmas/philippines-parol-giant-lantern-festival/</loc>
     <lastmod>2026-12-10</lastmod>
+    <image:image>
+      <image:loc>https://brainilabgames.com/assets/images/specials/christmas-philippines.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://brainilabgames.com/christmas/christmas-in-australia-summer-traditions/</loc>
     <lastmod>2026-12-10</lastmod>
+    <image:image>
+      <image:loc>https://brainilabgames.com/assets/images/specials/christmas-australia.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://brainilabgames.com/christmas/day-of-the-little-candles-colombia/</loc>
     <lastmod>2026-12-11</lastmod>
+    <image:image>
+      <image:loc>https://brainilabgames.com/assets/images/specials/christmas-colombia.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://brainilabgames.com/christmas/iceland-thirteen-yule-lads/</loc>
     <lastmod>2026-12-11</lastmod>
+    <image:image>
+      <image:loc>https://brainilabgames.com/assets/images/specials/christmas-iceland.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://brainilabgames.com/christmas/poland-wigilia-christmas-eve/</loc>
     <lastmod>2026-12-11</lastmod>
+    <image:image>
+      <image:loc>https://brainilabgames.com/assets/images/specials/christmas-poland.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://brainilabgames.com/christmas/junkanoo-parades-bahamas/</loc>
     <lastmod>2026-12-11</lastmod>
+    <image:image>
+      <image:loc>https://brainilabgames.com/assets/images/specials/christmas-bahamas.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://brainilabgames.com/christmas/la-befana-italy-epiphany/</loc>
     <lastmod>2026-12-11</lastmod>
+    <image:image>
+      <image:loc>https://brainilabgames.com/assets/images/specials/christmas-italy.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://brainilabgames.com/christmas/ethiopian-christmas-lalibela-genna/</loc>
     <lastmod>2026-12-11</lastmod>
+    <image:image>
+      <image:loc>https://brainilabgames.com/assets/images/specials/christmas-ethiopia.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://brainilabgames.com/christmas/mari-lwyd-wales-christmas/</loc>
     <lastmod>2026-12-11</lastmod>
+    <image:image>
+      <image:loc>https://brainilabgames.com/assets/images/specials/christmas-wales.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://brainilabgames.com/christmas/mummering-newfoundland-labrador/</loc>
     <lastmod>2026-12-11</lastmod>
+    <image:image>
+      <image:loc>https://brainilabgames.com/assets/images/specials/christmas-canada.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://brainilabgames.com/christmas/didukh-ukrainian-christmas-sheaf/</loc>
     <lastmod>2026-12-11</lastmod>
+    <image:image>
+      <image:loc>https://brainilabgames.com/assets/images/specials/christmas-ukraine.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://brainilabgames.com/christmas/turku-finland-christmas-peace/</loc>
     <lastmod>2026-12-11</lastmod>
+    <image:image>
+      <image:loc>https://brainilabgames.com/assets/images/specials/christmas-finland.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://brainilabgames.com/christmas/colindat-christmas-romania-moldova/</loc>
     <lastmod>2026-12-11</lastmod>
+    <image:image>
+      <image:loc>https://brainilabgames.com/assets/images/specials/christmas-colindat.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://brainilabgames.com/christmas/pohutukawa-new-zealand-christmas-tree/</loc>
     <lastmod>2026-12-11</lastmod>
+    <image:image>
+      <image:loc>https://brainilabgames.com/assets/images/specials/christmas-newzealand.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://brainilabgames.com/christmas/christmas-ghana-takoradi-ankos-festival/</loc>
     <lastmod>2026-12-11</lastmod>
+    <image:image>
+      <image:loc>https://brainilabgames.com/assets/images/specials/christmas-ghana.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://brainilabgames.com/christmas/goan-christmas-sweets-kuswar/</loc>
     <lastmod>2026-12-11</lastmod>
+    <image:image>
+      <image:loc>https://brainilabgames.com/assets/images/specials/christmas-goa.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://brainilabgames.com/christmas/greek-christmas-boat-karavaki/</loc>
     <lastmod>2026-12-11</lastmod>
+    <image:image>
+      <image:loc>https://brainilabgames.com/assets/images/specials/christmas-greece.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://brainilabgames.com/christmas/puerto-rico-christmas-parranda/</loc>
     <lastmod>2026-12-11</lastmod>
+    <image:image>
+      <image:loc>https://brainilabgames.com/assets/images/specials/christmas-puertorico.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://brainilabgames.com/christmas/krampus-austria-st-nicholas/</loc>
     <lastmod>2026-12-11</lastmod>
+    <image:image>
+      <image:loc>https://brainilabgames.com/assets/images/specials/christmas-austria.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://brainilabgames.com/christmas/quema-del-diablo-guatemala-december/</loc>
     <lastmod>2026-12-11</lastmod>
+    <image:image>
+      <image:loc>https://brainilabgames.com/assets/images/specials/christmas-guatemala.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://brainilabgames.com/christmas/trafalgar-square-christmas-tree-norway/</loc>
     <lastmod>2026-12-11</lastmod>
+    <image:image>
+      <image:loc>https://brainilabgames.com/assets/images/specials/christmas-norway.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://brainilabgames.com/christmas/santurantikuy-cusco-christmas-market/</loc>
     <lastmod>2026-12-11</lastmod>
+    <image:image>
+      <image:loc>https://brainilabgames.com/assets/images/specials/christmas-peru.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://brainilabgames.com/christmas/venezuelan-christmas-hallacas-banana-leaves/</loc>
     <lastmod>2026-12-11</lastmod>
+    <image:image>
+      <image:loc>https://brainilabgames.com/assets/images/specials/christmas-venezuela.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://brainilabgames.com/christmas/albuquerque-luminarias-new-mexico-farolitos/</loc>
     <lastmod>2026-12-11</lastmod>
+    <image:image>
+      <image:loc>https://brainilabgames.com/assets/images/specials/christmas-newmexico.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://brainilabgames.com/christmas/risalamande-danish-christmas-almond/</loc>
     <lastmod>2026-12-11</lastmod>
+    <image:image>
+      <image:loc>https://brainilabgames.com/assets/images/specials/christmas-denmark.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://brainilabgames.com/christmas/why-coptic-christmas-january-7-egypt/</loc>
     <lastmod>2026-12-11</lastmod>
+    <image:image>
+      <image:loc>https://brainilabgames.com/assets/images/specials/christmas-egypt.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://brainilabgames.com/christmas/natal-luz-gramado-christmas-lights/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <image:image>
+      <image:loc>https://brainilabgames.com/assets/images/specials/christmas-brazil.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://brainilabgames.com/christmas/orchard-road-christmas-lights-singapore/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <image:image>
+      <image:loc>https://brainilabgames.com/assets/images/specials/christmas-singapore.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://brainilabgames.com/christmas/dresden-christmas-market-arch-pyramid/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <image:image>
+      <image:loc>https://brainilabgames.com/assets/images/specials/christmas-germany.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://brainilabgames.com/christmas/jamaican-christmas-sorrel-drink/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <image:image>
+      <image:loc>https://brainilabgames.com/assets/images/specials/christmas-jamaica.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://brainilabgames.com/christmas/night-of-the-radishes-oaxaca/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <image:image>
+      <image:loc>https://brainilabgames.com/assets/images/specials/christmas-oaxaca.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://brainilabgames.com/christmas/bolo-rei-portuguese-christmas-cake/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <image:image>
+      <image:loc>https://brainilabgames.com/assets/images/specials/christmas-portugal.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://brainilabgames.com/games/</loc>
