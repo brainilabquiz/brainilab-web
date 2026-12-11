@@ -6,11 +6,14 @@
   <title>Christmas around the world · Quiz, games and traditions | BrainiLab</title>
   <meta name="description" content="Play a Christmas quiz and daily gift puzzle, explore six festive traditions and browse photos from Catalonia, Mexico, Sweden, Japan, the Philippines and Australia.">
   <meta name="robots" content="index,follow,max-image-preview:large">
-  <meta name="theme-color" content="#12392e">
+  <meta name="theme-color" content="#34327f">
   <link rel="canonical" href="https://brainilabgames.com/christmas/">
   <link rel="icon" href="/assets/brand/iso-multicolor.png">
   <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/mobile.css">
+  <link rel="stylesheet" href="/assets/css/visual-system.css">
   <link rel="stylesheet" href="/assets/css/christmas.css">
+  <link href="//wvgcdlxebbybthyuajgb.supabase.co" rel="dns-prefetch">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Christmas around the world">
   <meta property="og:site_name" content="BrainiLab">
@@ -38,7 +41,15 @@
             "caption": "Wrapped Christmas presents next to a brass star and an evergreen branch"
           },
           "isPartOf": {"@type": "WebSite", "name": "BrainiLab", "url": "https://brainilabgames.com/"},
-          "breadcrumb": {"@id": "https://brainilabgames.com/christmas/#breadcrumbs"}
+          "breadcrumb": {"@id": "https://brainilabgames.com/christmas/#breadcrumbs"},
+          "mainEntity": {"@type": "ItemList", "name": "Six Christmas traditions", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "url": "https://brainilabgames.com/christmas/lucia-day-sweden-christmas/", "name": "Lucia’s candlelit procession"},
+            {"@type": "ListItem", "position": 2, "url": "https://brainilabgames.com/christmas/las-posadas-mexico-christmas/", "name": "A procession looking for an inn"},
+            {"@type": "ListItem", "position": 3, "url": "https://brainilabgames.com/christmas/tio-de-nadal-catalonia/", "name": "A log that brings sweets"},
+            {"@type": "ListItem", "position": 4, "url": "https://brainilabgames.com/christmas/philippines-parol-giant-lantern-festival/", "name": "The giant lanterns of Pampanga"},
+            {"@type": "ListItem", "position": 5, "url": "https://brainilabgames.com/christmas/christmas-in-japan-chicken-cake/", "name": "City lights, cake and fried chicken"},
+            {"@type": "ListItem", "position": 6, "url": "https://brainilabgames.com/christmas/christmas-in-australia-summer-traditions/", "name": "Christmas in the summer sun"}
+          ]}
         },
         {
           "@type": "BreadcrumbList",
@@ -51,15 +62,25 @@
       ]
     }
   </script>
+  <script defer src="/assets/js/consent.bundle.js"></script>
+  <script defer src="/assets/js/shell.bundle.js"></script>
   <script defer src="/assets/js/christmas.js"></script>
 </head>
-<body class="christmas-special">
+<body class="braini-visual christmas-special">
   <a class="content-skip" href="#main-content">Skip to main content</a>
-  <header class="xmas-header"><div class="xmas-wrap">
-    <a href="/" aria-label="BrainiLab home"><img src="/assets/brand/brainilab-logo-200.webp" width="200" height="68" alt="BrainiLab"></a>
-    <nav aria-label="Main navigation"><a href="/games/">Games</a><a href="/daily-quiz/">Daily</a><a href="/learn/">Learn</a></nav>
-  </div></header>
-  <main id="main-content" class="xmas-wrap" tabindex="-1">
+<header class="topbar">
+<div class="wrap nav">
+<a aria-label="BrainiLab home" class="brand" href="/"><picture><source srcset="/assets/brand/brainilab-logo-200.webp 200w, /assets/brand/brainilab-logo.webp 450w" sizes="(max-width: 600px) 100px, 160px" type="image/webp"/><img alt="BrainiLab" decoding="async" height="153" loading="eager" src="/assets/brand/brainilab-logo.png" width="450"/></picture></a>
+<nav aria-label="Main navigation" class="links" id="mainNav"><a href="/games/">Games</a><a href="/daily-quiz/">Daily</a><a href="/learn/">Learn</a><a href="/rankings/">Rankings</a><a href="/groups/">Groups</a></nav>
+<div class="nav-right">
+<div class="streak">🔥 <span data-player-streak="">0</span></div>
+<a aria-label="Suggestions" class="help-dot" href="/suggestions/">?</a>
+<a aria-label="My BrainiLab" class="avatar" href="/profile/">B</a>
+<button aria-controls="mainNav" aria-expanded="false" aria-label="Open navigation menu" class="mobile-menu" data-mobile-menu="" type="button">Menu</button>
+</div>
+</div>
+</header>
+  <main id="main-content" class="wrap xmas-page" tabindex="-1">
     <nav class="xmas-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><span aria-current="page">Christmas around the world</span></nav>
     <header class="xmas-hero">
       <span class="xmas-lights" aria-hidden="true"></span>
@@ -67,16 +88,10 @@
         <p class="xmas-kicker">BrainiLab Christmas special</p>
         <h1>Christmas around the world</h1>
         <p class="xmas-lede">A gift-giving log, a summer Christmas and lights big enough for a whole town. Explore six festive traditions, then put your Christmas knowledge to the test.</p>
-        <div class="xmas-actions"><a class="xmas-button" href="#christmas-games">Play the Christmas games <span aria-hidden="true">→</span></a><a class="xmas-button xmas-ghost" href="#christmas-photos">See the photos</a></div>
+        <div class="xmas-actions"><a class="xmas-button" href="#christmas-games">Play the Christmas games <span aria-hidden="true">→</span></a><a class="xmas-button xmas-ghost" href="#christmas-traditions">Explore six traditions</a></div>
       </div>
       <picture><img src="/assets/images/specials/christmas-evergreen.webp" srcset="/assets/images/specials/christmas-evergreen-small.webp 600w, /assets/images/specials/christmas-evergreen.webp 1200w" sizes="(max-width:720px) calc(100vw - 32px), (max-width:1210px) 52vw, 612px" width="1200" height="800" fetchpriority="high" decoding="async" alt="Wrapped Christmas presents next to a brass star and an evergreen branch"></picture>
     </header>
-    <nav class="xmas-nav" aria-label="Christmas sections">
-      <a href="#christmas-games">Games</a>
-      <a href="#christmas-calendar">Compare traditions</a>
-      <a href="#christmas-traditions">Read the stories</a>
-      <a href="#christmas-photos">Photo gallery</a>
-    </nav>
 
     <section class="xmas-section" id="christmas-games" aria-labelledby="christmas-games-title">
       <div class="xmas-section-heading"><h2 id="christmas-games-title">Play the Christmas games</h2><p>Play at your own pace. Both games are free and open without an account.</p></div>
@@ -142,143 +157,106 @@
       </div>
     </section>
 
-    <section class="xmas-section" id="christmas-calendar" aria-labelledby="christmas-calendar-title" tabindex="-1">
-      <div class="xmas-section-heading">
-        <h2 id="christmas-calendar-title">When Christmas traditions happen</h2>
-        <p>Some celebrations have a fixed date. Others unfold over several days or vary by family and town.</p>
-      </div>
-      <dl class="xmas-calendar">
-        <div>
-          <dt><a href="/christmas/lucia-day-sweden-christmas/">Sweden <span aria-hidden="true">→</span></a></dt>
-          <dd><strong>13 December</strong> Lucia processions bring singing and candlelight into the darkest part of the year.</dd>
-        </div>
-        <div>
-          <dt><a href="/christmas/las-posadas-mexico-christmas/">Mexico <span aria-hidden="true">→</span></a></dt>
-          <dd><strong>16–24 December</strong> Las Posadas take place over nine evenings. Many gatherings end with food, songs or a piñata.</dd>
-        </div>
-        <div>
-          <dt><a href="/christmas/tio-de-nadal-catalonia/">Catalonia <span aria-hidden="true">→</span></a></dt>
-          <dd><strong>In the days before Christmas</strong> Children may feed and cover the Tió. Families choose when to sing and find the treats.</dd>
-        </div>
-        <div>
-          <dt><a href="/christmas/philippines-parol-giant-lantern-festival/">Philippines <span aria-hidden="true">→</span></a></dt>
-          <dd><strong>December</strong> In San Fernando, neighbourhood teams light up their giant parol lanterns at the local festival.</dd>
-        </div>
-        <div>
-          <dt><a href="/christmas/christmas-in-japan-chicken-cake/">Japan <span aria-hidden="true">→</span></a></dt>
-          <dd><strong>Christmas season</strong> City illuminations draw people out in the evening, and some share fried chicken or strawberry cake.</dd>
-        </div>
-        <div>
-          <dt><a href="/christmas/christmas-in-australia-summer-traditions/">Australia <span aria-hidden="true">→</span></a></dt>
-          <dd><strong>Christmas Eve and Christmas Day</strong> Melbourne has an open-air carol concert on Christmas Eve. Some families spend Christmas Day at the beach.</dd>
-        </div>
-      </dl>
-    </section>
-
-    <section class="xmas-section" id="christmas-traditions" aria-labelledby="christmas-traditions-title">
-      <div class="xmas-section-heading"><h2 id="christmas-traditions-title">Six ways to celebrate</h2><p>Meet a few of the ways communities mark the season, from a doorstep song to an outdoor Christmas lunch.</p></div>
-      <div class="xmas-grid">
-        <section class="xmas-tradition" aria-labelledby="tradition-catalonia">
-          <p class="xmas-kicker">Catalonia, Spain</p>
-          <h3 id="tradition-catalonia">A log that brings sweets</h3>
-          <p>In Catalonia, the Tió de Nadal is a log that children look after before Christmas. During the celebration they sing, tap the log and find sweets or small gifts beneath its blanket.</p>
-          <a href="/christmas/tio-de-nadal-catalonia/">Read the Catalonia story<span aria-hidden="true">&nbsp;→</span></a>
-        </section>
-        <section class="xmas-tradition" aria-labelledby="tradition-mexico">
-          <p class="xmas-kicker">Mexico</p>
-          <h3 id="tradition-mexico">A procession looking for an inn</h3>
-          <p>Las Posadas are gatherings from 16 to 24 December that recall Mary and Joseph looking for a place to stay. Many celebrations end with songs, food or a piñata.</p>
-          <a href="/christmas/las-posadas-mexico-christmas/">Read the Mexico story<span aria-hidden="true">&nbsp;→</span></a>
-        </section>
-        <section class="xmas-tradition" aria-labelledby="tradition-sweden">
-          <p class="xmas-kicker">Sweden</p>
-          <h3 id="tradition-sweden">Lucia’s candlelit procession</h3>
-          <p>Sweden celebrates Lucia on 13 December. A candlelit procession led by Lucia, singing and saffron buns are familiar parts of the tradition.</p>
-          <a href="/christmas/lucia-day-sweden-christmas/">Read the Sweden story<span aria-hidden="true">&nbsp;→</span></a>
-        </section>
-        <section class="xmas-tradition" aria-labelledby="tradition-japan">
-          <p class="xmas-kicker">Japan</p>
-          <h3 id="tradition-japan">City lights, cake and fried chicken</h3>
-          <p>In Japan, seasonal light displays, strawberry shortcake and fried chicken are familiar parts of Christmas. A national restaurant campaign helped make fried chicken a holiday meal.</p>
-          <a href="/christmas/christmas-in-japan-chicken-cake/">Read the Japan story<span aria-hidden="true">&nbsp;→</span></a>
-        </section>
-        <section class="xmas-tradition" aria-labelledby="tradition-philippines">
-          <p class="xmas-kicker">Philippines</p>
-          <h3 id="tradition-philippines">The giant lanterns of Pampanga</h3>
-          <p>A parol is a Filipino Christmas lantern, often shaped like a star. In San Fernando, teams from different communities make giant illuminated lanterns for a December festival.</p>
-          <a href="/christmas/philippines-parol-giant-lantern-festival/">Read the Philippines story<span aria-hidden="true">&nbsp;→</span></a>
-        </section>
-        <section class="xmas-tradition" aria-labelledby="tradition-australia">
-          <p class="xmas-kicker">Australia</p>
-          <h3 id="tradition-australia">Christmas in the summer sun</h3>
-          <p>December is summer in Australia. Some families take Christmas outdoors with seafood, a barbecue or a beach visit. Communities also gather for open-air carol singing.</p>
-          <a href="/christmas/christmas-in-australia-summer-traditions/">Read the Australia story<span aria-hidden="true">&nbsp;→</span></a>
-        </section>
-      </div>
-    </section>
-
-    <section class="xmas-section" id="christmas-photos" aria-labelledby="christmas-photos-title">
-      <div class="xmas-section-heading"><h2 id="christmas-photos-title">Christmas in photos</h2><p>Select a photograph to see it larger. Every image has a credit and a link to the original.</p></div>
-      <div class="xmas-grid">
-        <figure class="xmas-photo" id="photo-catalonia">
-          <a href="/assets/images/specials/christmas-catalonia.webp" aria-label="Open larger photo from Catalonia, Spain">
-            <img src="/assets/images/specials/christmas-catalonia-small.webp" srcset="/assets/images/specials/christmas-catalonia-small.webp 520w, /assets/images/specials/christmas-catalonia.webp 1024w" sizes="(max-width:620px) calc(100vw - 32px), (max-width:960px) 47vw, 385px" width="1024" height="768" loading="lazy" decoding="async" alt="A decorated Christmas log with a painted face, wearing a red cap">
+    <section class="xmas-section" id="christmas-traditions" aria-labelledby="christmas-traditions-title" tabindex="-1">
+      <div class="xmas-section-heading"><h2 id="christmas-traditions-title">Six traditions, in calendar order</h2><p>From a candlelit procession on 13 December to a Christmas Day at the beach. Each story lists its sources.</p></div>
+      <div class="xmas-cards">
+        <article class="xmas-card" id="tradition-sweden">
+          <a class="xmas-card-link" href="/christmas/lucia-day-sweden-christmas/" aria-labelledby="tradition-sweden-title tradition-sweden-more">
+            <span class="xmas-card-photo"><img src="/assets/images/specials/christmas-sweden-small.webp" srcset="/assets/images/specials/christmas-sweden-small.webp 443w, /assets/images/specials/christmas-sweden.webp 683w" sizes="(max-width:640px) 108px, (max-width:1000px) 46vw, 370px" width="683" height="956" loading="lazy" decoding="async" alt="People in white robes carrying candles in a Swedish Lucia procession"></span>
+            <span class="xmas-card-body">
+              <span class="xmas-date">13 December</span>
+              <span class="xmas-country">Sweden</span>
+              <h3 id="tradition-sweden-title">Lucia’s candlelit procession</h3>
+              <span class="xmas-card-text">Sweden celebrates Lucia on 13 December. A candlelit procession led by Lucia, singing and saffron buns are familiar parts of the tradition.</span>
+              <span class="xmas-card-more" id="tradition-sweden-more">Read the story <span aria-hidden="true">→</span></span>
+            </span>
           </a>
-          <figcaption><strong>Catalonia, Spain</strong>A Tió de Nadal with a red cap and a painted face.
-            <span class="xmas-credit"><a href="https://commons.wikimedia.org/wiki/File:El_Caga_Ti%C3%B3.jpg">Adrià Barbeiro</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · Resized WebP</span>
-            <a class="xmas-photo-reading" href="/christmas/tio-de-nadal-catalonia/">A log that brings sweets <span aria-hidden="true">→</span></a>
-          </figcaption>
-        </figure>
-        <figure class="xmas-photo" id="photo-mexico">
-          <a href="/assets/images/specials/christmas-mexico.webp" aria-label="Open larger photo from Mexico">
-            <img src="/assets/images/specials/christmas-mexico-small.webp" srcset="/assets/images/specials/christmas-mexico-small.webp 404w, /assets/images/specials/christmas-mexico.webp 729w" sizes="(max-width:620px) calc(100vw - 32px), (max-width:960px) 47vw, 385px" width="729" height="1120" loading="lazy" decoding="async" alt="A star-shaped piñata suspended above children at a Las Posadas celebration in Oaxaca">
+          <p class="xmas-credit">Photo: A Lucia procession in Sweden on 13 December 2007. <a href="https://commons.wikimedia.org/wiki/File:Lucia_procession.jpg">Fredrik Magnusson</a> · <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a> · Resized WebP</p>
+        </article>
+        <article class="xmas-card" id="tradition-mexico">
+          <a class="xmas-card-link" href="/christmas/las-posadas-mexico-christmas/" aria-labelledby="tradition-mexico-title tradition-mexico-more">
+            <span class="xmas-card-photo"><img src="/assets/images/specials/christmas-mexico-small.webp" srcset="/assets/images/specials/christmas-mexico-small.webp 404w, /assets/images/specials/christmas-mexico.webp 729w" sizes="(max-width:640px) 108px, (max-width:1000px) 46vw, 370px" width="729" height="1120" loading="lazy" decoding="async" alt="A star-shaped piñata suspended above children at a Las Posadas celebration in Oaxaca"></span>
+            <span class="xmas-card-body">
+              <span class="xmas-date">16–24 December</span>
+              <span class="xmas-country">Mexico</span>
+              <h3 id="tradition-mexico-title">A procession looking for an inn</h3>
+              <span class="xmas-card-text">Las Posadas are gatherings from 16 to 24 December that recall Mary and Joseph looking for a place to stay. Many celebrations end with songs, food or a piñata.</span>
+              <span class="xmas-card-more" id="tradition-mexico-more">Read the story <span aria-hidden="true">→</span></span>
+            </span>
           </a>
-          <figcaption><strong>Mexico</strong>Children gather beneath a piñata during Las Posadas in Oaxaca.
-            <span class="xmas-credit"><a href="https://commons.wikimedia.org/wiki/File:Las_Posadas_Pinata.jpg">Nsaum75 at en.wikipedia</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a> · Resized WebP</span>
-            <a class="xmas-photo-reading" href="/christmas/las-posadas-mexico-christmas/">A procession looking for an inn <span aria-hidden="true">→</span></a>
-          </figcaption>
-        </figure>
-        <figure class="xmas-photo" id="photo-sweden">
-          <a href="/assets/images/specials/christmas-sweden.webp" aria-label="Open larger photo from Sweden">
-            <img src="/assets/images/specials/christmas-sweden-small.webp" srcset="/assets/images/specials/christmas-sweden-small.webp 443w, /assets/images/specials/christmas-sweden.webp 683w" sizes="(max-width:620px) calc(100vw - 32px), (max-width:960px) 47vw, 385px" width="683" height="956" loading="lazy" decoding="async" alt="People in white robes carrying candles in a Swedish Lucia procession">
+          <p class="xmas-credit">Photo: Children gather beneath a piñata during Las Posadas in Oaxaca. <a href="https://commons.wikimedia.org/wiki/File:Las_Posadas_Pinata.jpg">Nsaum75 at en.wikipedia</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a> · Resized WebP</p>
+        </article>
+        <article class="xmas-card" id="tradition-catalonia">
+          <a class="xmas-card-link" href="/christmas/tio-de-nadal-catalonia/" aria-labelledby="tradition-catalonia-title tradition-catalonia-more">
+            <span class="xmas-card-photo"><img src="/assets/images/specials/christmas-catalonia-small.webp" srcset="/assets/images/specials/christmas-catalonia-small.webp 520w, /assets/images/specials/christmas-catalonia.webp 1024w" sizes="(max-width:640px) 108px, (max-width:1000px) 46vw, 370px" width="1024" height="768" loading="lazy" decoding="async" alt="A decorated Christmas log with a painted face, wearing a red cap"></span>
+            <span class="xmas-card-body">
+              <span class="xmas-date">In the days before Christmas</span>
+              <span class="xmas-country">Catalonia, Spain</span>
+              <h3 id="tradition-catalonia-title">A log that brings sweets</h3>
+              <span class="xmas-card-text">In Catalonia, the Tió de Nadal is a log that children look after before Christmas. During the celebration they sing, tap the log and find sweets or small gifts beneath its blanket.</span>
+              <span class="xmas-card-more" id="tradition-catalonia-more">Read the story <span aria-hidden="true">→</span></span>
+            </span>
           </a>
-          <figcaption><strong>Sweden</strong>A Lucia procession in Sweden on 13 December 2007.
-            <span class="xmas-credit"><a href="https://commons.wikimedia.org/wiki/File:Lucia_procession.jpg">Fredrik Magnusson</a> · <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a> · Resized WebP</span>
-            <a class="xmas-photo-reading" href="/christmas/lucia-day-sweden-christmas/">Lucia’s candlelit procession <span aria-hidden="true">→</span></a>
-          </figcaption>
-        </figure>
-        <figure class="xmas-photo" id="photo-japan">
-          <a href="/assets/images/specials/christmas-japan.webp" aria-label="Open larger photo from Japan">
-            <img src="/assets/images/specials/christmas-japan-small.webp" srcset="/assets/images/specials/christmas-japan-small.webp 520w, /assets/images/specials/christmas-japan.webp 640w" sizes="(max-width:620px) calc(100vw - 32px), (max-width:960px) 47vw, 385px" width="640" height="480" loading="lazy" decoding="async" alt="Trees lit with strings of warm lights along Marunouchi in Tokyo">
+          <p class="xmas-credit">Photo: A Tió de Nadal with a red cap and a painted face. <a href="https://commons.wikimedia.org/wiki/File:El_Caga_Ti%C3%B3.jpg">Adrià Barbeiro</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · Resized WebP</p>
+        </article>
+        <article class="xmas-card" id="tradition-philippines">
+          <a class="xmas-card-link" href="/christmas/philippines-parol-giant-lantern-festival/" aria-labelledby="tradition-philippines-title tradition-philippines-more">
+            <span class="xmas-card-photo"><img src="/assets/images/specials/christmas-philippines-small.webp" srcset="/assets/images/specials/christmas-philippines-small.webp 520w, /assets/images/specials/christmas-philippines.webp 1120w" sizes="(max-width:640px) 108px, (max-width:1000px) 46vw, 370px" width="1120" height="840" loading="lazy" decoding="async" alt="A round lantern with rings of bright red, green and gold lights"></span>
+            <span class="xmas-card-body">
+              <span class="xmas-date">December</span>
+              <span class="xmas-country">Philippines</span>
+              <h3 id="tradition-philippines-title">The giant lanterns of Pampanga</h3>
+              <span class="xmas-card-text">A parol is a Filipino Christmas lantern, often shaped like a star. In San Fernando, teams from different communities make giant illuminated lanterns for a December festival.</span>
+              <span class="xmas-card-more" id="tradition-philippines-more">Read the story <span aria-hidden="true">→</span></span>
+            </span>
           </a>
-          <figcaption><strong>Japan</strong>Seasonal lights along a street in Tokyo’s Marunouchi district.
-            <span class="xmas-credit"><a href="https://commons.wikimedia.org/wiki/File:Marunouchi_Illumination,_Chiyoda,_Tokyo,_Japan.JPG">Shoestring</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en">CC BY-SA 4.0</a> · Resized WebP</span>
-            <a class="xmas-photo-reading" href="/christmas/christmas-in-japan-chicken-cake/">City lights, cake and fried chicken <span aria-hidden="true">→</span></a>
-          </figcaption>
-        </figure>
-        <figure class="xmas-photo" id="photo-philippines">
-          <a href="/assets/images/specials/christmas-philippines.webp" aria-label="Open larger photo from Philippines">
-            <img src="/assets/images/specials/christmas-philippines-small.webp" srcset="/assets/images/specials/christmas-philippines-small.webp 520w, /assets/images/specials/christmas-philippines.webp 1120w" sizes="(max-width:620px) calc(100vw - 32px), (max-width:960px) 47vw, 385px" width="1120" height="840" loading="lazy" decoding="async" alt="A round lantern with rings of bright red, green and gold lights">
+          <p class="xmas-credit">Photo: A giant lantern at the 2012 festival in San Fernando, Pampanga. <a href="https://commons.wikimedia.org/wiki/File:GLFjf1388_09.JPG">Ramon FVelasquez</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a> · Resized WebP</p>
+        </article>
+        <article class="xmas-card" id="tradition-japan">
+          <a class="xmas-card-link" href="/christmas/christmas-in-japan-chicken-cake/" aria-labelledby="tradition-japan-title tradition-japan-more">
+            <span class="xmas-card-photo"><img src="/assets/images/specials/christmas-japan-small.webp" srcset="/assets/images/specials/christmas-japan-small.webp 520w, /assets/images/specials/christmas-japan.webp 640w" sizes="(max-width:640px) 108px, (max-width:1000px) 46vw, 370px" width="640" height="480" loading="lazy" decoding="async" alt="Trees lit with strings of warm lights along Marunouchi in Tokyo"></span>
+            <span class="xmas-card-body">
+              <span class="xmas-date">Christmas season</span>
+              <span class="xmas-country">Japan</span>
+              <h3 id="tradition-japan-title">City lights, cake and fried chicken</h3>
+              <span class="xmas-card-text">In Japan, seasonal light displays, strawberry shortcake and fried chicken are familiar parts of Christmas. A national restaurant campaign helped make fried chicken a holiday meal.</span>
+              <span class="xmas-card-more" id="tradition-japan-more">Read the story <span aria-hidden="true">→</span></span>
+            </span>
           </a>
-          <figcaption><strong>Philippines</strong>A giant lantern at the 2012 festival in San Fernando, Pampanga.
-            <span class="xmas-credit"><a href="https://commons.wikimedia.org/wiki/File:GLFjf1388_09.JPG">Ramon FVelasquez</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a> · Resized WebP</span>
-            <a class="xmas-photo-reading" href="/christmas/philippines-parol-giant-lantern-festival/">The giant lanterns of Pampanga <span aria-hidden="true">→</span></a>
-          </figcaption>
-        </figure>
-        <figure class="xmas-photo" id="photo-australia">
-          <a href="/assets/images/specials/christmas-australia.webp" aria-label="Open larger photo from Australia">
-            <img src="/assets/images/specials/christmas-australia-small.webp" srcset="/assets/images/specials/christmas-australia-small.webp 465w, /assets/images/specials/christmas-australia.webp 840w" sizes="(max-width:620px) calc(100vw - 32px), (max-width:960px) 47vw, 385px" width="840" height="1120" loading="lazy" decoding="async" alt="Tall decorated Christmas tree in Martin Place, Sydney, surrounded by city buildings">
+          <p class="xmas-credit">Photo: Seasonal lights along a street in Tokyo’s Marunouchi district. <a href="https://commons.wikimedia.org/wiki/File:Marunouchi_Illumination,_Chiyoda,_Tokyo,_Japan.JPG">Shoestring</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en">CC BY-SA 4.0</a> · Resized WebP</p>
+        </article>
+        <article class="xmas-card" id="tradition-australia">
+          <a class="xmas-card-link" href="/christmas/christmas-in-australia-summer-traditions/" aria-labelledby="tradition-australia-title tradition-australia-more">
+            <span class="xmas-card-photo"><img src="/assets/images/specials/christmas-australia-small.webp" srcset="/assets/images/specials/christmas-australia-small.webp 465w, /assets/images/specials/christmas-australia.webp 840w" sizes="(max-width:640px) 108px, (max-width:1000px) 46vw, 370px" width="840" height="1120" loading="lazy" decoding="async" alt="Tall decorated Christmas tree in Martin Place, Sydney, surrounded by city buildings"></span>
+            <span class="xmas-card-body">
+              <span class="xmas-date">Christmas Eve and Christmas Day</span>
+              <span class="xmas-country">Australia</span>
+              <h3 id="tradition-australia-title">Christmas in the summer sun</h3>
+              <span class="xmas-card-text">December is summer in Australia. Some families take Christmas outdoors with seafood, a barbecue or a beach visit. Communities also gather for open-air carol singing.</span>
+              <span class="xmas-card-more" id="tradition-australia-more">Read the story <span aria-hidden="true">→</span></span>
+            </span>
           </a>
-          <figcaption><strong>Australia</strong>The outdoor Christmas tree at Martin Place in Sydney, December 2024.
-            <span class="xmas-credit"><a href="https://commons.wikimedia.org/wiki/File:Christmas_tree_at_Martin_Place,_Sydney.jpg">Aksu0129</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a> · Resized WebP</span>
-            <a class="xmas-photo-reading" href="/christmas/christmas-in-australia-summer-traditions/">Christmas in the summer sun <span aria-hidden="true">→</span></a>
-          </figcaption>
-        </figure>
+          <p class="xmas-credit">Photo: The outdoor Christmas tree at Martin Place in Sydney, December 2024. <a href="https://commons.wikimedia.org/wiki/File:Christmas_tree_at_Martin_Place,_Sydney.jpg">Aksu0129</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a> · Resized WebP</p>
+        </article>
       </div>
     </section>
   </main>
-  <footer class="xmas-footer"><div class="xmas-wrap">
-    <a href="/">BrainiLab home</a><a href="/games/">More games</a><a href="/learn/">Explore Learn</a><a href="/suggestions/">Contact and corrections</a>
-  </div></footer>
+<footer class="footer">
+<div class="wrap footer-grid">
+<div>
+<picture><source srcset="/assets/brand/brainilab-logo-200.webp 200w, /assets/brand/brainilab-logo.webp 450w" sizes="(max-width: 600px) 100px, 160px" type="image/webp"/><img alt="BrainiLab" class="footer-logo" decoding="async" height="153" loading="lazy" src="/assets/brand/brainilab-logo.png" width="450"/></picture>
+<div class="footer-copy">Free quiz games, daily challenges and knowledge content from BrainiLab.</div>
+<div class="footer-links"><a href="/daily-quiz/">Today’s Daily</a><a href="/games/">Games</a><a href="/learn/">Learn</a><a href="/learn/paths/">Academy</a><a href="/rankings/">Rankings</a><a href="/groups/">Groups</a><a href="/profile/?section=progress">My progress</a><a href="/about/">About us</a><a href="/privacy/">Privacy</a><a href="/cookies/">Cookies</a></div>
+</div>
+<div>
+<div class="socials">
+<a class="social-link" href="https://www.youtube.com/@BrainiLab" rel="me noopener noreferrer" target="_blank"><span class="social-dot youtube">▶</span>YouTube</a>
+<a class="social-link" href="https://www.instagram.com/brainilab/" rel="me noopener noreferrer" target="_blank"><span class="social-dot instagram">◎</span>Instagram</a>
+</div>
+<div class="footer-copy" style="margin-top:12px">Follow BrainiLab across platforms.</div>
+</div>
+</div>
+<div class="wrap footer-contact"><a data-contact-link href="/suggestions/">Contact &amp; corrections</a> · <a href="/cookies/#privacy-choices" data-manage-privacy>Manage privacy</a></div></footer>
+<div class="toast">Done</div>
 </body>
 </html>
