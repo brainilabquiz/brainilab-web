@@ -26,9 +26,9 @@ function shell(html,label){
   assert.equal(html.split('<footer class="footer">').length,2,label+': one site footer');
   assert.match(html,/data-manage-privacy/,label+': privacy choices in the footer');
   for(const sheet of ['site.css','mobile.css','visual-system.css','christmas.css'])
-    assert.match(html,new RegExp(`<link rel="stylesheet" href="/assets/css/${sheet.replace('.','\\.')}">`),label+': '+sheet);
+    assert.ok(html.includes(`<link rel="stylesheet" href="/assets/css/${sheet}">`),label+': '+sheet);
   assert.ok(html.indexOf('visual-system.css')<html.indexOf('christmas.css'),label+': Christmas styles load after the visual system');
-  for(const bundle of ['consent.bundle.js','shell.bundle.js'])assert.match(html,new RegExp(`<script defer src="/assets/js/${bundle.replace(/\./g,'\\.')}"></script>`),label+': '+bundle);
+  for(const bundle of ['consent.bundle.js','shell.bundle.js'])assert.ok(html.includes(`<script defer src="/assets/js/${bundle}"></script>`),label+': '+bundle);
   assert.match(html,/<meta name="theme-color" content="#34327f">/,label+': brand theme colour');
   assert.doesNotMatch(html,/xmas-header|xmas-footer|xmas-wrap|#12392e/,label+': no separate Christmas header, footer or old green');
   assert.doesNotMatch(html,/#photo-|#christmas-photos|#christmas-calendar/,label+': no links to the removed photo gallery or calendar');
