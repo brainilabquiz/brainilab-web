@@ -11,7 +11,7 @@ const home=lf(readFileSync('index.html','utf8'));
 const cover={src:'/assets/images/learn/a.webp',thumbnail:'/assets/images/learn/a-thumb.webp',small:'/assets/images/learn/a-small.webp',position:30,alt:''};
 const articles=Array.from({length:342},(_,i)=>({slug:`a${i}`,title:`Article ${i} <b>`,topic:'Science & nature',minutes:3,publishedAt:new Date(Date.UTC(2026,0,1)+i*864e5).toISOString(),cover}));
 const facts=homeFacts(articles,[]);
-assert.match(facts,/<strong>19<\/strong><span>games and quizzes<\/span>/,'counts the 19 games and quizzes, not the Daily entry');
+assert.match(facts,/<strong>20<\/strong><span>games and quizzes<\/span>/,'counts the 20 games and quizzes, not the Daily entry');
 assert.match(facts,/<strong>340\+<\/strong><span>curious reads<\/span>/,'reads are rounded down to the nearest ten');
 assert.doesNotMatch(facts,/course/,'no course count without ready courses');
 const reads=homeMoreReads(articles);

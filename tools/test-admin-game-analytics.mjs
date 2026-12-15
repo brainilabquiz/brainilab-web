@@ -8,7 +8,11 @@ const migration = read('../supabase/migrations/20261115185125_admin_game_analyti
 const libraryIds = [...library.matchAll(/data-anytime-game="([^"]+)"/g)].map(([, id]) => id);
 const catalog = migration.split('with catalog(game_id, cloud_tracking) as (values')[1].split('),\n  starts_raw')[0];
 const catalogIds = [...catalog.matchAll(/\('([^']+)', (?:true|false)\)/g)].map(([, id]) => id);
-assert.deepEqual(catalogIds.toSorted(), [...libraryIds, 'gtavi'].toSorted());
+// This historical RPC covers its original catalogue. Clue Grid keeps its marks
+// in this browser and has no ranked results or analytics contract.
+assert(libraryIds.includes('cluegrid'));
+assert(!catalogIds.includes('cluegrid'));
+assert.deepEqual(catalogIds.toSorted(), [...libraryIds.filter(id => id !== 'cluegrid'), 'gtavi'].toSorted());
 
 const html = read('../admin/index.html');
 const dom = new JSDOM(html, {url:'https://brainilabgames.com/admin/#analytics',runScripts:'outside-only'});
