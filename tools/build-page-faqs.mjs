@@ -6,12 +6,14 @@
 // Run: node tools/build-page-faqs.mjs   (or --check to only report drift)
 import {readFile,writeFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
+import sanitizeHtml from 'sanitize-html';
 const BASE='https://brainilabgames.com';
 export const PAGE_FAQS=[
  {file:'geography/index.html',path:'/geography/',section:/<section class="wrap geo-faq"[\s\S]*?<\/section>/},
 ];
 const decode=s=>s.replace(/&nbsp;/g,' ').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
-const text=html=>decode(html.replace(/<[^>]+>/g,'')).replace(/\s+/g,' ').trim();
+// Plain text with sanitize-html (no tags kept), as lib/news-publisher.js does.
+const text=html=>decode(sanitizeHtml(html,{allowedTags:[],allowedAttributes:{}})).replace(/\s+/g,' ').trim();
 // A paragraph that holds only a link is navigation, not part of the answer.
 const linkOnly=p=>/^\s*<a\b[^>]*>[\s\S]*?<\/a>\s*$/.test(p);
 export function visibleQuestions(section){
