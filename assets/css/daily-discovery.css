@@ -144,7 +144,7 @@
 .daily-past-toggle::after{content:'';width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg)}
 .daily-past-toggle[aria-expanded="true"]::after{transform:translateY(2px) rotate(-135deg)}
 .daily-past-toggle:hover,.daily-past-toggle:focus-visible{background:var(--yellow,#ffd813)}
-.daily-archive{display:grid;gap:10px;margin-top:16px}.daily-archive[hidden]{display:none!important}
+.daily-archive{display:grid;gap:10px;margin-top:16px;scroll-margin-top:96px}.daily-archive[hidden]{display:none!important}
 .daily-archive-intro{margin:0;color:var(--muted,#55546b);font-size:15px;line-height:1.5}
 .daily-archive-month{border:1px solid var(--line);border-radius:16px;background:#fff;padding:0 12px}.daily-archive-month[open]{padding-bottom:12px}
 .daily-archive-month>summary{display:flex;align-items:center;gap:12px;min-height:54px;cursor:pointer;list-style:none;color:var(--navy,#2d296e)}.daily-archive-month>summary::-webkit-details-marker{display:none}

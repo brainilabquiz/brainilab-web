@@ -92,4 +92,5 @@ assert.match(css,/\.daily-archive-month\{border:1px solid var\(--line\);border-r
 assert.match(css,/\.daily-archive-row\{[^}]*border-radius:8px;/,'Nested corners: 16 px panel - 1 px border - 12 px padding, never under half');
 assert.ok(css.includes('.daily-archive[hidden]{display:none!important}'));
 assert.match(css,/@media\(max-width:760px\)\{\.daily-past-toggle\{width:100%[^\n]*\.daily-archive-list\{grid-template-columns:minmax\(0,1fr\)\}\}/,'One row per line on phones');
+assert.match(css,/\.daily-archive\{[^}]*scroll-margin-top:96px/,'the #all-dailies link must clear the 73 px sticky header');
 console.log('Past Dailies checks passed');
