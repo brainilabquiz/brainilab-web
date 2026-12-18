@@ -1,0 +1,63 @@
+{
+  "slug": "how-to-solve-cryptic-clues",
+  "title": "How do you solve a cryptic clue? Start with three tricks",
+  "description": "A cryptic clue is a definition plus a word trick. Learn to spot anagrams, hidden words and reversals, then try three new clues.",
+  "topic": "Words & puzzles",
+  "status": "draft",
+  "authorId": "biel-sarda",
+  "hub": {
+    "url": "/learn/",
+    "name": "Learn"
+  },
+  "game": {
+    "url": "/games/cryptic/",
+    "name": "Cryptic"
+  },
+  "practice": "Put the three tricks to work in today’s Cryptic.",
+  "related": [
+    "anagrams-rearrange-the-same-letters",
+    "palindromes-words-that-read-both-ways"
+  ],
+  "sources": [
+    {
+      "url": "https://www.minutecryptic.com/guide",
+      "name": "Minute Cryptic — Guide"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Cryptic_crossword",
+      "name": "Wikipedia — Cryptic crossword"
+    },
+    {
+      "url": "https://dictionary.cambridge.org/dictionary/english/keep",
+      "name": "Cambridge Dictionary — Keep"
+    }
+  ],
+  "minutes": 2,
+  "sections": [
+    {
+      "id": "two-parts",
+      "title": "How does a cryptic clue work?",
+      "html": "<p><strong>Every cryptic clue does two jobs: it gives a plain definition of the answer, and it hides a word trick that builds the same answer.</strong> The definition <a href=\"https://en.wikipedia.org/wiki/Cryptic_crossword\">usually sits at the start or the end</a> of the clue. The number in brackets is the length of the answer.</p><p>The trick has two pieces, as the <a href=\"https://www.minutecryptic.com/guide\">Minute Cryptic guide</a> puts it. The <strong>fodder</strong> is the letters you work with. The <strong>indicator</strong> tells you what to do with them. Find the indicator first: the fodder is usually right beside it.</p>"
+    },
+    {
+      "id": "anagrams",
+      "title": "How do you spot an anagram clue?",
+      "html": "<p>An anagram clue asks you to <strong>rearrange letters</strong>. Look for words that suggest change, such as <em>mixed</em>, <em>broken</em> or <em>wildly</em>.</p><p>Try this one: <strong>Limes squeezed for a grin (5)</strong>.</p><p><em>Squeezed</em> is the indicator and LIMES is the fodder, with five letters to match the (5). Rearrange them to get <strong>SMILE</strong>, which fits the definition at the end: <em>grin</em>. An anagram always uses every letter once, as our <a href=\"/learn/anagrams-rearrange-the-same-letters/\">guide to anagrams</a> explains.</p>"
+    },
+    {
+      "id": "hidden-words",
+      "title": "Where is the answer in a hidden word clue?",
+      "html": "<p>Sometimes the answer is <strong>already written in the clue</strong>, inside a longer word or across two words. Indicators include <em>in</em>, <em>some</em>, <em>part of</em> and <em>hides</em>.</p><p>Try this one: <strong>Troops hide in farmyard (4)</strong>.</p><p><em>Hide in</em> tells you to look inside the next word: f<strong>ARMY</strong>ard. ARMY matches the definition at the start, <em>troops</em>. Move a finger along the letters and ignore the spaces between words.</p>"
+    },
+    {
+      "id": "reversals",
+      "title": "What does “back” mean in a cryptic clue?",
+      "html": "<p>A reversal clue asks you to <strong>read letters backwards</strong>. Indicators include <em>back</em>, <em>returning</em> and <em>turned back</em>.</p><p>Try this one: <strong>Peek back at the castle tower (4)</strong>.</p><p>PEEK read backwards is <strong>KEEP</strong>, and a keep is <a href=\"https://dictionary.cambridge.org/dictionary/english/keep\">the strong main tower of a castle</a>. A <a href=\"/learn/palindromes-words-that-read-both-ways/\">palindrome</a> such as LEVEL reads the same both ways, so it cannot make a reversal clue.</p>"
+    },
+    {
+      "id": "try-these",
+      "title": "Can you solve three more?",
+      "html": "<p>One clue for each trick, written for this guide. Find the indicator first.</p><ol><li><strong>Melon spoiled, sour fruit (5)</strong></li><li><strong>Bird glimpsed in sea gleaming (5)</strong></li><li><strong>Drawer turned back for a prize (6)</strong></li></ol><details class=\"practice-answer\"><summary>Check your answers</summary><ol><li>LEMON. <em>Spoiled</em> tells you to rearrange MELON.</li><li>EAGLE. It is hidden across s<strong>ea gle</strong>aming.</li><li>REWARD. It is DRAWER read backwards.</li></ol></details><p><a href=\"/games/cryptic/\">Today’s Cryptic</a> uses the same three tricks, with four hints if you get stuck.</p>"
+    }
+  ]
+}

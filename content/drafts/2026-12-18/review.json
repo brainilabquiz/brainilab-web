@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-18",
+  "state": "draft",
+  "repositoryBase": "dc97a4bee456f7dab91fc3c06c910943f495a037",
+  "instructionsRead": [
+    "content/AGENTS.md",
+    "content/PUBLIC_COPY.md",
+    "docs/article-writing-workflow.md",
+    "docs/editorial-automatic-upload.md",
+    "docs/CRYPTIC.md"
+  ],
+  "scope": {
+    "articles": [
+      "how-to-solve-cryptic-clues"
+    ],
+    "topic": "Words & puzzles",
+    "game": "/games/cryptic/",
+    "related": [
+      "anagrams-rearrange-the-same-letters",
+      "palindromes-words-that-read-both-ways"
+    ]
+  },
+  "demand": {
+    "date": "2026-12-17",
+    "language": "English",
+    "candidateQuery": "how to solve cryptic crossword clues",
+    "searchConsole": "sc-domain:brainilabgames.com, Web, last 3 months (16 September to 15 December 2026): the site had 25 clicks, 1.99k impressions and 342 queries. Query filter 'cryptic': no data. Page filter '/games/cryptic': no data. This shows BrainiLab does not appear for these searches yet; it does not measure demand.",
+    "externalEstimate": "Not obtained. The Google account has no Google Ads account (none created). The Ahrefs free keyword generator (United Kingdom) asked for a human verification, which was not completed.",
+    "searchResults": "Checked 17 December: informational guides from publishers and puzzle sites (Hachette, Tes, Dummies, Puzzlers.org, Wikipedia). Search results show intent, not demand.",
+    "volumes": null,
+    "decision": "Hold in draft, as the owner chose on 18 December 2026, until query-level Search Console data or a dated relevant external estimate is recorded."
+  },
+  "novelty": "BrainiLab Learn has no cryptic content. The related anagram and palindrome lessons cover single letter tricks, not full cryptic clues.",
+  "primarySources": [
+    {
+      "url": "https://www.minutecryptic.com/guide",
+      "checked": "2026-12-18",
+      "supports": "A clue has a definition and wordplay; wordplay uses fodder and indicators."
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Cryptic_crossword",
+      "checked": "2026-12-18",
+      "supports": "The definition usually appears at the start or end of a clue; hidden words and reversals are standard clue types; the number in brackets gives the answer length."
+    },
+    {
+      "url": "https://dictionary.cambridge.org/dictionary/english/keep",
+      "checked": "2026-12-18",
+      "supports": "Keep (noun): the strong main tower of a castle."
+    },
+    {
+      "url": "docs/CRYPTIC.md",
+      "checked": "2026-12-18",
+      "supports": "The daily Cryptic uses anagrams, hidden words and reversals, and offers four independent hints."
+    }
+  ],
+  "clues": {
+    "worked": [
+      {
+        "clue": "Limes squeezed for a grin (5)",
+        "answer": "SMILE",
+        "type": "anagram"
+      },
+      {
+        "clue": "Troops hide in farmyard (4)",
+        "answer": "ARMY",
+        "type": "hidden"
+      },
+      {
+        "clue": "Peek back at the castle tower (4)",
+        "answer": "KEEP",
+        "type": "reversal"
+      }
+    ],
+    "practice": [
+      {
+        "clue": "Melon spoiled, sour fruit (5)",
+        "answer": "LEMON",
+        "type": "anagram"
+      },
+      {
+        "clue": "Bird glimpsed in sea gleaming (5)",
+        "answer": "EAGLE",
+        "type": "hidden"
+      },
+      {
+        "clue": "Drawer turned back for a prize (6)",
+        "answer": "REWARD",
+        "type": "reversal"
+      }
+    ],
+    "checks": "Each clue was checked by script: letters match the trick, the enumeration matches the answer, the definition is at the start or end, definition/indicator/fodder appear once and do not overlap, and the answer is not in lib/cryptic-bank.js (28 answers). Earlier candidates HEART, DESSERTS, STOP, ANGER and TEA were dropped because they are bank answers."
+  },
+  "checks": {
+    "writingReview": "lib/article-writing.js inspectArticle in 'new' mode against 168 catalogue articles: 350 words, 5 sections, 3 of 3 sources cited in the text, no advice. One error remains: the missing cover, expected for a draft. The same review flagged four errors on a deliberately broken copy, so it was reading the draft correctly.",
+    "quiz": "None. The practice clues use a folded answer block, like the anagram lesson."
+  },
+  "publicationBlockers": [
+    "Relevant demand evidence for the target query.",
+    "Original photorealistic cover with 960/480/240 WebP variants, an honest credit and visual inspection, deployed before publication.",
+    "The private brief and review through tools/review-article-writing.mjs, then tools/editorial-publish.mjs snapshot and prepare, with the SQL run by the owner or Codex.",
+    "Check the article at 375 and 1280 px after publication.",
+    "After publication, link the guide from the Cryptic game help in a separate change.",
+    "Keep the six answers above out of future Cryptic bank seasons."
+  ]
+}
