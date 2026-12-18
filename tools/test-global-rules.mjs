@@ -7,6 +7,8 @@ import {readFileSync,readdirSync} from 'node:fs';
 import {servePublicLearn} from '../lib/learn-store.js';
 import {BreakingNewsStore} from '../lib/public-page-store.js';
 import {PAGE_FAQS,pageQuestions,visibleQuestions,withFaqSchema} from './build-page-faqs.mjs';
+import {collect,moduleText} from './build-llms-pages.mjs';
+import {llmsText} from '../lib/llms-text.js';
 
 // 1. Nested corners: inner radius = outer radius - border - gap, never below half the outer radius.
 const inner=(outer,gap,border=0)=>Math.max(outer-border-gap,outer/2);
@@ -46,8 +48,9 @@ for(const faq of PAGE_FAQS){
  assert.equal(node[0].url,'https://brainilabgames.com'+faq.path);
  assert.deepEqual(node[0].mainEntity.map(q=>[q.name,q.acceptedAnswer.text]),items);
  for(const [q] of items)assert.ok(html.includes('<summary>'+q+'</summary>'),q+' is visible');
- assert.ok(graph.some(n=>n['@type']==='CollectionPage'),faq.file+' keeps its CollectionPage');
+ assert.ok(graph.some(n=>['CollectionPage','WebPage'].includes(n['@type'])),faq.file+' keeps its page node');
 }
+assert.ok(PAGE_FAQS.some(faq=>faq.path==='/'),'The home page has its FAQPage');
 // 4. Rankings rows (table rule 2): no globe on nearly every row, only real countries.
 const rankings=readFileSync('assets/js/rankings.js','utf8');
 assert.ok(!rankings.includes('${countryFlag(row.country)} ${escapeText(row.country||"")}'),'rows no longer print a globe for players without a country');
@@ -58,4 +61,28 @@ const sample=visibleQuestions('<details><summary>Can I &amp; you?</summary><p>Ye
 assert.deepEqual(sample,[['Can I & you?','Yes, both.']],'link-only paragraphs are navigation, not answer text');
 
 assert.ok(!PAGE_FAQS.some(p=>p.file==='daily-quiz/index.html'),'the Daily guide is replaced by its script, so its static questions are not marked up');
-console.log('Global rules: nested corners, Learn trailing-slash redirects and FAQPage on Geography passed.');
+// 5. Pending search items of 18 Dec 2026.
+// 5a. llms.txt lists the topic hubs and the Christmas collection, from the pages themselves.
+assert.equal(readFileSync('lib/llms-pages.js','utf8').replace(/\r\n/g,'\n'),moduleText(await collect()),'lib/llms-pages.js is up to date: run node tools/build-llms-pages.mjs');
+const map=llmsText([],[]);
+for(const path of ['/games/','/geography/','/science/','/history/','/sports/','/general-knowledge/','/reasoning/','/christmas/','/christmas/tio-de-nadal-catalonia/'])assert.ok(map.includes('](https://brainilabgames.com'+path+'): '),path+' is in llms.txt');
+const christmasDirs=readdirSync('christmas',{withFileTypes:true}).filter(d=>d.isDirectory()).map(d=>d.name);
+assert.equal(map.split('\n').filter(l=>l.startsWith('- [')&&l.includes('/christmas/')).length,christmasDirs.length+1,'Every Christmas reading and the hub');
+assert.ok(!map.includes('/rankings/'),'Noindex pages stay out');
+// 5b. Christmas readings: dateModified matches the visible date (the text has not changed since publication).
+for(const slug of christmasDirs){
+ const html=readFileSync('christmas/'+slug+'/index.html','utf8');
+ const article=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'].find(n=>n['@type']==='Article');
+ assert.equal(article.dateModified,article.datePublished,slug);
+ assert.ok(html.includes('Published <time datetime="'+article.dateModified+'">'),slug+' shows the date');
+}
+// 5c. No empty <time> on the Christmas hub; the script writes the date inside the label.
+const hub=readFileSync('christmas/index.html','utf8'),hubScript=readFileSync('assets/js/christmas.js','utf8');
+assert.ok(!hub.includes('<time></time>'));assert.ok(hub.includes('<span class="xmas-puzzle-day">Today</span>'));
+assert.ok(hubScript.includes("play.querySelector('.xmas-puzzle-day')")&&hubScript.includes('dayLabel.replaceChildren(day)'));
+// 5d. The Daily page names its publisher.
+const daily=JSON.parse(readFileSync('daily-quiz/index.html','utf8').match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+assert.equal(daily.find(n=>n['@type']==='CollectionPage').publisher['@id'],'https://brainilabgames.com/#organization');
+assert.equal(daily.find(n=>n['@type']==='Organization')?.name,'BrainiLab');
+
+console.log('Global rules: nested corners, Learn trailing-slash redirects, FAQPage on Geography and the home page, llms.txt hubs and Christmas, Christmas dates and the Daily publisher passed.');

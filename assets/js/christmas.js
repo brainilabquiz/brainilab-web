@@ -124,7 +124,7 @@
     const open = puzzle.querySelector('[data-present-start]');
     const play = puzzle.querySelector('[data-present-play]');
     const instructions = play.querySelector('[data-present-instructions]');
-    const dayLabel = play.querySelector('time');
+    const dayLabel = play.querySelector('.xmas-puzzle-day');
     const clues = [...play.querySelectorAll('[data-present-clue]')];
     const places = [...play.querySelectorAll('[data-present-place]')];
     const gifts = [...play.querySelectorAll('[data-present-gift]')];
@@ -167,8 +167,10 @@
         e + ' is later than ' + d + '.',
         b + ' is earlier than ' + c + '.',
       ].forEach((text, i) => { clues[i].textContent = text; });
-      dayLabel.dateTime = now.toISOString().slice(0, 10);
-      dayLabel.textContent = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' }).format(now);
+      const day = document.createElement('time');
+      day.dateTime = now.toISOString().slice(0, 10);
+      day.textContent = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' }).format(now);
+      dayLabel.replaceChildren(day);
       open.hidden = true;
       play.hidden = false;
       paint('');

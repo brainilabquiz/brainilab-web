@@ -1,8 +1,9 @@
 // Hub pages with a visible questions section get a matching FAQPage node in
 // their JSON-LD, built from the same <details> text so both always say the same.
-// Game pages use tools/build-game-faqs.mjs instead. Left out on purpose: the home
-// page, while its file is being changed in another open pull request, and the
-// Daily page, whose script replaces the static guide questions on load.
+// Game pages use tools/build-game-faqs.mjs instead. Left out on purpose: the
+// Daily page, whose script replaces the static guide questions on load. The home
+// page joined on 18 Dec 2026: its JSON-LD line is apart from the lines that open
+// pull requests change.
 // Run: node tools/build-page-faqs.mjs   (or --check to only report drift)
 import {readFile,writeFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
@@ -10,10 +11,11 @@ import sanitizeHtml from 'sanitize-html';
 const BASE='https://brainilabgames.com';
 export const PAGE_FAQS=[
  {file:'geography/index.html',path:'/geography/',section:/<section class="wrap geo-faq"[\s\S]*?<\/section>/},
+ {file:'index.html',path:'/',section:/<section class="section home-faq"[\s\S]*?<\/section>/},
 ];
 const decode=s=>s.replace(/&nbsp;/g,' ').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
 // Plain text with sanitize-html (no tags kept), as lib/news-publisher.js does.
-const text=html=>decode(sanitizeHtml(html,{allowedTags:[],allowedAttributes:{}})).replace(/\s+/g,' ').trim();
+export const text=html=>decode(sanitizeHtml(html,{allowedTags:[],allowedAttributes:{}})).replace(/\s+/g,' ').trim();
 // A paragraph that holds only a link is navigation, not part of the answer.
 const linkOnly=p=>/^\s*<a\b[^>]*>[\s\S]*?<\/a>\s*$/.test(p);
 export function visibleQuestions(section){
