@@ -26,6 +26,12 @@ window.BrainiRankings=(function(){
     return !!window.BrainiBackendAuth?.isConfigured?.();
   }
 
+  // Most rows have no country. Show it only where there is one, instead of a globe on nearly every row.
+  function countryPlace(code){
+    return /^[A-Za-z]{2}$/.test(code||"") ? `${countryFlag(code)} ${escapeText(code)}` : "";
+  }
+  const detailLine=parts=>parts.filter(Boolean).join(" · ");
+
   function countryFlag(code){
     if(!/^[A-Za-z]{2}$/.test(code||"")) return "🌐";
     return String.fromCodePoint(
@@ -165,8 +171,7 @@ window.BrainiRankings=(function(){
          <div>
            <strong>${escapeText(row.name)}${row.isMe?'<em class="ranking-you">You</em>':''}</strong>
            <small>
-             ${countryFlag(row.country)} ${escapeText(row.country||"")}
-             · ${row.members||0}/5 members
+             ${detailLine([countryPlace(row.country),`${row.members||0}/5 members`])}
            </small>
          </div>`
       : `${playerAvatar(row,true)}
@@ -176,8 +181,7 @@ window.BrainiRankings=(function(){
              ${BrainiProgressUI.profileTitleMarkup(row)}
              ${BrainiProgressUI.profileAchievementsMarkup(row)}
              <small>
-             ${countryFlag(row.country)} ${escapeText(row.country||"")}
-             ${row.level?` · ${BrainiProgressUI?.tier?.(row.level)?.name||"Level"} Lv ${row.level}`:""}
+             ${detailLine([countryPlace(row.country),row.level?`${BrainiProgressUI?.tier?.(row.level)?.name||"Level"} Lv ${row.level}`:""])}
              </small>
            </div>
          </div>`;
