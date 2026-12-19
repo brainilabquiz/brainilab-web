@@ -12,13 +12,7 @@ const pageFiles=new Map([...digitalSkillsIndex,digitalSkillsGuide].map(path=>[pa
 const profile=new JSDOM(readFileSync('dist/profile/index.html','utf8'));
 try{
  const section=profile.window.document.querySelector('[data-profile-section="learn-ai"]');
- assert.equal(section.hidden,true);
- const cards=[...section.querySelectorAll('[data-catalog-course]')];
- assert.deepEqual(cards.map(card=>card.querySelector('h3 a').getAttribute('href')).sort(),[...digitalSkillsCourses].sort());
- for(const card of cards){
-  assert.equal(card.querySelector('[data-catalog-continue]').closest('[hidden]')?.className,'course-card-learning');
-  assert.equal(card.querySelector('[data-catalog-workshops]').hidden,true);
- }
+ assert.equal(section,null,'Retired Academy section must be absent from the player profile');
 }finally{profile.window.close();}
 const env={
  ASSETS:{fetch:async request=>{
