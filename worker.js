@@ -163,6 +163,17 @@ export default {
 async function serveSite(request,env,ctx){
     request=productionRequest(request);
     const url=new URL(request.url);
+    if(url.pathname==='/learn'||url.pathname.startsWith('/learn/')){
+      return new Response(request.method==='HEAD'?null:'This page has been retired.',{
+        status:410,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'public, max-age=300','X-Robots-Tag':'noindex'}
+      });
+    }
+    if(url.pathname==='/sitemap.xml'){
+      const asset=await env.ASSETS.fetch(new Request(new URL('/sitemap.xml',url)));
+      if(!asset.ok)return asset;
+      const xml=(await asset.text()).replace(/<url>\s*<loc>https:\/\/brainilabgames\.com\/learn(?:\/|<)[\s\S]*?<\/url>/g,'');
+      return new Response(request.method==='HEAD'?null:xml,{headers:{'Content-Type':'application/xml; charset=utf-8','Cache-Control':'public, max-age=60'}});
+    }
     if(url.pathname==='/api/cryptic')return crypticAPI(request);
     if(url.pathname==='/api/site-health'){
       if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}});
