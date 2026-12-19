@@ -5,7 +5,12 @@ export function withoutLearningLinks(html, page) {
  const dom = new JSDOM(html, {url: new URL(page, 'https://brainilabgames.com').href, includeNodeLocations: true});
  try {
   const doc = dom.window.document;
-  const remove = new Set(doc.querySelectorAll('.home-learn-reads, .academy-resume, [data-game-guides]'));
+  const remove = new Set(doc.querySelectorAll(
+   '.home-learn-reads, .academy-resume, [data-game-guides], [data-profile-tab="learn-ai"], [data-profile-section="learn-ai"]'
+  ));
+  for (const fact of doc.querySelectorAll('.home-facts li')) {
+   if (/curious reads?|beginner courses?/i.test(fact.textContent)) remove.add(fact);
+  }
   for (const link of doc.querySelectorAll('a[href], link[href]')) {
    const url = new URL(link.href, doc.baseURI);
    if (url.origin === 'https://brainilabgames.com' && /^\/learn(?:\/|$)/.test(url.pathname)) remove.add(link);
