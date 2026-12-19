@@ -226,7 +226,7 @@ async function serveSite(request,env,ctx){
     }
     if(url.pathname==='/breaking-news'||url.pathname.startsWith(NEWS_PATH))return serveNews(request,url,env,holiday);
     if(url.pathname==='/learn'||url.pathname.startsWith('/learn/')||['/','/index.html','/sitemap.xml','/llms.txt','/about/','/about/index.html','/profile/','/profile/index.html'].includes(url.pathname)){
-      const staticEntry={'/':'/index.html','/index.html':'/index.html','/profile/':'/profile/index.html','/profile/index.html':'/profile/index.html'}[url.pathname];
+      const staticEntry={'/':'/','/index.html':'/','/profile/':'/profile/','/profile/index.html':'/profile/'}[url.pathname];
       let response=staticEntry
         ? await env.ASSETS.fetch(new Request(new URL(staticEntry,url),request))
         : await servePublicLearn(request,env,ctx,caches.default);
