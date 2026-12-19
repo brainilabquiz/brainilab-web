@@ -5738,7 +5738,7 @@ window.BrainiAvatarAnnouncement=(()=>{
     learn:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>',
     me:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'
   };
-  const TABS=[["home","/","Home"],["daily","/daily-quiz/","Daily"],["games","/games/","Games"],["learn","/learn/","Learn"],["me","/profile/","Me"]];
+  const TABS=[["home","/","Home"],["daily","/daily-quiz/","Daily"],["games","/games/","Games"],["me","/profile/","Me"]];
   const PLAYING=".labgame-shell,.connections-shell,.daily-mechanic-shell,.brainiword-shell,.cryptic-card,.challenge:not(#homeQuiz)";
 
   function eligible(){

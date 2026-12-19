@@ -1,3 +1,4 @@
+import {withoutLearningLinks} from './retired-learning-links.mjs';
 import {newTabLinks} from '../lib/link-policy.js';
 import {brandPage} from '../lib/brand-identity.js';
 import {assetVersion,versionAssets,lazyFeatureVersions,featureLoaders} from '../lib/asset-versions.js';
@@ -173,6 +174,7 @@ for(const file of publicFiles.filter(file=>file.endsWith('.html'))){
   html=await homeFirstPaint(html,file,css=>readFile(path.join(output,css),'utf8'));
   if(file==='index.html')html=homeConsentFirstResponse(html,file,await readFile(path.join(output,'assets/js/consent.bundle.js'),'utf8'));
   if(file==='index.html')html=homeSeasonFirstPaint(html,file,await readFile(path.join(output,'assets/css/halloween.css'),'utf8'),halloweenAssets['assets/css/halloween.css']);
+  if(!file.startsWith('learn/')&&!file.startsWith('admin/'))html=withoutLearningLinks(html,'/'+file);
   await writeFile(path.join(output,file),html);
 }
 await buildAcademyCatalog(output);

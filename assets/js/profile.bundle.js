@@ -1479,7 +1479,7 @@ window.BrainiProfileSections=(function(){
     return `<details class="profile-xp-guide"><summary data-xp-guide-toggle>How to earn XP <span aria-hidden="true">+</span></summary>
       <dl><div><dt><a href="/games/" data-progress-focus="guide-games">Finish a game</a><b>${format(r.base)} XP + answers</b></dt><dd>Each correct answer adds ${format(r.correct)} XP, up to ${format(r.base+r.correct*50)} XP per round. Your first ${limit} completed rounds of each game can earn XP each day, once their answers are checked.</dd></div>
       <div><dt><a href="/daily-quiz/" data-progress-focus="guide-daily">Main Daily</a><b>+${format(r.bonus)} XP bonus</b></dt><dd>Once a day, on top of your game XP. The extra game is optional.</dd></div>
-      <div><dt><a href="/learn/paths/" data-progress-focus="guide-academy">Academy lessons</a><b>+40 XP</b></dt><dd>Sign in and finish a new lesson’s quiz. Each lesson earns XP once.</dd></div></dl>
+</dl>
       <p>XP builds your level and is never spent. Game scores decide your ranking. Practice rounds earn no XP. New XP rounds are available at 00:00 UTC.</p></details>`;
   }
 
@@ -1504,7 +1504,7 @@ window.BrainiProfileSections=(function(){
         <div class="profile-level-numbers"><strong>${format(progress.earnedInLevel)} <span>/ ${format(progress.neededInLevel)} XP</span></strong><small>${format(progress.currentXp)} total XP</small></div>
       </div>
       <div class="profile-next-rank">${goal?`<span class="profile-goal-art" aria-hidden="true">${goal.art}</span><span><small>Next unlock · ${goal.detail}</small><strong>${goal.name}</strong><span>${format(goal.remaining)} XP to go</span>${goal.kind!=='rank'?`<a href="#my-avatar" data-progress-goal-kind="${goal.kind}" data-progress-focus="reward">Take a look →</a>`:''}</span>`:`<span class="profile-top-rank">${BrainiIcons.rankHalo(tier.halo,'brain-rank-halo')}</span><span><small>Highest level rank</small><strong>${tier.name}</strong><span>Keep building your XP</span></span>`}</div>
-      <div class="profile-level-footer">${earningGuide()}${BrainiProgressUI.ranksMarkup(p,{open:ranksOpen})}<a href="/rankings/" class="profile-rank-link" data-progress-focus="rankings">Your rankings →</a><a href="${p.streakSecuredToday?'/learn/paths/':'/daily-quiz/'}" class="profile-earn-action" data-progress-focus="earn">${p.streakSecuredToday?'Explore Academy':'Play today’s Daily'} <span aria-hidden="true">→</span></a></div>`;
+      <div class="profile-level-footer">${earningGuide()}${BrainiProgressUI.ranksMarkup(p,{open:ranksOpen})}<a href="/rankings/" class="profile-rank-link" data-progress-focus="rankings">Your rankings →</a><a href="${p.streakSecuredToday?'/games/':'/daily-quiz/'}" class="profile-earn-action" data-progress-focus="earn">${p.streakSecuredToday?'Explore games':'Play today’s Daily'} <span aria-hidden="true">→</span></a></div>`;
     root.querySelector('.profile-xp-guide').open=guideOpen;
     if(focusKey){
       const target=['ranks-toggle','xp-guide-toggle'].includes(focusKey)?`[data-${focusKey}]`:`[data-progress-focus="${focusKey}"]`;

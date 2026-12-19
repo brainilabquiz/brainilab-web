@@ -4,10 +4,10 @@ import {checkPublicPages,recordHealth,healthStatus,HEALTH_CRON,PRODUCTION_ORIGIN
 import {BreakingNewsStore} from '../lib/public-page-store.js';
 import worker from '../worker.js';
 import {healthAlert} from '../lib/health-alert.js';
-const now=Date.now(),calls=[],html=type=>'<main><h1>A public page</h1><script type="application/ld+json">'+JSON.stringify({'@type':type})+'</script></main>',xml='<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>'+PRODUCTION_ORIGIN+'/learn/example/</loc></url><url><loc>'+PRODUCTION_ORIGIN+'/learn/paths/example/</loc></url></urlset>';
+const now=Date.now(),calls=[],html=type=>'<main><h1>A public page</h1><script type="application/ld+json">'+JSON.stringify({'@type':type})+'</script></main>',xml='<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>'+PRODUCTION_ORIGIN+'/games/</loc></url><url><loc>'+PRODUCTION_ORIGIN+'/games/cryptic/</loc></url></urlset>';
 let fail=false;
-const fetcher=async(url,options)=>{calls.push({url,options});return fail?new Response('error code: 1102',{status:503}):new Response(url.endsWith('sitemap.xml')?xml:html(url.includes('/paths/')?'Course':'Article'),{headers:{'Content-Type':url.endsWith('.xml')?'application/xml':'text/html'}});};
-const good=await checkPublicPages(PRODUCTION_ORIGIN,{fetcher,now:()=>now});assert.equal(good.ok,true);assert.equal(good.checks.length,5);assert.equal(good.articleCount,1);assert.equal(good.courseCount,1);
+const fetcher=async(url,options)=>{calls.push({url,options});return fail?new Response('error code: 1102',{status:503}):url.includes('/learn/')?new Response(null,{status:410}):new Response(url.endsWith('sitemap.xml')?xml:html(url.includes('/paths/')?'Course':'Article'),{headers:{'Content-Type':url.endsWith('.xml')?'application/xml':'text/html'}});};
+const good=await checkPublicPages(PRODUCTION_ORIGIN,{fetcher,now:()=>now});assert.equal(good.ok,true);assert.equal(good.checks.length,5);assert.equal(good.articleCount,0);assert.equal(good.courseCount,0);
 assert.equal((await checkPublicPages('https://codex-test-brainilab-web.brainilabquiz.workers.dev',{fetcher,now:()=>now})).ok,true,'Preview checks use canonical production sitemap paths');
 for(const {url,options}of calls){assert.ok(url.startsWith('https://brainilabgames.com/')||url.startsWith('https://codex-test-brainilab-web.brainilabquiz.workers.dev/'));assert.equal(options.method,'GET');assert.equal(options.redirect,'manual');assert.equal(options.headers.Cookie,undefined);assert.equal(options.headers.Authorization,undefined);}
 for(const origin of ['http://brainilabgames.com','https://evil.example','https://brainilabgames.com/private','https://user@brainilabgames.com','https://brainilabgames.com/?token=private'])assert.throws(()=>healthOrigin(origin));

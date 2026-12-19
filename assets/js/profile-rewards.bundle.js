@@ -596,9 +596,7 @@ window.BrainiAvatarStudioUI=(function(){
       let card=grid.querySelector(`[data-academy-card="${item.id}"]`);
       if(!card){
         card=document.createElement('div');card.className='avatar-academy-card';card.dataset.academyCard=item.id;
-        card.innerHTML='<button class="reward-choice" type="button"><span class="reward-choice-art" aria-hidden="true"></span><strong></strong><small></small></button><a></a>';
-        const link=card.querySelector('a');link.href='/learn/paths/'+item.course+'/';link.textContent=item.courseTitle+' →';
-        link.setAttribute('aria-label','Open course: '+item.courseTitle);
+        card.innerHTML='<button class="reward-choice" type="button"><span class="reward-choice-art" aria-hidden="true"></span><strong></strong><small></small></button>';
         const button=card.querySelector('button');button.dataset.rewardKind=item.kind;button.dataset.rewardId=item.id;grid.append(card);
       }
       const button=card.querySelector('button'),selected=draft[item.kind]===item.id,earned=C.unlocked(item,total,academy);
