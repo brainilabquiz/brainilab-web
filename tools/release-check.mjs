@@ -2,7 +2,7 @@ import {readFile} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import {healthOrigin,checkPublicPages} from '../lib/site-health.js';
 import {publicJSON} from '../lib/public-json.js';
-import {checkLearnCatalogue} from './release-schema.mjs';
+import {checkRetirement} from './check-retirement.mjs';
 export const RELEASE_WINDOW=130000;
 export const REPO='brainilabquiz/brainilab-web';
 export const PREVIEW_NAME='codex/learn-render-store-oct28';
@@ -15,7 +15,7 @@ function previewMismatch(expected, actual) {
  const hashes=actual.runtimeHash!==expected.runtimeHash?' Release content hashes differ.':'';
  return revisions+hashes;
 }
-export async function verifyRelease(origin,expected,{fetcher=fetch,clock=Date.now,sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms)),onResult=()=>{},audit=checkLearnCatalogue,onSchema=()=>{}}={}){
+export async function verifyRelease(origin,expected,{fetcher=fetch,clock=Date.now,sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms)),onResult=()=>{},audit=checkRetirement,onSchema=()=>{}}={}){
  const start=clock(),results=[];
  for(const deadline of [0,65000,RELEASE_WINDOW]){
   const delay=start+deadline-clock();if(delay>0)await sleep(delay);

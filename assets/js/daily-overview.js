@@ -79,7 +79,7 @@ window.BrainiDailyOverview=(function(){
     const el=document.querySelector('[data-daily-guide]');if(!el)return;
     if(el.dataset.dailyGuideVersion===String(choice)&&el.querySelector('.daily-faqs'))return;
     el.dataset.dailyGuideVersion=String(choice);
-    el.innerHTML='<h2>A quick guide to the Daily</h2><div class="daily-faqs"><details><summary>What counts towards my Daily score?</summary>'+rules(choice)+'<p>XP builds your level. Points decide your ranking.</p></details><details><summary>Can I practise first?</summary><p>Yes. Use Try first when it is offered, or explore the games library. Rounds marked as practice do not change your Daily score, streak, XP or rankings.</p><p><a href="/learn/daily-or-anytime/">Daily and Anytime, explained →</a></p></details><details><summary>When does a new Daily arrive?</summary><p>Every day at 00:00 UTC. Everyone gets the same daily selection. Finished results stay locked for that day.</p></details></div>';
+    el.innerHTML='<h2>A quick guide to the Daily</h2><div class="daily-faqs"><details><summary>What counts towards my Daily score?</summary>'+rules(choice)+'<p>XP builds your level. Points decide your ranking.</p></details><details><summary>Can I practise first?</summary><p>Yes. Use Try first when it is offered, or explore the games library. Rounds marked as practice do not change your Daily score, streak, XP or rankings.</p></details><details><summary>When does a new Daily arrive?</summary><p>Every day at 00:00 UTC. Everyone gets the same daily selection. Finished results stay locked for that day.</p></details></div>';
   }
   async function render(){
     const root=document.querySelector('[data-daily-overview]');if(!root)return;

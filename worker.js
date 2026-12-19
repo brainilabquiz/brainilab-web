@@ -1,3 +1,4 @@
+import {llmsText} from './lib/llms-text.js';
 import {channelVideo} from './lib/youtube-channel.js';
 import {knowledgeShortsVideo} from './lib/youtube-shorts.js';
 import {cachedHomeVideos,renderHomeVideoCards} from './lib/home-video-cards.js';
@@ -174,6 +175,10 @@ async function serveSite(request,env,ctx){
       const xml=(await asset.text()).replace(/<url>\s*<loc>https:\/\/brainilabgames\.com\/learn(?:\/|<)[\s\S]*?<\/url>/g,'');
       return new Response(request.method==='HEAD'?null:xml,{headers:{'Content-Type':'application/xml; charset=utf-8','Cache-Control':'public, max-age=60'}});
     }
+    if(url.pathname==='/llms.txt'){
+      const text=llmsText().split('\n').filter(line=>!line.includes('/learn/')).map(line=>line.startsWith('> Free daily quizzes')?'> Free daily quizzes, word and number games in English.':line.replace(/^Articles explain.*? Breaking News/,'Breaking News')).join('\n');
+      return new Response(request.method==='HEAD'?null:text,{headers:{'Content-Type':'text/plain; charset=utf-8'}});
+    }
     if(url.pathname==='/api/cryptic')return crypticAPI(request);
     if(url.pathname==='/api/site-health'){
       if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}});
@@ -221,7 +226,10 @@ async function serveSite(request,env,ctx){
     }
     if(url.pathname==='/breaking-news'||url.pathname.startsWith(NEWS_PATH))return serveNews(request,url,env,holiday);
     if(url.pathname==='/learn'||url.pathname.startsWith('/learn/')||['/','/index.html','/sitemap.xml','/llms.txt','/about/','/about/index.html','/profile/','/profile/index.html'].includes(url.pathname)){
-      let response=await servePublicLearn(request,env,ctx,caches.default);
+      const staticEntry={'/':'/index.html','/index.html':'/index.html','/profile/':'/profile/index.html','/profile/index.html':'/profile/index.html'}[url.pathname];
+      let response=staticEntry
+        ? await env.ASSETS.fetch(new Request(new URL(staticEntry,url),request))
+        : await servePublicLearn(request,env,ctx,caches.default);
       if(request.method==='GET'&&['/','/index.html'].includes(url.pathname)&&response.ok&&response.headers.get('Content-Type')?.includes('text/html')){
         const html=await response.text(),news='';
         const headers=new Headers(response.headers);headers.delete('Content-Length');headers.delete('ETag');
@@ -232,7 +240,7 @@ async function serveSite(request,env,ctx){
         ]);
         response=new Response(renderHomeCryptic(christmasHome(renderPopularGames(renderSeasonShelf(renderHomeVideoCards(html,{...videos,brainilab})),popular))).replace('<!-- breaking-news -->',()=>news),{status:response.status,headers});
       }
-      const secured=new Response(response.body,response);
+      const secured=new Response(request.method==='HEAD'?null:response.body,response);
       secured.headers.set('X-Content-Type-Options','nosniff');
       secured.headers.set('Referrer-Policy','strict-origin-when-cross-origin');
       secured.headers.set('X-Frame-Options','DENY');
