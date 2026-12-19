@@ -178,8 +178,6 @@ for(const file of publicFiles.filter(file=>file.endsWith('.html'))){
   await writeFile(path.join(output,file),html);
 }
 await buildAcademyCatalog(output);
-const profileFile=path.join(output,'profile/index.html');
-await writeFile(profileFile,withoutLearningLinks(await readFile(profileFile,'utf8'),'/profile/'));
 console.log('Page CSS bundles: '+pageStyleBundles.map(item=>item.page+' '+item.sheets+' sheets → 1').join('; '));
 for(const required of ['index.html','404.html','learn/index.html','assets/js/home.bundle.js','_headers']){
   await stat(path.join(output,required));
