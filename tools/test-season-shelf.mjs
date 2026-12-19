@@ -3,7 +3,7 @@ import {readFile,access} from 'node:fs/promises';
 import {christmasHome} from '../lib/christmas-season.js';
 import {SEASON_SHELF,SEASON_SHELF_MARKER,SEASON_ITEMS,SEASON_SHELF_SIZE,seasonShelfActive,seasonShelfHtml,seasonShelfItems,renderSeasonShelf} from '../lib/season-shelf.js';
 
-// Christmas videos and winter reads (10 Dec 2026): a seasonal row on the home with BrainiLab's own content.
+// Christmas video quizzes (10 Dec 2026): a seasonal row on the home with BrainiLab's own content.
 // It complements the Christmas special card and shares its dates: 1 December to 6 January, Madrid time.
 const read=f=>readFile(new URL('../'+f,import.meta.url),'utf8');
 const [home,worker,css]=await Promise.all(['index.html','worker.js','assets/css/home.css'].map(read));
@@ -47,9 +47,9 @@ assert.equal(renderSeasonShelf('<main>No marker</main>',Date.parse('2026-12-10T1
 const live=renderSeasonShelf(page,Date.parse('2026-12-10T18:00:00Z'));
 assert.ok(!live.includes(SEASON_SHELF_MARKER));
 assert.ok(live.startsWith('<main><p>Daily</p><section class="section home-season" aria-labelledby="season-title" data-season="christmas-2026">'));
-assert.match(live,/<span class="home-season-eyebrow">Until 6 January<\/span><h2 id="season-title">Christmas videos and winter reads<\/h2>/);
+assert.match(live,/<span class="home-season-eyebrow">Until 6 January<\/span><h2 id="season-title">Christmas video quizzes<\/h2>/);
 const cards=[...live.matchAll(/<a class="home-season-card (is-video|is-read)" href="([^"]+)"([^>]*)><img ([^>]+)\/>/g)];
-assert.deepEqual(cards.map(m=>m[2]),['https://www.youtube.com/watch?v=jGEByWYb4Gc','https://www.youtube.com/watch?v=lsNeny10iE4','/learn/solstice-vs-equinox/','/learn/why-is-snow-white/']);
+assert.deepEqual(cards.map(m=>m[2]),['https://www.youtube.com/watch?v=jGEByWYb4Gc','https://www.youtube.com/watch?v=lsNeny10iE4']);
 for(const [,kind,href,attrs,img] of cards){
   assert.match(img,/^src="[^"]+" alt="" width="\d+" height="\d+" loading="lazy" decoding="async"$/,'Images reserve their space and load lazily');
   if(kind==='is-video'){
@@ -63,27 +63,28 @@ for(const [,kind,href,attrs,img] of cards){
 }
 for(const item of SEASON_ITEMS.filter(i=>i.kind==='read'))await access(new URL(`../assets/images/learn/${item.slug}-small.webp`,import.meta.url));
 // Lengths from YouTube: 693 s and 742 s. Reading times and lines from each article page.
-assert.deepEqual(SEASON_ITEMS.map(i=>i.label),['Video quiz · 11 min','Video quiz · 12 min','Read · 2 min','Read · 1 min','Read · 3 min']);
-assert.equal(SEASON_SHELF_SIZE,4);
+assert.deepEqual(SEASON_ITEMS.map(i=>i.label),['Video quiz · 11 min','Video quiz · 12 min']);
+assert.equal(SEASON_SHELF_SIZE,2);
 
 // A video already on the page (the latest one in Watch) is not repeated: the spare winter read takes its place.
 const ids=html=>[...renderSeasonShelf(html,Date.parse('2026-12-10T18:00:00Z')).matchAll(/class="home-season-card [^"]+" href="([^"]+)"/g)].map(m=>m[1]);
 const watch='<article class="home-video has-video" data-latest-video data-video-source="brainilab" data-video-id="jGEByWYb4Gc"></article>';
-assert.deepEqual(ids(watch+SEASON_SHELF_MARKER),['https://www.youtube.com/watch?v=lsNeny10iE4','/learn/solstice-vs-equinox/','/learn/why-is-snow-white/','/learn/how-do-glaciers-form/']);
+assert.deepEqual(ids(watch+SEASON_SHELF_MARKER),['https://www.youtube.com/watch?v=lsNeny10iE4']);
 assert.deepEqual(ids(SEASON_SHELF_MARKER+watch),ids(watch+SEASON_SHELF_MARKER),'Wherever the Watch card sits on the page');
-assert.deepEqual(ids(watch.replace('jGEByWYb4Gc','lsNeny10iE4')+watch+SEASON_SHELF_MARKER),['/learn/solstice-vs-equinox/','/learn/why-is-snow-white/','/learn/how-do-glaciers-form/'],'Both videos shown elsewhere: only the reads');
-assert.deepEqual(seasonShelfItems('<a data-video-id="HNT5B86Q7JY"></a>').map(i=>i.id||i.slug),['jGEByWYb4Gc','lsNeny10iE4','solstice-vs-equinox','why-is-snow-white'],'Other videos do not change the shelf');
+assert.deepEqual(ids(watch.replace('jGEByWYb4Gc','lsNeny10iE4')+watch+SEASON_SHELF_MARKER),[],'Both videos shown elsewhere: only the reads');
+assert.deepEqual(seasonShelfItems('<a data-video-id="HNT5B86Q7JY"></a>').map(i=>i.id||i.slug),['jGEByWYb4Gc','lsNeny10iE4'],'Other videos do not change the shelf');
 assert.match(live,/<strong>Christmas Movie Quiz<\/strong><span class="home-season-text">Guess 55 festive films from two picture clues and a spoken hint\.<\/span>/);
-assert.match(live,/<strong>Solstice vs equinox: four turning points in the year<\/strong>/);
-assert.match(live,/<strong>Why is snow white if ice can be clear\?<\/strong>/);
+
+
 assert.ok(!live.includes('how-do-glaciers-form'),'The spare read waits');
 assert.ok(!live.includes('/christmas/'),'The row does not repeat the special card’s link');
 assert.ok(!/Christmas at BrainiLab|Christmas around the world/.test(live),'Its title does not compete with the special');
 assert.ok(Object.isFrozen(SEASON_ITEMS)&&SEASON_ITEMS.every(Object.isFrozen));
 
+assert.ok(!live.includes('/learn/'))
 // Text is escaped.
-const unsafe=seasonShelfHtml([{kind:'read',slug:'x"y',title:'<b>Snow</b>',label:'Read & play',text:'"Quoted"'}]);
-assert.ok(unsafe.includes('href="/learn/x&quot;y/"')&&unsafe.includes('&lt;b&gt;Snow&lt;/b&gt;')&&unsafe.includes('Read &amp; play')&&unsafe.includes('&quot;Quoted&quot;'));
+const unsafe=seasonShelfHtml([{kind:'video',id:'x"y',title:'<b>Snow</b>',label:'Read & play',text:'"Quoted"'}]);
+assert.ok(unsafe.includes('href="https://www.youtube.com/watch?v=x&quot;y"')&&unsafe.includes('&lt;b&gt;Snow&lt;/b&gt;')&&unsafe.includes('Read &amp; play')&&unsafe.includes('&quot;Quoted&quot;'));
 assert.ok(!unsafe.includes('<b>'));
 
 // Styles: four columns, two on tablets, a swipe row on phones, motion only when allowed.
@@ -95,4 +96,4 @@ assert.match(css,/@media \(prefers-reduced-motion:no-preference\)\{\.home-season
 assert.ok(!/\.home-season-card\{[^}]*transition/.test(css.replace(/@media \(prefers-reduced-motion:no-preference\)\{[^\n]*/g,'')),'No movement without permission');
 assert.match(css,/\.home-season-card:focus-visible\{outline:3px solid/);
 
-console.log('Christmas videos and winter reads: 1 Dec–6 Jan, four real items, placement, special card kept, escaping and styles OK');
+console.log('Christmas video quizzes: 1 Dec–6 Jan, four real items, placement, special card kept, escaping and styles OK');
