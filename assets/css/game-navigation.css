@@ -1,0 +1,35 @@
+.game-skip {
+  position: fixed;
+  inset: .5rem auto auto .5rem;
+  z-index: 10000;
+  padding: .75rem 1rem;
+  background: #2d296e;
+  color: #fff;
+  border-radius: .5rem;
+  transform: translateY(calc(-100% - 1rem));
+}
+.game-skip:focus {
+  transform: none;
+  outline: 3px solid currentColor;
+  outline-offset: -5px;
+}
+#game-content { scroll-margin-top: 5rem; }
+#game-content .breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem;
+  margin-block: .25rem;
+  font-size: .875rem;
+  line-height: 1.3;
+}
+#game-content .breadcrumb a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+#game-content .breadcrumb [aria-current] { overflow-wrap: anywhere; }
+@media (max-width: 40rem) {
+  #game-content .labgame-page { padding-block-start: .5rem; }
+  #game-content .labgame-intro h1 { margin-block: .25em; }
+}
