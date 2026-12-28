@@ -99,3 +99,4 @@ assert.match(css,/\.home-season-card:focus-visible\{outline:3px solid/);
 
 assert.doesNotMatch(christmasHome(renderSeasonShelf(home,closed),closed),/home-christmas|christmas-2026|Christmas Special|Christmas video quizzes/);
 console.log('Christmas promotion retirement OK');
+assert.equal(seasonShelfActive(Date.parse('2027-12-01T10:00:00Z')),false,'Do not repeat the retired campaign next year');
