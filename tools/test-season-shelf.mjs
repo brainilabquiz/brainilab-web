@@ -4,7 +4,7 @@ import {christmasHome} from '../lib/christmas-season.js';
 import {SEASON_SHELF,SEASON_SHELF_MARKER,SEASON_ITEMS,SEASON_SHELF_SIZE,seasonShelfActive,seasonShelfHtml,seasonShelfItems,renderSeasonShelf} from '../lib/season-shelf.js';
 
 // Christmas video quizzes (10 Dec 2026): a seasonal row on the home with BrainiLab's own content.
-// It complements the Christmas special card and shares its dates: 1 December to 6 January, Madrid time.
+// It complements the Christmas special card and shares its dates: 1 through 27 December, Madrid time.
 const read=f=>readFile(new URL('../'+f,import.meta.url),'utf8');
 const [home,worker,css]=await Promise.all(['index.html','worker.js','assets/css/home.css'].map(read));
 
@@ -12,13 +12,14 @@ assert.equal(SEASON_SHELF.id,'christmas-2026');
 assert.equal(seasonShelfActive(Date.parse('2026-11-30T23:59:59+01:00')),false,'Not before 1 December');
 assert.equal(seasonShelfActive(Date.parse('2026-12-01T00:00:00+01:00')),true,'From 1 December at midnight');
 assert.equal(seasonShelfActive(Date.parse('2026-12-10T18:00:00Z')),true);
-assert.equal(seasonShelfActive(Date.parse('2027-01-01T00:00:00+01:00')),true,'Through New Year');
-assert.equal(seasonShelfActive(Date.parse('2027-01-06T23:59:59+01:00')),true,'Through 6 January');
+const closed=Date.parse('2026-12-28T00:00:00+01:00');
+assert.equal(seasonShelfActive(closed-1),true);
+assert.equal(seasonShelfActive(closed),false);
 assert.equal(seasonShelfActive(Date.parse('2027-01-07T00:00:00+01:00')),false,'Gone on 7 January');
 assert.equal(seasonShelfActive(Number.NaN),false);
 // Same dates as the Christmas special card on the home.
 const special=t=>christmasHome('<!-- christmas-home:start -->card<!-- christmas-home:end -->',t).includes('card');
-for(const t of ['2026-11-30T23:59:59+01:00','2026-12-01T00:00:00+01:00','2026-12-10T18:00:00Z','2027-01-06T23:59:59+01:00','2027-01-07T00:00:00+01:00','2026-11-15T12:00:00Z'])
+for(const t of ['2026-12-28T00:00:00+01:00','2027-12-01T10:00:00Z','2026-11-30T23:59:59+01:00','2026-12-01T00:00:00+01:00','2026-12-10T18:00:00Z','2027-01-06T23:59:59+01:00','2027-01-07T00:00:00+01:00','2026-11-15T12:00:00Z'])
   assert.equal(seasonShelfActive(Date.parse(t)),special(Date.parse(t)),'Row and special card switch together at '+t);
 
 // The home has one marker, after "Pick your world" and its ad slot, before "Curious reads".
@@ -47,7 +48,7 @@ assert.equal(renderSeasonShelf('<main>No marker</main>',Date.parse('2026-12-10T1
 const live=renderSeasonShelf(page,Date.parse('2026-12-10T18:00:00Z'));
 assert.ok(!live.includes(SEASON_SHELF_MARKER));
 assert.ok(live.startsWith('<main><p>Daily</p><section class="section home-season" aria-labelledby="season-title" data-season="christmas-2026">'));
-assert.match(live,/<span class="home-season-eyebrow">Until 6 January<\/span><h2 id="season-title">Christmas video quizzes<\/h2>/);
+assert.match(live,/<span class="home-season-eyebrow">Christmas 2026<\/span><h2 id="season-title">Christmas video quizzes<\/h2>/);
 const cards=[...live.matchAll(/<a class="home-season-card (is-video|is-read)" href="([^"]+)"([^>]*)><img ([^>]+)\/>/g)];
 assert.deepEqual(cards.map(m=>m[2]),['https://www.youtube.com/watch?v=jGEByWYb4Gc','https://www.youtube.com/watch?v=lsNeny10iE4']);
 for(const [,kind,href,attrs,img] of cards){
@@ -96,4 +97,5 @@ assert.match(css,/@media \(prefers-reduced-motion:no-preference\)\{\.home-season
 assert.ok(!/\.home-season-card\{[^}]*transition/.test(css.replace(/@media \(prefers-reduced-motion:no-preference\)\{[^\n]*/g,'')),'No movement without permission');
 assert.match(css,/\.home-season-card:focus-visible\{outline:3px solid/);
 
-console.log('Christmas video quizzes: 1 Dec–6 Jan, four real items, placement, special card kept, escaping and styles OK');
+assert.doesNotMatch(christmasHome(renderSeasonShelf(home,closed),closed),/home-christmas|christmas-2026|Christmas Special|Christmas video quizzes/);
+console.log('Christmas promotion retirement OK');
