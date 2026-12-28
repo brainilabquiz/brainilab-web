@@ -174,11 +174,11 @@
   "sports-quiz": [
     [
       "How many questions are in the Sports Quiz?",
-      "20 questions. Choose Easy, Medium or Hard before you start."
+      "Choose a 5-question practice round or a full 20-question quiz. Both offer Easy, Medium and Hard levels."
     ],
     [
       "When do I see the correct answers?",
-      "Each answer includes feedback, and a complete review with explanations is available when you finish all 20."
+      "Each answer includes feedback. The full quiz also offers a review of all 20 answers at the end."
     ]
   ],
   "general-knowledge-quiz": [
@@ -189,6 +189,16 @@
     [
       "When do I see the correct answers?",
       "Each answer includes feedback, and a complete review with explanations is available when you finish all 20."
+    ]
+  ],
+  "cryptic": [
+    [
+      "How do the four hints work?",
+      "Indicator points to the instruction, Fodder highlights the letters to use and Definition gives the meaning. Reveal a letter fills in one random letter at a time."
+    ],
+    [
+      "Does solving Cryptic count towards my Daily score?",
+      "Cryptic has its own daily clue. Solving it does not add points, XP or a streak to the main Daily."
     ]
   ]
 }
