@@ -37,7 +37,7 @@ for(const raw of articles){
 }
 assert.equal(total,articles.length);assert.ok(total>0);
 const catalogue=new JSDOM(readFileSync('games/index.html','utf8'));
-assert.equal(new URL(catalogue.window.document.querySelector('[data-random-past-game="brainiword"]').getAttribute('href'),'https://brainilabgames.com/games/').search,'?archive=2026-08-29','Use the existing safe catalogue fallback date');
+assert.equal(catalogue.window.document.querySelector('#brainiword .difficulty-actions a').getAttribute('href'),'/games/brainiword/');
 catalogue.window.close();
 for(const suffix of ['?archive=2026-09-07#existing','?daily=2026-10-21#existing']){
  const explicit=new JSDOM(articleGame({url:'/games/brainiword/'+suffix}));

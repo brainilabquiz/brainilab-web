@@ -1,6 +1,7 @@
 // A newly uploaded preview can briefly return its preceding manifest. Wait for
 // the exact uploaded identity before starting the unchanged release audit.
-export async function waitForPreviewManifest(expected,{read,clock=Date.now,sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms)),timeoutMs=30000,pollMs=2000}={}){
+// Allow one full minute of stale responses plus the original 30 s margin.
+export async function waitForPreviewManifest(expected,{read,clock=Date.now,sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms)),timeoutMs=90000,pollMs=2000}={}){
  const deadline=clock()+timeoutMs;let actual=null;
  while(true){
   actual=await read();

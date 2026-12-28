@@ -26,7 +26,7 @@ assert.equal(strip(refreshCatalogueReadings(result,[])),strip(source),'No publis
 const drafts=articles.map(a=>({...a,status:'draft'}));assert.equal(links(refreshCatalogueReadings(result,drafts)).length,0);
 const hostile=articles.map(a=>({...a,title:'<img src=x onerror=alert(1)> "Curious" & fun'}));
 const safe=refreshCatalogueReadings(result,hostile);assert.ok(safe.includes('&lt;img src=x onerror=alert(1)&gt; &quot;Curious&quot; &amp; fun'));assert.equal((safe.match(/<img\b/g)||[]).length,(source.match(/<img\b/g)||[]).length,'Article titles cannot add images or executable markup');
-let external=strip(source).replace('href="brain-mix/index.html?archive=2026-08-29"','href="https://example.org/games/brain-mix/"');
+let external=strip(source).replace('href="/games/brain-mix/" aria-label="Play Brain Mix"','href="https://example.org/games/brain-mix/" aria-label="Play Brain Mix"');
 assert.equal(links(cards(refreshCatalogueReadings(external,articles)).find(c=>c[1]==='brainmix')[2]).length,0,'Only existing same-origin game routes receive a reading');
 assert.equal(refreshCatalogueReadings('<main>Other page</main>',articles),'<main>Other page</main>');
 console.log('PASS catalogue readings: 19 published static destinations, original game links/content/schema, idempotence, withdrawal/draft fallback, safe titles, no added images or client requests.');
