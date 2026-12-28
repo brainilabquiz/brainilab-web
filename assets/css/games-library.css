@@ -135,3 +135,14 @@ body.games-library-page.braini-visual .difficulty-actions.single-action a{min-wi
 .games-library-page .game-time+.anytime-difficulty-label{margin-top:6px}
 .games-library-page .game-time-icon{flex:none}
 .games-library-page .game-time-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+.games-library-page .past-game:not([hidden]){
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  color:var(--navy);
+  font-size:14px;
+  font-weight:600;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}

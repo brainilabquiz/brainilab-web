@@ -17,21 +17,24 @@ assert.deepEqual(list.itemListElement.map(x=>x.position),Array.from({length:card
 const archiveLinks=[...doc.querySelectorAll('[data-random-past-game]')];
 assert.equal(archiveLinks.length,4);
 function checkGameTitleLinks(document){
- for(const [slug,name] of [['topic-rush','Topic Rush'],['order-up','Order Up']]){
+ for(const [slug,name] of [['topic-rush','Topic Rush'],['order-up','Order Up'],['brain-mix','Brain Mix'],['brainiword','BrainiWord'],['connections','Connections'],['math-rush','Math Rush'],['number-route','Number Route']]){
   const titleLink=document.querySelector(`#${slug} h2 a`);
   assert.equal(titleLink?.textContent,name);
+  const main=document.querySelector('#'+slug+' .difficulty-actions a');
+  assert.equal(main.getAttribute('href'),'/games/'+slug+'/');
+  assert.equal(main.getAttribute('aria-label'),'Play '+name);
+  assert.ok(!main.hasAttribute('data-random-past-game'));
   assert.equal(titleLink.getAttribute('href'),`/games/${slug}/`);
  }
 }
 checkGameTitleLinks(doc);
 for(const a of archiveLinks){
- const url=new URL(a.getAttribute('href'),'https://brainilabgames.com/games/');
- assert.equal(url.origin,'https://brainilabgames.com');
- assert.equal(url.searchParams.get('archive'),'2026-08-29');
- assert.ok(!url.searchParams.has('daily')&&!url.searchParams.has('try'),'Static fallback stays archive practice');
- assert.ok(readFileSync('.'+url.pathname,'utf8').includes('rel="canonical"'),'Existing game destination');
+ assert.ok(a.hidden && !a.hasAttribute('href'));
+ const slug=a.closest('[data-anytime-game]').id;
+ assert.ok(readFileSync('games/'+slug+'/index.html','utf8').includes('rel="canonical"'));
 }
-const fixtures=[html,html.replace(/href="[^"]+" (?=data-random-past-game)/g,'')];
+assert.ok(!doc.querySelector('a[href*="?archive="]'));
+const fixtures=[html,html.replace(/(?=data-random-past-game=)/g,'href="/games/?archive=2026-08-29" ')];
 const final=[];
 for(const fixture of fixtures){
  const dom=new JSDOM(fixture,{url:'https://brainilabgames.com/games/',runScripts:'outside-only'});const w=dom.window;
@@ -50,7 +53,15 @@ for(const fixture of fixtures){
  assert.ok(links.every(a=>a.href.endsWith('?archive=2026-08-30')),'Hydration still chooses unseen practice content');
  assert.ok(links.every(a=>!a.pathname.endsWith('/index.html')),'Hydrated archive links reach the canonical game without a redirect');
  final.push(links.map(a=>({href:a.href,label:a.getAttribute('aria-label'),text:a.textContent})));
+ for(const a of links){
+  assert.ok(!a.hidden && a.textContent==='Past game');
+  assert.equal(a.pathname,'/games/'+a.closest('[data-anytime-game]').id+'/');
+ }
+ w.BrainiData.dailyGameIdsForDate=()=>[];
+ w.dispatchEvent(new w.Event('brainilab:datachange'));
+ assert.ok(links.every(a=>a.hidden && !a.hasAttribute('href')));
+ checkGameTitleLinks(w.document);
  assert.equal(writes,0,'Library navigation never awards progress or saves game results');dom.window.close();
 }
-assert.deepEqual(final[0],final[1],'Static fallback does not alter hydrated navigation');
-console.log('PASS Games catalogue: all visible games discoverable, safe archive fallbacks, unchanged unseen-practice hydration, no result or XP writes.');
+assert.deepEqual(final[0],final[1],'Stale practice URLs cannot change hydrated navigation');
+console.log('PASS Games catalogue: all visible games discoverable, stable Play links, unchanged unseen-practice hydration, no result or XP writes.');

@@ -117,22 +117,15 @@ window.BrainiGamesLibrary=(function(){
         const date=
           pickPastDate(gameId);
 
+        link.hidden=!date;
         if(!date){
           link.removeAttribute("href");
-          link.setAttribute(
-            "aria-disabled",
-            "true"
-          );
-          link.textContent="Available soon";
           return;
         }
 
-        link.href=
-          `${meta.route}?archive=${encodeURIComponent(date)}`;
-
-        link.removeAttribute("aria-disabled");
-        link.textContent="Play";
-        link.setAttribute("aria-label", `Play ${meta.name}`);
+        const target=new URL("/games/"+meta.route,document.baseURI);
+        target.searchParams.set("archive",date);
+        link.href=target.href;
       });
   }
 
