@@ -28,6 +28,35 @@ function checkGameTitleLinks(document){
  }
 }
 checkGameTitleLinks(doc);
+
+// A search visitor must be able to read a complete example before running a game.
+const sitemap=new JSDOM(readFileSync('sitemap.xml','utf8'),{contentType:'text/xml'}).window.document;
+const listed=[...sitemap.querySelectorAll('url')];
+const descriptions=new Set();
+for(const slug of ['number-route','connections','math-rush']){
+ const route='/games/'+slug+'/';
+ const href=new URL(route,doc.baseURI).href;
+ const page=new JSDOM(readFileSync('.'+route+'index.html','utf8'),{url:href}).window.document;
+ const schema=JSON.parse(page.querySelector('script[type="application/ld+json"]').textContent)['@graph'];
+ const webPage=schema.find(n=>n['@type']==='WebPage');
+ assert.equal(page.querySelector('link[rel="canonical"]').href,href);
+ assert.equal(webPage.url,href);
+ assert.equal(webPage.name,page.title);
+ const description=page.querySelector('meta[name="description"]').content;
+ assert.equal(webPage.description,description);
+ assert.equal(page.querySelector('meta[property="og:description"]').content,description);
+ assert.equal(page.querySelector('meta[name="twitter:description"]').content,description);
+ descriptions.add(description);
+ assert.equal(page.querySelectorAll('main h1').length,1);
+ assert.ok(page.querySelector('.play-guide details > summary'));
+ assert.ok(!page.querySelector('.play-guide a[href^="/learn/"], .entry-example a[href^="/learn/"]'));
+ const entries=listed.filter(row=>row.querySelector('loc').textContent===href);
+ assert.equal(entries.length,1,slug);
+ assert.ok(Number.isFinite(Date.parse(entries[0].querySelector('lastmod').textContent)));
+ page.defaultView.close();
+}
+assert.equal(descriptions.size,3);
+sitemap.defaultView.close();
 for(const a of archiveLinks){
  assert.ok(a.hidden && !a.hasAttribute('href'));
  const slug=a.closest('[data-anytime-game]').id;
