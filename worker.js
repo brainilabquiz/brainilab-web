@@ -164,7 +164,7 @@ export default {
 async function serveSite(request,env,ctx){
     request=productionRequest(request);
     const url=new URL(request.url);
-    if(url.pathname==='/learn'||url.pathname.startsWith('/learn/')){
+    if(url.pathname==='/learn'||url.pathname.startsWith('/learn/')||url.pathname==='/new-year-2026'||url.pathname.startsWith('/new-year-2026/')){
       return new Response(request.method==='HEAD'?null:'This page has been retired.',{
         status:410,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'public, max-age=300','X-Robots-Tag':'noindex'}
       });
